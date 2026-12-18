@@ -9,6 +9,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
+import check_mod_data  # noqa: E402
+import export_mod  # noqa: E402
 
 
 def synth_grid():
@@ -94,8 +96,86 @@ def main():
         assert ex.code == 1
     else:
         raise AssertionError("y>2031 で終了しない")
+    mod_test(cfg)
     print("selftest OK ->", out)
     print((out / "stats.md").read_text(encoding="utf-8"))
+
+
+def mod_points(grid, cx, cy):
+    """MOD 書き出し用: 本番と同じ種類の地点(サウスコル・バルコニー・南峰を含む)。"""
+    pts = synth_points(grid, cx, cy)
+    def elev_at(e, n):
+        return float(grid.elev[int((grid.nmax - n) / grid.res), int((e - grid.emin) / grid.res)])
+    sc = {"name": "SouthCol", "label": "サウスコル", "e": cx - 250, "n": cy + 60}
+    sc["elev"] = elev_at(sc["e"], sc["n"])
+    sc.update(radius=200, dist_penalty=0.5)
+    bal = {"name": "Balcony", "label": "バルコニー", "e": cx, "n": cy, "elev": 7560.0, "label_only": "elev"}
+    ss = {"name": "SouthSummit", "label": "南峰", "e": cx, "n": cy, "elev": 7650.0,
+          "label_only": "before_summit", "before_summit_m": 60}
+    return pts[:-1] + [sc, bal, ss, pts[-1]]
+
+
+def mod_test(cfg):
+    import copy
+    import shutil
+    grid, (cx, cy) = synth_grid()
+    pts = mod_points(grid, cx, cy)
+    out, mod = Path("/tmp/everest_selftest_mod"), Path("/tmp/everest_data_selftest")
+    shutil.rmtree(mod, ignore_errors=True)
+    res = build.process(grid, pts, cfg, out, tiles=False, mod_out=mod)
+    info = res["mod"]
+    assert info["band_steps"] == 0 and info["walk_steps"] == 0, info
+    summit_y = info["summit_y"]
+    errs, ci = check_mod_data.check(mod, summit_y=summit_y)
+    assert not errs, errs
+    print("export->check OK:", ci)
+    assert ci["yellow"] > 0 and ci["signs"] >= 8, ci
+
+    # 契約の確認: 差分符号化(行頭は絶対値)・並び(z 行ごと, x 増加)・-32768・uint8
+    import gzip
+    meta = json.loads((mod / "meta.json").read_text(encoding="utf-8"))
+    tx, tz = meta["tx_min"], meta["tz_min"]
+    raw = gzip.decompress((mod / "h" / f"{tx}_{tz}.bin").read_bytes())
+    a = np.frombuffer(raw, "<i2").reshape(256, 256)
+    full = check_mod_data.decode_h(raw)
+    assert (a[:, 0] == full[:, 0]).all() and (np.diff(full, axis=1)[full[:, 1:] != -32768][:0].size == 0)
+    assert (full == -32768).any(), "端のタイルに -32768 があるはず"
+    craw = gzip.decompress((mod / "c" / f"{tx}_{tz}.bin").read_bytes())
+    assert len(craw) == 65536 and ((np.frombuffer(craw, np.uint8) == 255) == (full.ravel() == -32768)).all()
+    F = json.loads((mod / "features.json").read_text(encoding="utf-8"))
+    xs = F["rope"][5][0] // 256, F["rope"][5][2] // 256
+    t = check_mod_data.decode_h(gzip.decompress((mod / "h" / f"{xs[0]}_{xs[1]}.bin").read_bytes()))
+    r = F["rope"][5]
+    assert t[r[2] % 256, r[0] % 256] == r[1]      # 行=z, 列=x
+    assert F["signs"][0]["lines"][0] == "クンブ氷瀑"
+    print("signs:", [(s["lines"][0], s["lines"][1]) for s in F["signs"]])
+
+    # 桁あふれ(データ無し -32768 と y>0 の境)を巻き戻して往復できる
+    row = np.full((256, 256), -32768, dtype=np.int16)
+    row[:, 10:200] = np.arange(190)[None, :] * 10 - 700
+    row[:, 5] = 2031
+    assert (check_mod_data.decode_h(gzip.decompress(export_mod.encode_h(row))) == row).all()
+    assert (check_mod_data.decode_h_py(gzip.decompress(export_mod.encode_h(row))) == row).all()
+
+    # 負の検査: 山頂 y が違う / 帯の高さを壊す / 途切れ は失敗する
+    e2, _ = check_mod_data.check(mod, summit_y=2029)
+    assert e2, "山頂 y=2029 でないのに通ってしまった"
+    bad = Path("/tmp/everest_data_selftest_bad")
+    shutil.rmtree(bad, ignore_errors=True)
+    shutil.copytree(mod, bad)
+    r = F["rope"][len(F["rope"]) // 2]
+    fn_ = bad / "h" / f"{r[0] // 256}_{r[2] // 256}.bin"
+    arr = check_mod_data.decode_h(gzip.decompress(fn_.read_bytes())).astype(np.int16)
+    arr[r[2] % 256, r[0] % 256] += 5
+    fn_.write_bytes(export_mod.encode_h(arr))
+    e3, _ = check_mod_data.check(bad, summit_y=summit_y)
+    assert e3, "壊した高さを検出できない"
+    F2 = copy.deepcopy(F)
+    del F2["rope"][len(F2["rope"]) // 3:len(F2["rope"]) // 3 + 4]
+    (bad / "features.json").write_text(json.dumps(F2, ensure_ascii=False), encoding="utf-8")
+    e4, _ = check_mod_data.check(bad, summit_y=summit_y)
+    assert any("途切れ" in e for e in e4), e4
+    print("negative checks OK")
 
 
 if __name__ == "__main__":

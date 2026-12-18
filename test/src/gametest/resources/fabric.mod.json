@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"id": "everest-test",
+	"version": "1.0.0",
+	"name": "3c_Everest Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"amaguri.everest.test.EverestGenGameTest",
+			"amaguri.everest.test.EverestFeaturesGameTest"
+		],
+		"fabric-client-gametest": [
+			"amaguri.everest.test.EverestScreenshotClientGameTest"
+		]
+	},
+	"depends": { "everest": "*" }
+}

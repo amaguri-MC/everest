@@ -1,0 +1,135 @@
+{
+	"textures": {
+		"stake": "everest:block/rope_anchor",
+		"particle": "everest:block/rope_anchor"
+	},
+	"elements": [
+		{
+			"from": [
+				7,
+				0,
+				7
+			],
+			"to": [
+				9,
+				8,
+				9
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						8,
+						0,
+						10,
+						2
+					],
+					"texture": "#stake"
+				},
+				"north": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#stake"
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						4,
+						8
+					],
+					"texture": "#stake"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						6,
+						8
+					],
+					"texture": "#stake"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						8,
+						8
+					],
+					"texture": "#stake"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				8,
+				6
+			],
+			"to": [
+				10,
+				10,
+				10
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						8,
+						4,
+						12
+					],
+					"texture": "#stake"
+				},
+				"down": {
+					"uv": [
+						0,
+						8,
+						4,
+						12
+					],
+					"texture": "#stake"
+				},
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						10
+					],
+					"texture": "#stake"
+				},
+				"south": {
+					"uv": [
+						4,
+						10,
+						8,
+						12
+					],
+					"texture": "#stake"
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						12,
+						10
+					],
+					"texture": "#stake"
+				},
+				"west": {
+					"uv": [
+						8,
+						10,
+						12,
+						12
+					],
+					"texture": "#stake"
+				}
+			}
+		}
+	]
+}

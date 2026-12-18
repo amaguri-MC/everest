@@ -1,0 +1,67 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: apt (fonts, xvfb)
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk xvfb && fc-cache -f
+      - name: python packages
+        run: pip install rasterio numpy scipy scikit-image pillow matplotlib
+      - name: terrain selftest
+        run: python terrain/selftest.py
+      - name: terrain build (DEM -> preview out/ + mod data build/everest_data)
+        run: python terrain/build.py out build/everest_data
+      - name: check mod data
+        run: python terrain/check_mod_data.py build/everest_data
+      - run: chmod +x ./gradlew
+      - name: build (3回まで再試行：Maven取得失敗対策)
+        run: |
+          for i in 1 2 3; do ./gradlew build --stacktrace && exit 0; echo "retry $i"; sleep 60; done; exit 1
+      - name: server gametest
+        run: ./gradlew runGameTest --stacktrace
+      - name: client gametest (screenshots)
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest --stacktrace
+      - name: show logs
+        if: always()
+        run: |
+          for f in build/run/*/logs/latest.log build/*/logs/latest.log; do [ -f "$f" ] && { echo "== $f"; tail -n 200 "$f"; }; done; true
+      - name: push screenshots and preview to shots branch
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/shots
+          find build -name '*.png' -path '*screenshots*' -exec cp {} /tmp/shots/ \; || true
+          cp out/*.png out/stats.md /tmp/shots/ 2>/dev/null || true
+          cd /tmp/shots
+          git init -q -b shots
+          git config user.name ci; git config user.email ci@example.com
+          echo "${GITHUB_SHA}" > COMMIT.txt
+          git add -A; git commit -qm "shots ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots
+      - name: publish jar to builds branch
+        if: success()
+        run: |
+          set -e
+          mkdir /tmp/out
+          cp build/libs/*.jar /tmp/out/
+          rm -f /tmp/out/*-sources.jar
+          cd /tmp/out
+          git init -q -b builds
+          git config user.name ci; git config user.email ci@example.com
+          echo "${GITHUB_SHA}" > COMMIT.txt
+          git add -A; git commit -qm "build ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" builds

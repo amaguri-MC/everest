@@ -426,8 +426,9 @@ def correct_summit(grid, pts, radius=300.0, sigma=70.0):
     return lift
 
 
-def process(grid, pts, cfg, out, tiles=True):
-    """grid(origin 未設定可) と pts(name,label,e,n,elev) から out/ 一式を作る。"""
+def process(grid, pts, cfg, out, tiles=True, mod_out=None):
+    """grid(origin 未設定可) と pts(name,label,e,n,elev) から out/ 一式を作る。
+    mod_out を渡すと MOD 用データ(everest_data 形式)も書く。"""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     jp = setup_font()
@@ -472,6 +473,10 @@ def process(grid, pts, cfg, out, tiles=True):
     fn = make_height_fn(grid)
     steps, nwalk = walk_check(recs, fn, cfg)
     ntiles = write_tiles(grid, fn, out / "height1m", cfg) if tiles else 0
+    mod = None
+    import export_mod
+    if mod_out is not None:
+        mod = export_mod.export(grid, fn, cls, recs, wps, cfg, mod_out)
 
     (out / "route.json").write_text(json.dumps({
         "crs": cfg["crs"], "origin_utm": {"e": grid.e0, "n": grid.n0},
@@ -495,6 +500,7 @@ def process(grid, pts, cfg, out, tiles=True):
          f"- 原点(BC) UTM: E {grid.e0:.1f} / N {grid.n0:.1f}",
          f"- ルート: 水平距離 {dist[-1]:.0f} m / 登り合計 {ascent:.0f} m / 点数 {len(recs)}",
          f"- 段差>1 の箇所: {len(steps)}（1m 間隔の歩行セル {nwalk}）",
+         *([] if mod is None else export_mod.stat_lines(mod)),
          f"- 山頂の補正: +{lift:.1f} m（30m データで丸まった分）",
          f"- 1m 高さタイル: {ntiles} 枚", "",
          "## 地点のスナップ結果", "",
@@ -506,7 +512,7 @@ def process(grid, pts, cfg, out, tiles=True):
     cnt = np.bincount(cls.ravel(), minlength=4) / cls.size * 100
     L += ["", "## 分類の割合", ""] + [f"- {CLS_NAMES[k]}: {cnt[k]:.1f}%" for k in range(4)]
     (out / "stats.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    return {"snapped": snapped, "waypoints": wps, "route": recs, "steps": steps, "ymax": ymax}
+    return {"snapped": snapped, "waypoints": wps, "route": recs, "steps": steps, "ymax": ymax, "mod": mod}
 
 
 def points_from_config(cfg):
@@ -524,7 +530,8 @@ def main(argv):
     out = Path(argv[1]) if len(argv) > 1 else ROOT / "out"
     arr, tr = fetch_dem(cfg)
     grid = reproject_to_utm(arr, tr, cfg)
-    process(grid, points_from_config(cfg), cfg, out)
+    mod_out = Path(argv[2]) if len(argv) > 2 else ROOT / "build" / "everest_data"
+    process(grid, points_from_config(cfg), cfg, out, mod_out=mod_out)
 
 
 if __name__ == "__main__":

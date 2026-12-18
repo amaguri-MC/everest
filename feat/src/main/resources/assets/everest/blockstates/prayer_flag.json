@@ -1,0 +1,39 @@
+{
+	"variants": {
+		"axis=x,color=blue": {
+			"model": "everest:block/prayer_flag_blue"
+		},
+		"axis=z,color=blue": {
+			"model": "everest:block/prayer_flag_blue",
+			"y": 90
+		},
+		"axis=x,color=white": {
+			"model": "everest:block/prayer_flag_white"
+		},
+		"axis=z,color=white": {
+			"model": "everest:block/prayer_flag_white",
+			"y": 90
+		},
+		"axis=x,color=red": {
+			"model": "everest:block/prayer_flag_red"
+		},
+		"axis=z,color=red": {
+			"model": "everest:block/prayer_flag_red",
+			"y": 90
+		},
+		"axis=x,color=green": {
+			"model": "everest:block/prayer_flag_green"
+		},
+		"axis=z,color=green": {
+			"model": "everest:block/prayer_flag_green",
+			"y": 90
+		},
+		"axis=x,color=yellow": {
+			"model": "everest:block/prayer_flag_yellow"
+		},
+		"axis=z,color=yellow": {
+			"model": "everest:block/prayer_flag_yellow",
+			"y": 90
+		}
+	}
+}

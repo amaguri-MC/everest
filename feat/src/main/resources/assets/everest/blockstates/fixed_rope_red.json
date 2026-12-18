@@ -1,0 +1,149 @@
+{
+	"multipart": [
+		{
+			"apply": {
+				"model": "everest:block/fixed_rope_red_node"
+			}
+		},
+		{
+			"when": {
+				"n": "flat"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_e_flat",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"n": "up"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_e_up",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"ne": "flat"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_ne_flat"
+			}
+		},
+		{
+			"when": {
+				"ne": "up"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_ne_up"
+			}
+		},
+		{
+			"when": {
+				"e": "flat"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_e_flat"
+			}
+		},
+		{
+			"when": {
+				"e": "up"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_e_up"
+			}
+		},
+		{
+			"when": {
+				"se": "flat"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_ne_flat",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"se": "up"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_ne_up",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"s": "flat"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_e_flat",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"s": "up"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_e_up",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"sw": "flat"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_ne_flat",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"sw": "up"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_ne_up",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"w": "flat"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_e_flat",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"w": "up"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_e_up",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"nw": "flat"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_ne_flat",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"nw": "up"
+			},
+			"apply": {
+				"model": "everest:block/fixed_rope_red_ne_up",
+				"y": 270
+			}
+		}
+	]
+}

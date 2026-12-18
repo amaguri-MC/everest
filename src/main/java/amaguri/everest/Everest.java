@@ -1,0 +1,14 @@
+package amaguri.everest;
+
+import net.fabricmc.api.ModInitializer;
+
+/** 入口。各担当の init を順に呼ぶだけ（中身は各担当のフォルダ）。 */
+public final class Everest implements ModInitializer {
+	public static final String MOD_ID = "everest";
+
+	@Override
+	public void onInitialize() {
+		amaguri.everest.gen.EverestGen.init();        // W2: 地形データ・ChunkGenerator・コマンド
+		amaguri.everest.feat.EverestFeatures.init();  // W3: ブロック登録・飾りの配置
+	}
+}

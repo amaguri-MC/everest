@@ -1,0 +1,76 @@
+{
+	"textures": {
+		"rope": "everest:block/fixed_rope_red",
+		"particle": "everest:block/fixed_rope_red"
+	},
+	"elements": [
+		{
+			"from": [
+				8,
+				0,
+				7
+			],
+			"to": [
+				19.31370849898476,
+				1.5,
+				9
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						11.313708498984761,
+						2
+					],
+					"texture": "#rope"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						11.313708498984761,
+						2
+					],
+					"texture": "#rope"
+				},
+				"north": {
+					"uv": [
+						0,
+						2,
+						11.313708498984761,
+						3.5
+					],
+					"texture": "#rope"
+				},
+				"south": {
+					"uv": [
+						0,
+						2,
+						11.313708498984761,
+						3.5
+					],
+					"texture": "#rope"
+				},
+				"east": {
+					"uv": [
+						0,
+						2,
+						2,
+						3.5
+					],
+					"texture": "#rope"
+				}
+			},
+			"rotation": {
+				"origin": [
+					8,
+					0,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			}
+		}
+	]
+}

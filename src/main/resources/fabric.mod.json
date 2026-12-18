@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "everest",
+	"version": "${version}",
+	"name": "3c_Everest",
+	"description": "実寸（1ブロック=1m）のエベレストをベースキャンプから登る",
+	"authors": ["amaguri-MC"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["amaguri.everest.Everest"],
+		"client": ["amaguri.everest.client.EverestClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

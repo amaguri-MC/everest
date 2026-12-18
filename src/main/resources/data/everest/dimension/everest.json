@@ -1,0 +1,10 @@
+{
+  "type": "everest:everest",
+  "generator": {
+    "type": "everest:everest",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "everest:himalaya"
+    }
+  }
+}

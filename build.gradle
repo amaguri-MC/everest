@@ -1,0 +1,67 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// 1つのMOD（3c_everest）。ソースは役割ごとのフォルダに分け、全部を同梱する。
+//   src/   … 入口・fabric.mod.json・次元/ワールドプリセットのデータ（司令塔）
+//   gen/   … 地形データの読み込みと ChunkGenerator（W2）
+//   feat/  … 固定ロープ・テント・看板・旗（W3）
+//   hud/   … 高度計（W4、client）
+//   build/everest_data … CI が terrain/export_mod.py で作る地形データ（resources に同梱）
+base { archivesName = "3c_everest" }
+
+loom {
+	splitEnvironmentSourceSets()
+	mods {
+		"everest" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+sourceSets {
+	main {
+		java.srcDirs 'src/main/java', 'gen/src/main/java', 'feat/src/main/java'
+		resources.srcDirs 'src/main/resources', 'feat/src/main/resources', 'build/everest_data'
+	}
+	client {
+		java.srcDirs 'src/client/java', 'feat/src/client/java', 'hud/src/client/java'
+		resources.srcDirs 'hud/src/client/resources'
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "everest-test"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+sourceSets {
+	gametest {
+		java.srcDirs 'test/src/gametest/java'
+		resources.srcDirs 'test/src/gametest/resources'
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def v = project.version
+	inputs.property "version", v
+	filesMatching("fabric.mod.json") { expand "version": v }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 25; it.options.encoding = 'UTF-8' }
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}

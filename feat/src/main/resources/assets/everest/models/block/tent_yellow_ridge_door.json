@@ -1,0 +1,40 @@
+{
+	"textures": {
+		"cloth": "everest:block/tent_yellow",
+		"particle": "everest:block/tent_yellow",
+		"door": "everest:block/tent_yellow_door_ridge"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"up": {
+					"texture": "#cloth"
+				},
+				"west": {
+					"texture": "#cloth",
+					"cullface": "west"
+				},
+				"east": {
+					"texture": "#cloth",
+					"cullface": "east"
+				},
+				"north": {
+					"texture": "#door"
+				},
+				"south": {
+					"texture": "#cloth"
+				}
+			}
+		}
+	]
+}

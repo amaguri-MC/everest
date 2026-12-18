@@ -1,0 +1,154 @@
+{
+	"variants": {
+		"door=none,facing=east,kind=slope": {
+			"model": "everest:block/tent_red_slope"
+		},
+		"door=north,facing=east,kind=slope": {
+			"model": "everest:block/tent_red_slope_door"
+		},
+		"door=east,facing=east,kind=slope": {
+			"model": "everest:block/tent_red_slope"
+		},
+		"door=south,facing=east,kind=slope": {
+			"model": "everest:block/tent_red_slope_door_s"
+		},
+		"door=west,facing=east,kind=slope": {
+			"model": "everest:block/tent_red_slope"
+		},
+		"door=none,facing=south,kind=slope": {
+			"model": "everest:block/tent_red_slope",
+			"y": 90
+		},
+		"door=north,facing=south,kind=slope": {
+			"model": "everest:block/tent_red_slope",
+			"y": 90
+		},
+		"door=east,facing=south,kind=slope": {
+			"model": "everest:block/tent_red_slope_door",
+			"y": 90
+		},
+		"door=south,facing=south,kind=slope": {
+			"model": "everest:block/tent_red_slope",
+			"y": 90
+		},
+		"door=west,facing=south,kind=slope": {
+			"model": "everest:block/tent_red_slope_door_s",
+			"y": 90
+		},
+		"door=none,facing=west,kind=slope": {
+			"model": "everest:block/tent_red_slope",
+			"y": 180
+		},
+		"door=north,facing=west,kind=slope": {
+			"model": "everest:block/tent_red_slope_door_s",
+			"y": 180
+		},
+		"door=east,facing=west,kind=slope": {
+			"model": "everest:block/tent_red_slope",
+			"y": 180
+		},
+		"door=south,facing=west,kind=slope": {
+			"model": "everest:block/tent_red_slope_door",
+			"y": 180
+		},
+		"door=west,facing=west,kind=slope": {
+			"model": "everest:block/tent_red_slope",
+			"y": 180
+		},
+		"door=none,facing=north,kind=slope": {
+			"model": "everest:block/tent_red_slope",
+			"y": 270
+		},
+		"door=north,facing=north,kind=slope": {
+			"model": "everest:block/tent_red_slope",
+			"y": 270
+		},
+		"door=east,facing=north,kind=slope": {
+			"model": "everest:block/tent_red_slope_door_s",
+			"y": 270
+		},
+		"door=south,facing=north,kind=slope": {
+			"model": "everest:block/tent_red_slope",
+			"y": 270
+		},
+		"door=west,facing=north,kind=slope": {
+			"model": "everest:block/tent_red_slope_door",
+			"y": 270
+		},
+		"door=none,facing=east,kind=ridge": {
+			"model": "everest:block/tent_red_ridge"
+		},
+		"door=north,facing=east,kind=ridge": {
+			"model": "everest:block/tent_red_ridge_door"
+		},
+		"door=east,facing=east,kind=ridge": {
+			"model": "everest:block/tent_red_ridge"
+		},
+		"door=south,facing=east,kind=ridge": {
+			"model": "everest:block/tent_red_ridge_door_s"
+		},
+		"door=west,facing=east,kind=ridge": {
+			"model": "everest:block/tent_red_ridge"
+		},
+		"door=none,facing=south,kind=ridge": {
+			"model": "everest:block/tent_red_ridge",
+			"y": 90
+		},
+		"door=north,facing=south,kind=ridge": {
+			"model": "everest:block/tent_red_ridge",
+			"y": 90
+		},
+		"door=east,facing=south,kind=ridge": {
+			"model": "everest:block/tent_red_ridge_door",
+			"y": 90
+		},
+		"door=south,facing=south,kind=ridge": {
+			"model": "everest:block/tent_red_ridge",
+			"y": 90
+		},
+		"door=west,facing=south,kind=ridge": {
+			"model": "everest:block/tent_red_ridge_door_s",
+			"y": 90
+		},
+		"door=none,facing=west,kind=ridge": {
+			"model": "everest:block/tent_red_ridge",
+			"y": 180
+		},
+		"door=north,facing=west,kind=ridge": {
+			"model": "everest:block/tent_red_ridge_door_s",
+			"y": 180
+		},
+		"door=east,facing=west,kind=ridge": {
+			"model": "everest:block/tent_red_ridge",
+			"y": 180
+		},
+		"door=south,facing=west,kind=ridge": {
+			"model": "everest:block/tent_red_ridge_door",
+			"y": 180
+		},
+		"door=west,facing=west,kind=ridge": {
+			"model": "everest:block/tent_red_ridge",
+			"y": 180
+		},
+		"door=none,facing=north,kind=ridge": {
+			"model": "everest:block/tent_red_ridge",
+			"y": 270
+		},
+		"door=north,facing=north,kind=ridge": {
+			"model": "everest:block/tent_red_ridge",
+			"y": 270
+		},
+		"door=east,facing=north,kind=ridge": {
+			"model": "everest:block/tent_red_ridge_door_s",
+			"y": 270
+		},
+		"door=south,facing=north,kind=ridge": {
+			"model": "everest:block/tent_red_ridge",
+			"y": 270
+		},
+		"door=west,facing=north,kind=ridge": {
+			"model": "everest:block/tent_red_ridge_door",
+			"y": 270
+		}
+	}
+}

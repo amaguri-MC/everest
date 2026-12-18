@@ -1,0 +1,13 @@
+{
+ "block.everest.fixed_rope": "固定ロープ",
+ "block.everest.fixed_rope_red": "固定ロープ（赤）",
+ "block.everest.rope_anchor": "ロープ用アンカー",
+ "block.everest.prayer_flag": "祈祷旗",
+ "block.everest.tent_yellow": "テント（黄）",
+ "block.everest.tent_orange": "テント（橙）",
+ "block.everest.tent_red": "テント（赤）",
+ "everest.hud.altimeter": "標高 %s m",
+ "everest.command.altimeter.on": "高度計を表示しました",
+ "everest.command.altimeter.off": "高度計を隠しました",
+ "generator.everest.everest": "エベレスト（実寸）"
+}
