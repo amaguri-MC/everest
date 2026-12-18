@@ -42,7 +42,7 @@ public final class EverestFeatures {
 
 	public static void init() {
 		ModBlocks.init();
-		ServerChunkEvents.CHUNK_LOAD.register((level, chunk, newlyGenerated) -> finishSigns(level, chunk));
+		ServerChunkEvents.CHUNK_LOAD.register((level, chunk, newlyGenerated) -> level.getServer().execute(() -> finishSigns(level, chunk)));
 	}
 
 	/** ChunkGenerator が地形を埋めたあとに呼ぶ。このチャンクの範囲だけに書く。 */
@@ -137,7 +137,7 @@ public final class EverestFeatures {
 			if (!(chunk.getBlockState(pos).getBlock() instanceof SignBlock)) {
 				continue;
 			}
-			BlockEntity be = chunk.getBlockEntity(pos);
+			BlockEntity be = chunk.getBlockEntity(pos, net.minecraft.world.level.chunk.LevelChunk.EntityCreationType.IMMEDIATE);
 			if (be instanceof SignBlockEntity sign && !sign.isWaxed()) {
 				Component[] lines = new Component[4];
 				for (int i = 0; i < 4; i++) {
@@ -147,6 +147,9 @@ public final class EverestFeatures {
 				sign.setText(text, true);
 				sign.setText(text, false);
 				sign.setWaxed(true);
+				sign.setChanged();
+				BlockState st = chunk.getBlockState(pos);
+				level.sendBlockUpdated(pos, st, st, 3);
 			}
 		}
 	}

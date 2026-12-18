@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 import check_mod_data  # noqa: E402
 import export_mod  # noqa: E402
+import far  # noqa: E402
 
 
 def synth_grid():
@@ -97,6 +98,7 @@ def main():
     else:
         raise AssertionError("y>2031 で終了しない")
     mod_test(cfg)
+    far_test(cfg)
     print("selftest OK ->", out)
     print((out / "stats.md").read_text(encoding="utf-8"))
 
@@ -176,6 +178,49 @@ def mod_test(cfg):
     e4, _ = check_mod_data.check(bad, summit_y=summit_y)
     assert any("途切れ" in e for e in e4), e4
     print("negative checks OK")
+
+
+def far_test(cfg):
+    """遠景: 合成 30m グリッド(端に NaN)で 書き出し -> 読み戻し(ヘッダ・値・分類・-32768)。"""
+    import shutil
+    res, h, w = 30.0, 120, 160
+    emin, nmax = 480000.0, 3105000.0
+    E, N = np.meshgrid(emin + (np.arange(w) + 0.5) * res, nmax - (np.arange(h) + 0.5) * res)
+    cx, cy = emin + 3000, nmax - 1800
+    elev = 5300 + 3549 * np.clip(1 - np.hypot(E - cx, N - cy) / 9000, 0, None)
+    elev[:, :25] = 5300.0          # 平ら(モレーン)
+    elev[:, 25:40] = 5800.0        # 平ら(氷河氷)
+    elev[:, :6] = np.nan          # データなし
+    elev[:4, :] = np.nan
+    g = build.Grid(elev.copy(), res, emin, nmax)
+    e0, n0 = emin + 700.0, nmax - 1000.0
+    pts = [{"name": "Summit", "e": cx, "n": cy, "elev": 8849.0, "mode": "max", "radius": 200}]
+    out = Path("/tmp/everest_far_selftest")
+    shutil.rmtree(out, ignore_errors=True)
+    lines = far.write_far(g, pts, cfg, e0, n0, out, near_summit=(cx - e0, n0 - cy))
+    e, c, x0, z0, cell = far.read_far(out / "far.bin")
+    assert e.shape == (h, w) and c.shape == (h, w) and cell == 30.0
+    assert abs(x0 - ((emin - e0) + 15)) < 1e-3 and abs(z0 - ((n0 - nmax) + 15)) < 1e-3, (x0, z0)
+    nod = ~np.isfinite(elev)
+    assert (e[nod] == -32768).all() and (c[nod] == 255).all()
+    assert (e[~nod] > -32768).all() and (c[~nod] < 5).all()
+    assert e.max() == 8849 and (np.abs(e[~nod] - elev[~nod]) <= 1).sum() > 0.8 * (~nod).sum()
+    i, j = np.unravel_index(np.argmax(e), e.shape)
+    assert abs((x0 + j * 30) - (cx - e0)) < 40 and abs((z0 + i * 30) - (n0 - cy)) < 40
+    assert {int(v) for v in np.unique(c[~nod])} <= {0, 1, 2, 3, 4} and all((c == k).any() for k in (0, 1, 2, 3))
+    # 山頂補正(丸まった山頂が 8849 になる)・低所は変わらない
+    assert e[~nod].min() == round(elev[~nod].min())
+    print("far OK:", lines[0], "|", lines[2])
+    # 壊れたデータは読めない
+    bad = out / "bad.bin"
+    import gzip
+    bad.write_bytes(gzip.compress(gzip.decompress((out / "far.bin").read_bytes())[:-5]))
+    try:
+        far.read_far(bad)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("サイズ不一致を検出できない")
 
 
 if __name__ == "__main__":

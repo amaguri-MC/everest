@@ -512,7 +512,8 @@ def process(grid, pts, cfg, out, tiles=True, mod_out=None):
     cnt = np.bincount(cls.ravel(), minlength=4) / cls.size * 100
     L += ["", "## 分類の割合", ""] + [f"- {CLS_NAMES[k]}: {cnt[k]:.1f}%" for k in range(4)]
     (out / "stats.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    return {"snapped": snapped, "waypoints": wps, "route": recs, "steps": steps, "ymax": ymax, "mod": mod}
+    return {"snapped": snapped, "waypoints": wps, "route": recs, "steps": steps, "ymax": ymax, "mod": mod,
+            "origin": (grid.e0, grid.n0), "summit_xz": (wps[-1]["x"], wps[-1]["z"])}
 
 
 def points_from_config(cfg):
@@ -531,7 +532,12 @@ def main(argv):
     arr, tr = fetch_dem(cfg)
     grid = reproject_to_utm(arr, tr, cfg)
     mod_out = Path(argv[2]) if len(argv) > 2 else ROOT / "build" / "everest_data"
-    process(grid, points_from_config(cfg), cfg, out, mod_out=mod_out)
+    pts = points_from_config(cfg)
+    res = process(grid, pts, cfg, out, mod_out=mod_out)
+    import far  # 遠景 far.bin（stats.md に追記）
+    lines = far.run(cfg, pts, *res["origin"], mod_out, near_summit=res["summit_xz"])
+    with open(out / "stats.md", "a", encoding="utf-8") as f:
+        f.write("\n## 遠景\n\n" + "\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
