@@ -42,7 +42,21 @@ public final class EverestFeatures {
 
 	public static void init() {
 		ModBlocks.init();
-		ServerChunkEvents.CHUNK_LOAD.register((level, chunk, newlyGenerated) -> level.getServer().execute(() -> finishSigns(level, chunk)));
+		// 読み込み中のチャンクに書くとレベルからチャンクを待って止まるので、次の tick 以降、読み込み済みになってから書く
+		ServerChunkEvents.CHUNK_LOAD.register((level, chunk, newlyGenerated) -> PENDING_SIGNS
+				.computeIfAbsent(level, k -> java.util.concurrent.ConcurrentHashMap.newKeySet()).add(chunk.getPos().pack()));
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_LEVEL_TICK.register(level -> {
+			java.util.Set<Long> set = PENDING_SIGNS.get(level);
+			if (set == null || set.isEmpty()) return;
+			java.util.Iterator<Long> it = set.iterator();
+			int budget = 16;
+			while (it.hasNext() && budget-- > 0) {
+				long key = it.next();
+				it.remove();
+				LevelChunk c = level.getChunkSource().getChunkNow(ChunkPos.getX(key), ChunkPos.getZ(key));
+				if (c != null) finishSigns(level, c);
+			}
+		});
 	}
 
 	/** ChunkGenerator が地形を埋めたあとに呼ぶ。このチャンクの範囲だけに書く。 */
@@ -126,6 +140,8 @@ public final class EverestFeatures {
 	 * チャンク読み込み時に看板へ文字を書く。看板は置いた時点ではブロックだけで、文字（ブロックエンティティ）は
 	 * ここで入れる。書き終えたら waxed にして、それを「済み」の記録にする（二重に書かない・手で消されない）。
 	 */
+	private static final Map<ServerLevel, java.util.Set<Long>> PENDING_SIGNS = new ConcurrentHashMap<>();
+
 	private static void finishSigns(ServerLevel level, LevelChunk chunk) {
 		if (!(level.getChunkSource().getGenerator() instanceof amaguri.everest.gen.EverestChunkGenerator)) {
 			return;
