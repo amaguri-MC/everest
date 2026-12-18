@@ -402,11 +402,27 @@ def draw_profile(recs, widx, wps, path, jp):
 
 # ---------------------------------------------------------------- 全体
 
+def correct_summit(grid, pts, radius=300.0, sigma=120.0):
+    """30m DEM は山頂を低く丸めるので、山頂周辺を釣鐘形に持ち上げて想定標高に合わせる。"""
+    s = pts[-1]
+    E, N = grid.en_center()
+    d2 = (E - s["e"]) ** 2 + (N - s["n"]) ** 2
+    near = d2 <= radius ** 2
+    k = np.argmax(np.where(near, grid.elev, -1e9))
+    i, j = np.unravel_index(k, grid.elev.shape)
+    lift = float(s["elev"]) - float(grid.elev[i, j])
+    if lift > 0:
+        d2p = (E - E[i, j]) ** 2 + (N - N[i, j]) ** 2
+        grid.elev = grid.elev + lift * np.exp(-d2p / (2 * sigma ** 2))
+    return lift
+
+
 def process(grid, pts, cfg, out, tiles=True):
     """grid(origin 未設定可) と pts(name,label,e,n,elev) から out/ 一式を作る。"""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     jp = setup_font()
+    lift = correct_summit(grid, pts)
     ymax = check_y_limit(grid, cfg)
 
     snapped = snap_points(grid, pts, cfg)
@@ -449,6 +465,7 @@ def process(grid, pts, cfg, out, tiles=True):
          f"- 原点(BC) UTM: E {grid.e0:.1f} / N {grid.n0:.1f}",
          f"- ルート: 水平距離 {dist[-1]:.0f} m / 登り合計 {ascent:.0f} m / 点数 {len(recs)}",
          f"- 段差>1 の箇所: {len(steps)}（1m 間隔の歩行セル {nwalk}）",
+         f"- 山頂の補正: +{lift:.1f} m（30m データで丸まった分）",
          f"- 1m 高さタイル: {ntiles} 枚", "",
          "## 地点のスナップ結果", "",
          "| 地点 | 想定標高 | スナップ標高 | 差 | 移動 m | x | z | y |",
