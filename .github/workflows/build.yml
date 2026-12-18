@@ -24,9 +24,9 @@ jobs:
       - name: terrain selftest
         run: python terrain/selftest.py
       - name: terrain build (DEM -> preview out/ + mod data build/everest_data)
-        run: python terrain/build.py out build/everest_data
+        run: python terrain/build.py out build/everest_res/everest_data
       - name: check mod data
-        run: python terrain/check_mod_data.py build/everest_data
+        run: python terrain/check_mod_data.py build/everest_res/everest_data
       - run: chmod +x ./gradlew
       - name: build (3回まで再試行：Maven取得失敗対策)
         run: |
