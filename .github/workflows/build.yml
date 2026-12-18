@@ -54,7 +54,10 @@ jobs:
         if: always()
         run: |
           set -e
-          mkdir -p /tmp/shots
+          mkdir -p /tmp/shots/vanilla
+          J=$(find ~/.gradle build .gradle -name '*.jar' 2>/dev/null | grep -i minecraft | grep -iv sources | xargs -r -I{} sh -c 'unzip -l "{}" 2>/dev/null | grep -q "data/minecraft/dimension_type/overworld.json" && echo "{}"' | head -1)
+          echo "vanilla jar: $J"
+          if [ -n "$J" ]; then for f in data/minecraft/dimension_type/overworld.json data/minecraft/worldgen/biome/frozen_peaks.json data/minecraft/worldgen/biome/snowy_slopes.json data/minecraft/worldgen/biome/plains.json; do unzip -p "$J" "$f" > /tmp/shots/vanilla/$(basename $f) || true; done; fi
           find build -name '*.png' -path '*screenshots*' -exec cp {} /tmp/shots/ \; || true
           cp out/*.png out/stats.md /tmp/shots/ 2>/dev/null || true
           cd /tmp/shots
