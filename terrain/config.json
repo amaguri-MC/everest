@@ -84,7 +84,8 @@
       "lon": 86.929,
       "elev": 8400,
       "radius": 200,
-      "dist_penalty": 0.5
+      "dist_penalty": 0.5,
+      "label_only": "elev"
     },
     {
       "name": "SouthSummit",
@@ -93,7 +94,9 @@
       "lon": 86.9265,
       "elev": 8749,
       "radius": 200,
-      "dist_penalty": 0.5
+      "dist_penalty": 0.5,
+      "label_only": "before_summit",
+      "before_summit_m": 300
     },
     {
       "name": "Summit",

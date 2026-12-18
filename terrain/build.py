@@ -433,6 +433,8 @@ def process(grid, pts, cfg, out, tiles=True):
     lift = correct_summit(grid, pts)
     ymax = check_y_limit(grid, cfg)
 
+    labels = [p for p in pts if p.get("label_only")]
+    pts = [p for p in pts if not p.get("label_only")]
     snapped = snap_points(grid, pts, cfg)
     grid.e0, grid.n0 = snapped[0]["e"], snapped[0]["n"]
 
@@ -446,6 +448,25 @@ def process(grid, pts, cfg, out, tiles=True):
         wps.append({"name": s["name"], "label": s["label"], "index": k, "x": round(x, 2),
                     "z": round(z, 2), "elev": round(s["elev"], 2),
                     "y": int(elev_to_y(s["elev"], cfg))})
+
+    # 経由しない地点（バルコニー・南峰）はルート上に置く
+    el = np.array([r["elev"] for r in recs])
+    xs = np.array([r["x"] for r in recs]); zs = np.array([r["z"] for r in recs])
+    ks = len(recs) - 1
+    for p in labels:
+        if p["label_only"] == "before_summit":
+            hd = np.hypot(xs - xs[ks], zs - zs[ks])
+            k = int(np.argmin(np.abs(hd - p.get("before_summit_m", 300))[:ks]))
+        else:
+            k = int(np.argmin(np.abs(el - p["elev"])))
+        r = recs[k]
+        wps.append({"name": p["name"], "label": p["label"], "index": k, "x": r["x"], "z": r["z"],
+                    "elev": r["elev"], "y": r["y"]})
+        snapped.append({"name": p["name"], "expected": p["elev"], "elev": r["elev"],
+                        "diff": r["elev"] - p["elev"], "disp": 0.0})
+    order = sorted(range(len(wps)), key=lambda i: wps[i]["index"])
+    wps = [wps[i] for i in order]; snapped = [snapped[i] for i in order]
+    widx = [w["index"] for w in wps]
 
     fn = make_height_fn(grid)
     steps, nwalk = walk_check(recs, fn, cfg)
