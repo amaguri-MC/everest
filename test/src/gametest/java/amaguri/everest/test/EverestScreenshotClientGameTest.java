@@ -35,8 +35,13 @@ public class EverestScreenshotClientGameTest implements FabricClientGameTest {
 			ctx.waitTicks(40);
 			ctx.takeScreenshot("everest_0_spawn");
 			for (String[] s : SHOTS) {
+				sp.getServer().runCommand("time set 1000");
 				sp.getServer().runCommand("execute as @a run everest tp " + s[0]);
 				ctx.waitTicks(20);
+				// 山頂の方を向く（山頂では BC の方＝西を見下ろす）
+				sp.getServer().runCommand(s[0].equals("summit")
+						? "execute as @a at @s run tp @s ~ ~ ~ 90 25"
+						: "execute as @a at @s run tp @s ~ ~ ~ facing 7410 2029 1820");
 				sp.getConnection().waitForChunksDownload(6000);
 				ctx.waitTicks(100);
 				sp.getConnection().waitForChunksRender(6000);
