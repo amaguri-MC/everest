@@ -1,0 +1,13 @@
+{
+ "tile_size": 1024,
+ "unit": "meter elevation (uint16 PNG)",
+ "tile_index": [
+  -2,
+  11,
+  -2,
+  6
+ ],
+ "y_offset": 6820,
+ "y_floor": -2020,
+ "y_max": 2031
+}
