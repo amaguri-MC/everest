@@ -19,13 +19,13 @@ public class EverestScreenshotClientGameTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext ctx) {
-		ctx.runOnClient(mc -> {
+		// join すると描画スレッドで待ち合わせて止まるので、future を受け取り完了を待つ
+		java.util.concurrent.CompletableFuture<Void> reload = ctx.computeOnClient(mc -> {
 			mc.options.languageCode = "ja_jp";
 			mc.getLanguageManager().setSelected("ja_jp");
-			mc.reloadResourcePacks(); // join すると描画スレッドで待ち合わせて止まる
+			return mc.reloadResourcePacks();
 		});
-		ctx.waitTicks(5);
-		ctx.waitFor(mc -> mc.getOverlay() == null, 2400);
+		ctx.waitFor(mc -> reload.isDone(), 2400);
 		System.out.println("[everest-test] language ready");
 
 		try (TestSingleplayerContext sp = ctx.worldBuilder().adjustSettings(EverestScreenshotClientGameTest::selectPreset).create()) {
