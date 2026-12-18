@@ -326,7 +326,8 @@ def draw_top(grid, cls, recs, wps, path, jp):
         ax.plot(w["x"], w["z"], "o", ms=7, mfc="#ffd400", mec="black", zorder=5)
         name = w["label"] if jp else w["name"]
         ax.annotate(f"{name}\n{w['elev']:.0f}m", (w["x"], w["z"]),
-                    xytext=(10, -26 if k % 2 else 12), textcoords="offset points", fontsize=9,
+                    xytext=(16, -34) if k % 2 else (-100, 14), textcoords="offset points", fontsize=9,
+                    arrowprops=dict(arrowstyle="-", color="black", lw=0.8),
                     bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="gray", alpha=0.85), zorder=6)
     ax.set_xlim(ext[0], ext[1])
     ax.set_ylim(ext[2], ext[3])
