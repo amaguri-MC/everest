@@ -127,7 +127,7 @@ public final class EverestFeatures {
 	 * ここで入れる。書き終えたら waxed にして、それを「済み」の記録にする（二重に書かない・手で消されない）。
 	 */
 	private static void finishSigns(ServerLevel level, LevelChunk chunk) {
-		if (!level.dimension().identifier().equals(EVEREST_DIMENSION)) {
+		if (!(level.getChunkSource().getGenerator() instanceof amaguri.everest.gen.EverestChunkGenerator)) {
 			return;
 		}
 		ChunkPos cp = chunk.getPos();

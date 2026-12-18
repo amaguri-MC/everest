@@ -580,7 +580,7 @@ public final class FeaturePlan {
 						}
 						int cx = x + dx;
 						int cz = z + dz;
-						if (usable(cx, cz) && !routeNear(cx, cz, 0) && !reservedByTent(cx, cz)
+						if (usable(cx, cz) && !routeNear(cx, cz, 0) && !reservedByTent(cx, cz) && !reserved.contains(cellKey(cx, cz))
 							&& Math.abs(s.surfaceY(cx, cz) - s.surfaceY(x, z)) <= 2) {
 							return new int[] {cx, cz};
 						}
