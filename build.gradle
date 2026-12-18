@@ -22,11 +22,11 @@ loom {
 
 sourceSets {
 	main {
-		java.srcDirs 'src/main/java', 'gen/src/main/java', 'feat/src/main/java'
-		resources.srcDirs 'src/main/resources', 'feat/src/main/resources', 'build/everest_data'
+		java.srcDirs 'gen/src/main/java', 'feat/src/main/java'
+		resources.srcDirs 'feat/src/main/resources', 'build/everest_data'
 	}
 	client {
-		java.srcDirs 'src/client/java', 'feat/src/client/java', 'hud/src/client/java'
+		java.srcDirs 'feat/src/client/java', 'hud/src/client/java'
 		resources.srcDirs 'hud/src/client/resources'
 	}
 }
