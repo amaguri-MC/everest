@@ -22,21 +22,26 @@ public class EverestScreenshotClientGameTest implements FabricClientGameTest {
 		ctx.runOnClient(mc -> {
 			mc.options.languageCode = "ja_jp";
 			mc.getLanguageManager().setSelected("ja_jp");
-			mc.reloadResourcePacks().join();
+			mc.reloadResourcePacks(); // join すると描画スレッドで待ち合わせて止まる
 		});
+		ctx.waitTicks(5);
+		ctx.waitFor(mc -> mc.getOverlay() == null, 2400);
+		System.out.println("[everest-test] language ready");
 
 		try (TestSingleplayerContext sp = ctx.worldBuilder().adjustSettings(EverestScreenshotClientGameTest::selectPreset).create()) {
 			// 新規ワールドの初回起動でスポーンは BC のはず
-			sp.getConnection().waitForChunksDownload();
+			System.out.println("[everest-test] world created");
+			sp.getConnection().waitForChunksDownload(6000);
 			ctx.waitTicks(40);
 			ctx.takeScreenshot("everest_0_spawn");
 			for (String[] s : SHOTS) {
 				sp.getServer().runCommand("execute as @a run everest tp " + s[0]);
 				ctx.waitTicks(20);
-				sp.getConnection().waitForChunksDownload();
+				sp.getConnection().waitForChunksDownload(6000);
 				ctx.waitTicks(100);
-				sp.getConnection().waitForChunksRender();
+				sp.getConnection().waitForChunksRender(6000);
 				ctx.takeScreenshot(s[1]);
+				System.out.println("[everest-test] shot " + s[1]);
 			}
 		}
 	}
