@@ -184,7 +184,7 @@ def snap_points(grid, pts, cfg):
         if p.get("mode") == "max":
             score = np.where(mask, -grid.elev, np.inf)
         else:
-            score = np.where(mask, np.abs(grid.elev - p["elev"]) + cfg["snap"]["dist_penalty"] * d, np.inf)
+            score = np.where(mask, np.abs(grid.elev - p["elev"]) + p.get("dist_penalty", cfg["snap"]["dist_penalty"]) * d, np.inf)
         i, j = np.unravel_index(np.argmin(score), score.shape)
         out.append({"name": p["name"], "label": p.get("label", p["name"]),
                     "i": int(i), "j": int(j), "e": float(E[i, j]), "n": float(N[i, j]),
@@ -364,11 +364,14 @@ def draw_3d(grid, cls, recs, wps, path, jp, exag=2.0):
     ax.set_box_aspect((xr, yr, zr * exag))
     ax.view_init(elev=27, azim=225)
     ax.plot([r["x"] for r in recs], [-r["z"] for r in recs], [r["elev"] + 40 for r in recs],
-            color="#d6002a", lw=2.5, zorder=10)
-    for w in wps:
-        ax.scatter([w["x"]], [-w["z"]], [w["elev"] + 150], color="#ffd400", edgecolor="black", s=30, zorder=11)
-        ax.text(w["x"], -w["z"], w["elev"] + 260, w["label"] if jp else w["name"], fontsize=9,
-                ha="center", zorder=12)
+            color="white", lw=9, zorder=9)
+    ax.plot([r["x"] for r in recs], [-r["z"] for r in recs], [r["elev"] + 40 for r in recs],
+            color="#d6002a", lw=5, zorder=10)
+    for k, w in enumerate(wps):
+        ax.scatter([w["x"]], [-w["z"]], [w["elev"] + 150], color="#ffd400", edgecolor="black", s=45, zorder=11)
+        ax.text(w["x"], -w["z"], w["elev"] + 350 + 330 * (k % 3), w["label"] if jp else w["name"],
+                fontsize=10, ha="center", zorder=12,
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="gray", alpha=0.9))
     ax.set_axis_off()
     ax.set_title("南西から見た立体図（高さ%.0f倍）" % exag if jp else "SW view (z x%.0f)" % exag)
     fig.savefig(path, bbox_inches="tight")
@@ -383,11 +386,16 @@ def draw_profile(recs, widx, wps, path, jp):
     fig, ax = plt.subplots(figsize=(14, 5.5), dpi=110)
     ax.fill_between(d / 1000, el, el.min() - 100, color="#cfd8e3")
     ax.plot(d / 1000, el, color="#d6002a", lw=2)
-    for k, w in zip(widx, wps):
+    offs = [(8, 10), (-8, 34), (-8, 10), (-8, 34), (-8, 10), (-8, 34), (-8, 62), (-8, 10)]
+    for n_, (k, w) in enumerate(zip(widx, wps)):
         ax.axvline(d[k] / 1000, color="gray", lw=0.6, ls=":")
         ax.plot(d[k] / 1000, el[k], "o", mfc="#ffd400", mec="black")
+        ox, oy = offs[n_ % len(offs)]
         ax.annotate(f"{w['label'] if jp else w['name']}\n{el[k]:.0f}m", (d[k] / 1000, el[k]),
-                    xytext=(-4, 8), textcoords="offset points", fontsize=9, ha="right")
+                    xytext=(ox, oy), textcoords="offset points", fontsize=9,
+                    ha="left" if ox > 0 else "right",
+                    bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="gray", alpha=0.9),
+                    arrowprops=dict(arrowstyle="-", color="gray", lw=0.6))
     ax.set_xlabel("水平距離 [km]" if jp else "Distance [km]")
     ax.set_ylabel("標高 [m]" if jp else "Elevation [m]")
     ax.set_title("ルート縦断図" if jp else "Route profile")
@@ -402,7 +410,7 @@ def draw_profile(recs, widx, wps, path, jp):
 
 # ---------------------------------------------------------------- 全体
 
-def correct_summit(grid, pts, radius=300.0, sigma=120.0):
+def correct_summit(grid, pts, radius=300.0, sigma=70.0):
     """30m DEM は山頂を低く丸めるので、山頂周辺を釣鐘形に持ち上げて想定標高に合わせる。"""
     s = pts[-1]
     E, N = grid.en_center()

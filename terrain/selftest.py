@@ -71,6 +71,21 @@ def main():
     # 山頂は東(+X)にあるはず、BC は西
     assert r["waypoints"][-1]["x"] > 1500
 
+    # 山頂補正: 南峰(216m)の持ち上がり<=5m、鞍部が残る
+    xe = (np.arange(90) + 0.5) * 10.0
+    raw = 8000 + 715 * np.exp(-((xe - 305) / 60) ** 2) + 738 * np.exp(-((xe - 525) / 60) ** 2)
+    g2 = build.Grid(np.tile(raw, (3, 1)), 10.0, 0.0, 30.0)
+    ps = [{"e": 305.0, "n": 15.0, "elev": 8749}, {"e": 525.0, "n": 15.0, "elev": 8849}]
+    before = raw.copy()
+    build.correct_summit(g2, ps)
+    row = g2.elev[1]
+    ix_s, ix_t = 30, 52
+    lift_s = row[ix_s] - before[ix_s]
+    assert lift_s <= 5, lift_s
+    sad = row[ix_s + 1:ix_t].min()
+    assert sad < row[ix_s] - 20 and sad < row[ix_t] - 20, (row[ix_s], sad, row[ix_t])
+    print("summit fix: south lift %.2f m, saddle %.1f (S %.1f / T %.1f)" % (lift_s, sad, row[ix_s], row[ix_t]))
+
     # y 上限超過で失敗終了
     bad = build.Grid(grid.elev + 2000, grid.res, grid.emin, grid.nmax)
     try:

@@ -1,13 +1,28 @@
 {
-  "bbox": {"lat_min": 27.950, "lat_max": 28.020, "lon_min": 86.830, "lon_max": 86.965},
+  "bbox": {
+    "lat_min": 27.95,
+    "lat_max": 28.02,
+    "lon_min": 86.83,
+    "lon_max": 86.965
+  },
   "utm_zone": 45,
   "crs": "EPSG:32645",
   "work_res": 10,
   "tile_size": 1024,
   "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_{tile}_DEM/Copernicus_DSM_COG_10_{tile}_DEM.tif",
-  "dem_tiles": ["N27_00_E086_00", "N28_00_E086_00"],
-  "world": {"y_offset": 6820, "y_floor": -2020, "y_max": 2031},
-  "snap": {"radius": 600, "dist_penalty": 0.1},
+  "dem_tiles": [
+    "N27_00_E086_00",
+    "N28_00_E086_00"
+  ],
+  "world": {
+    "y_offset": 6820,
+    "y_floor": -2020,
+    "y_max": 2031
+  },
+  "snap": {
+    "radius": 600,
+    "dist_penalty": 0.1
+  },
   "classify": {
     "rock_slope": 38,
     "moraine_max_elev": 5600,
@@ -18,15 +33,76 @@
     "wind_rock_elev": 7800,
     "wind_rock_slope": 25
   },
-  "route": {"slope_weight": 8.0, "slope_ref_deg": 30, "steep_deg": 36, "steep_penalty": 30.0},
+  "route": {
+    "slope_weight": 8.0,
+    "slope_ref_deg": 30,
+    "steep_deg": 36,
+    "steep_penalty": 30.0
+  },
   "points": [
-    {"name": "BC", "label": "ベースキャンプ", "lat": 28.0026, "lon": 86.8528, "elev": 5364},
-    {"name": "C1", "label": "キャンプ1", "lat": 27.9870, "lon": 86.8800, "elev": 6000},
-    {"name": "C2", "label": "キャンプ2", "lat": 27.9810, "lon": 86.9000, "elev": 6400},
-    {"name": "C3", "label": "キャンプ3", "lat": 27.9730, "lon": 86.9200, "elev": 7162},
-    {"name": "SouthCol", "label": "サウスコル", "lat": 27.9733, "lon": 86.9306, "elev": 7950},
-    {"name": "Balcony", "label": "バルコニー", "lat": 27.9780, "lon": 86.9300, "elev": 8382},
-    {"name": "SouthSummit", "label": "南峰", "lat": 27.9860, "lon": 86.9270, "elev": 8690},
-    {"name": "Summit", "label": "山頂", "lat": 27.98806, "lon": 86.92528, "elev": 8849, "mode": "max", "radius": 200}
+    {
+      "name": "BC",
+      "label": "ベースキャンプ",
+      "lat": 28.0026,
+      "lon": 86.8528,
+      "elev": 5364
+    },
+    {
+      "name": "C1",
+      "label": "キャンプ1",
+      "lat": 27.987,
+      "lon": 86.88,
+      "elev": 6000
+    },
+    {
+      "name": "C2",
+      "label": "キャンプ2",
+      "lat": 27.981,
+      "lon": 86.9,
+      "elev": 6400
+    },
+    {
+      "name": "C3",
+      "label": "キャンプ3",
+      "lat": 27.973,
+      "lon": 86.92,
+      "elev": 7162
+    },
+    {
+      "name": "SouthCol",
+      "label": "サウスコル",
+      "lat": 27.9733,
+      "lon": 86.93,
+      "elev": 7906,
+      "radius": 200,
+      "dist_penalty": 0.5
+    },
+    {
+      "name": "Balcony",
+      "label": "バルコニー",
+      "lat": 27.9785,
+      "lon": 86.929,
+      "elev": 8400,
+      "radius": 200,
+      "dist_penalty": 0.5
+    },
+    {
+      "name": "SouthSummit",
+      "label": "南峰",
+      "lat": 27.986,
+      "lon": 86.9265,
+      "elev": 8749,
+      "radius": 200,
+      "dist_penalty": 0.5
+    },
+    {
+      "name": "Summit",
+      "label": "山頂",
+      "lat": 27.98806,
+      "lon": 86.92528,
+      "elev": 8849,
+      "mode": "max",
+      "radius": 200
+    }
   ]
 }
