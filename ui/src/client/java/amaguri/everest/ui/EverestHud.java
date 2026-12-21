@@ -2,6 +2,9 @@ package amaguri.everest.ui;
 
 import amaguri.everest.body.BodyTemp;
 import amaguri.everest.body.client.BlizzardClient;
+import amaguri.everest.pack.Backpacks;
+import amaguri.everest.pack.Restrictions;
+import amaguri.everest.rescue.Rescue;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -22,8 +25,9 @@ import net.minecraft.world.level.dimension.DimensionType;
 /**
  * この企画用の HUD（バニラの部品だけで描く）。
  * エベレスト型の次元でサバイバル/アドベンチャーのとき:
- *  - バニラのホットバー → 「手」2 マスのホットバー（hud/hotbar を 2 マス分に切って使う）
- *  - 体力・満腹度・防具・経験値（バーとレベル） → 消す。代わりに左下に体温バー（白いボスバーを温度の色に染める）
+ *  - バニラのホットバー → 両手の 1 マス枠を 2 つ（hud/hotbar を切って使う。左＝左手、右＝右手）
+ *  - 体力・満腹度・防具・経験値（バーとレベル） → 消す。代わりに左下に体力（バニラのハート）と体温バー（白いボスバーを温度の色に染める）
+ *  - 倒れている間は、画面の中央下に手当ての案内
  *  - 右上に吹雪の表示
  * クリエ・スペクテイター・ほかの次元ではバニラのまま。F1 では全部消える。
  * 持ち物名（選択時に出る名前）はバニラの HELD_ITEM_TOOLTIP をそのまま使う（位置・フェードがバニラと同じ）。
@@ -36,7 +40,9 @@ public final class EverestHud {
 
 	// バニラのスプライト（ui/SPRITES.md に根拠）
 	static final Identifier HOTBAR = Identifier.withDefaultNamespace("hud/hotbar");
-	static final Identifier HOTBAR_SELECTION = Identifier.withDefaultNamespace("hud/hotbar_selection");
+	static final Identifier HEART_CONTAINER = Identifier.withDefaultNamespace("hud/heart/container");
+	static final Identifier HEART_FULL = Identifier.withDefaultNamespace("hud/heart/full");
+	static final Identifier HEART_HALF = Identifier.withDefaultNamespace("hud/heart/half");
 	static final Identifier BAR_BACKGROUND = Identifier.withDefaultNamespace("boss_bar/white_background");
 	static final Identifier BAR_PROGRESS = Identifier.withDefaultNamespace("boss_bar/white_progress");
 
@@ -44,7 +50,8 @@ public final class EverestHud {
 	private static final int HOTBAR_TEX_H = 22;
 	private static final int BOSS_TEX_W = 182;
 	private static final int BOSS_TEX_H = 5;
-	private static final int HANDS = 2;
+	/** 2 つの手の枠のすき間（1 マス 20px より少し狭い）。 */
+	private static final int HAND_GAP = 16;
 
 	public static void init() {
 		HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, vanilla -> (g, d) -> {
@@ -58,6 +65,12 @@ public final class EverestHud {
 		hideWhenRestricted(VanillaHudElements.EXPERIENCE_LEVEL);
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("everest", "body_temp_bar"), (g, d) -> {
 			if (restricted()) tempBar(g);
+		});
+		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("everest", "health_hearts"), (g, d) -> {
+			if (restricted()) hearts(g);
+		});
+		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("everest", "downed_message"), (g, d) -> {
+			if (restricted()) downed(g);
 		});
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("everest", "blizzard_label"), (g, d) -> {
 			if (restricted()) blizzard(g);
@@ -88,30 +101,62 @@ public final class EverestHud {
 		return mode != GameType.CREATIVE && mode != GameType.SPECTATOR;
 	}
 
-	/** 手 2 マス。バニラのホットバーと同じ高さ・同じ部品で、画面の中央に。 */
+	/** 両手の 2 マス。画面の中央から左右に離して、左＝左手（オフハンド）、右＝右手。 */
 	private static void hands(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer p = mc.player;
 		if (p == null || hidden(mc)) return;
-		int w = HANDS * 20 + 2; // 左右の縁 1px ずつ
-		int x = g.guiWidth() / 2 - w / 2;
+		int mid = g.guiWidth() / 2;
+		hand(g, mc, p, Restrictions.LEFT_HAND, mid - HAND_GAP / 2 - 22, 1);
+		hand(g, mc, p, Restrictions.RIGHT_HAND, mid + HAND_GAP / 2, 2);
+	}
+
+	private static void hand(GuiGraphicsExtractor g, Minecraft mc, LocalPlayer p, int slot, int x, int seed) {
 		int y = g.guiHeight() - 22;
-		// 左の縁＋2 マス、右の縁（スプライトの右端 1px）
-		g.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR, HOTBAR_TEX_W, HOTBAR_TEX_H, 0, 0, x, y, w - 1, 22);
-		g.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR, HOTBAR_TEX_W, HOTBAR_TEX_H, HOTBAR_TEX_W - 1, 0, x + w - 1, y, 1, 22);
-		int sel = p.getInventory().getSelectedSlot();
-		if (sel >= 0 && sel < HANDS) {
-			g.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_SELECTION, x - 1 + sel * 20, y - 1, 24, 23);
+		// 左の縁＋1 マス（21px）と、右の縁（スプライトの右端 1px）
+		g.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR, HOTBAR_TEX_W, HOTBAR_TEX_H, 0, 0, x, y, 21, 22);
+		g.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR, HOTBAR_TEX_W, HOTBAR_TEX_H, HOTBAR_TEX_W - 1, 0, x + 21, y, 1, 22);
+		ItemStack stack = p.getInventory().getItem(slot);
+		if (stack.isEmpty()) return;
+		g.item(p, stack, x + 3, y + 3, seed);
+		g.itemDecorations(mc.font, stack, x + 3, y + 3);
+	}
+
+	/** 体温の上に体力。バニラのハート 10 個（1 個 = 体力 2）。倒れている間は空。 */
+	private static void hearts(GuiGraphicsExtractor g) {
+		Minecraft mc = Minecraft.getInstance();
+		LocalPlayer p = mc.player;
+		if (p == null || hidden(mc)) return;
+		int halves = Rescue.isDowned(p) ? 0 : (int) Math.ceil(p.getHealth());
+		// 体温の文字（tempBar の 1 行目）のすぐ上
+		int y = g.guiHeight() - 9 - mc.font.lineHeight - 2 - 11;
+		for (int i = 0; i < 10; i++) {
+			int x = 6 + i * 8;
+			g.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_CONTAINER, x, y, 9, 9);
+			if (i * 2 + 1 < halves) {
+				g.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_FULL, x, y, 9, 9);
+			} else if (i * 2 + 1 == halves) {
+				g.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_HALF, x, y, 9, 9);
+			}
 		}
-		int seed = 1;
-		for (int i = 0; i < HANDS; i++) {
-			ItemStack stack = p.getInventory().getItem(i);
-			if (stack.isEmpty()) continue;
-			int ix = x + 3 + i * 20;
-			int iy = g.guiHeight() - 19;
-			g.item(p, stack, ix, iy, seed++);
-			g.itemDecorations(mc.font, stack, ix, iy);
+	}
+
+	/** 倒れている間の案内。画面の中央下（アクションバーより上）に、バニラの文字（影付き）で。 */
+	private static void downed(GuiGraphicsExtractor g) {
+		Minecraft mc = Minecraft.getInstance();
+		LocalPlayer p = mc.player;
+		if (p == null || hidden(mc) || !Rescue.isDowned(p)) return;
+		int y = g.guiHeight() - 96;
+		if (Backpacks.canSelfTreat(p)) {
+			centered(g, mc.font, Component.translatable("everest.ui.downed.self"), y, UiModel.WHITE);
+			centered(g, mc.font, Component.translatable("everest.ui.downed.key", Component.keybind("key.inventory")), y + 12, UiModel.GRAY);
+		} else {
+			centered(g, mc.font, Component.translatable("everest.ui.downed.wait"), y, UiModel.WHITE);
 		}
+	}
+
+	private static void centered(GuiGraphicsExtractor g, Font font, Component c, int y, int color) {
+		g.text(font, c, (g.guiWidth() - font.width(c)) / 2, y, color, true);
 	}
 
 	/** 左下の体温: 1 行目「体温 92 ぽかぽか 0:42」、2 行目に白いボスバーを温度の色に染めたバー。 */

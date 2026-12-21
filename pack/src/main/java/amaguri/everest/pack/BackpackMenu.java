@@ -6,11 +6,12 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * リュックのメニュー。スロット 0〜5 がリュック、6〜7 が自分の手（ホットバーの 0 と 1）。
+ * リュックのメニュー。スロット 0〜5 がリュック、6 が左手（オフハンド）、7 が右手（ホットバー 0）。
  * サーバー側はリュックの Container（持ち主の attachment か置いたブロック）を直接渡す。クライアント側は空の SimpleContainer で、
  * 中身はバニラのメニュー同期で届く。独自の payload は使わない。
  */
@@ -38,9 +39,9 @@ public final class BackpackMenu extends AbstractContainerMenu {
 		for (int i = 0; i < PACK_SLOTS; i++) {
 			addSlot(new Slot(pack, i, BackpackLayout.packX(i), BackpackLayout.packY(i)));
 		}
-		for (int i = 0; i < HAND_SLOTS; i++) {
-			addSlot(new Slot(inventory, i, BackpackLayout.handX(i), BackpackLayout.handY(i)));
-		}
+		// 画面の並びどおり 左手 → 右手
+		addSlot(new Slot(inventory, Restrictions.LEFT_HAND, BackpackLayout.handX(0), BackpackLayout.handY(0)));
+		addSlot(new Slot(inventory, Restrictions.RIGHT_HAND, BackpackLayout.handX(1), BackpackLayout.handY(1)));
 	}
 
 	public int colorId() {
@@ -57,7 +58,7 @@ public final class BackpackMenu extends AbstractContainerMenu {
 		ItemStack copy = stack.copy();
 		boolean moved;
 		if (index < PACK_SLOTS) {
-			moved = moveItemStackTo(stack, PACK_SLOTS, PACK_SLOTS + HAND_SLOTS, false);
+			moved = moveItemStackTo(stack, PACK_SLOTS, PACK_SLOTS + HAND_SLOTS, true); // 右手が先
 		} else {
 			moved = moveItemStackTo(stack, 0, PACK_SLOTS, false);
 		}
@@ -70,6 +71,15 @@ public final class BackpackMenu extends AbstractContainerMenu {
 			slot.setChanged();
 		}
 		return copy;
+	}
+
+	/** 数字キーでの入れ替えは、手ではないマスへ物が行くので無効（F の左手との入れ替えは使える）。 */
+	@Override
+	public void clicked(int slotId, int button, ContainerInput input, Player player) {
+		if (input == ContainerInput.SWAP && !Restrictions.isHand(button)) {
+			return;
+		}
+		super.clicked(slotId, button, input, player);
 	}
 
 	@Override

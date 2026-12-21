@@ -1,6 +1,7 @@
 package amaguri.everest.pack;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -12,15 +13,28 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
 /**
- * 持ち物制限。エベレスト型の次元でサバイバル／アドベンチャーのとき、使える持ち物は「手」2 マス（ホットバーの 0 と 1）だけ。
- * ほかのマス（ホットバー 2〜8・メインインベントリ・防具・オフハンド）に入ったものは手かリュック代わりの足元へ戻す。
+ * 持ち物制限。エベレスト型の次元でサバイバル／アドベンチャーのとき、使える持ち物は両手の 2 マス（右手＝ホットバー 0、左手＝オフハンド）だけ。
+ * 選択スロットは 0 に固定。ほかのマス（ホットバー 1〜8・メインインベントリ・防具）に入ったものは手かリュック代わりの足元へ戻す。
  * 拾うアイテムは、手に入る空きがなければ拾わせない（拾い遅延をかけ続ける）。
  * ミックスインは使わず、サーバーの毎 tick の見張りで実現している。
  */
 public final class Restrictions {
 	private Restrictions() {}
 
-	public static final int HAND_SLOTS = 2;
+	/** 右手（メインハンド）のインベントリ番号。選択スロットはここに固定する。 */
+	public static final int RIGHT_HAND = 0;
+	/** 左手（オフハンド）のインベントリ番号。 */
+	public static final int LEFT_HAND = Inventory.SLOT_OFFHAND;
+
+	public static boolean isHand(int slot) {
+		return slot == RIGHT_HAND || slot == LEFT_HAND;
+	}
+
+	/** 手のマス。右手が先（物はこの順に入る）。 */
+	private static int[] hands() {
+		return new int[] {RIGHT_HAND, LEFT_HAND};
+	}
+
 	/** プリセットでは地上界が「型だけ」エベレストになるので、次元の型で判定する。 */
 	public static boolean isEverest(Level level) {
 		return level.dimensionTypeRegistration().is(ResourceKey.create(Registries.DIMENSION_TYPE,
@@ -41,7 +55,7 @@ public final class Restrictions {
 
 	/** 手の 2 マスのどちらかに、この stack を（一部でも）入れられるか。 */
 	public static boolean handCanAccept(Inventory inv, ItemStack stack) {
-		for (int i = 0; i < HAND_SLOTS; i++) {
+		for (int i : hands()) {
 			ItemStack cur = inv.getItem(i);
 			if (cur.isEmpty()) {
 				return true;
@@ -69,18 +83,19 @@ public final class Restrictions {
 	}
 
 	/**
-	 * 手以外のマスに入っているものを手へ移す。手が埋まっていたら足元に落とす（拾い遅延つき）。移した／落とした個数を返す。
-	 * 選んでいるホットバーが 0・1 以外なら 0 に戻す。
+	 * 手以外のマスに入っているものを手へ移す（右手優先）。手が埋まっていたら足元に落とす（拾い遅延つき）。移した／落とした個数を返す。
+	 * 選んでいるホットバーが 0 以外なら 0 に戻し、クライアントにも知らせる。
 	 */
 	public static int enforce(ServerPlayer p) {
 		Inventory inv = p.getInventory();
-		if (inv.getSelectedSlot() >= HAND_SLOTS) {
-			inv.setSelectedSlot(0);
+		if (inv.getSelectedSlot() != RIGHT_HAND) {
+			inv.setSelectedSlot(RIGHT_HAND);
+			p.connection.send(new ClientboundSetHeldSlotPacket(RIGHT_HAND));
 		}
 		int moved = 0;
-		for (int i = HAND_SLOTS; i < inv.getContainerSize(); i++) {
+		for (int i = 0; i < inv.getContainerSize(); i++) {
 			ItemStack st = inv.getItem(i);
-			if (st.isEmpty()) {
+			if (isHand(i) || st.isEmpty()) {
 				continue;
 			}
 			inv.setItem(i, ItemStack.EMPTY);
@@ -93,20 +108,22 @@ public final class Restrictions {
 		return moved;
 	}
 
+	/** まず同じ物に重ね、残りを空いている手へ。どちらも右手が先。 */
 	private static ItemStack intoHands(Inventory inv, ItemStack stack) {
-		for (int i = 0; i < HAND_SLOTS && !stack.isEmpty(); i++) {
+		for (int i : hands()) {
 			ItemStack cur = inv.getItem(i);
-			if (cur.isEmpty()) {
-				inv.setItem(i, stack);
-				return ItemStack.EMPTY;
-			}
-			if (ItemStack.isSameItemSameComponents(cur, stack)) {
-				int room = cur.getMaxStackSize() - cur.getCount();
-				int add = Math.min(room, stack.getCount());
+			if (!cur.isEmpty() && ItemStack.isSameItemSameComponents(cur, stack)) {
+				int add = Math.min(cur.getMaxStackSize() - cur.getCount(), stack.getCount());
 				if (add > 0) {
 					cur.grow(add);
 					stack.shrink(add);
 				}
+			}
+		}
+		for (int i : hands()) {
+			if (!stack.isEmpty() && inv.getItem(i).isEmpty()) {
+				inv.setItem(i, stack);
+				return ItemStack.EMPTY;
 			}
 		}
 		return stack;

@@ -13,5 +13,6 @@ public final class Everest implements ModInitializer {
 		amaguri.everest.body.BodyTemp.init();         // W10: 体温・吹雪・スープ
 		amaguri.everest.tent.Tents.init();            // W11: テント
 		amaguri.everest.pack.Backpacks.init();        // W12: リュック・持ち物制限
+		amaguri.everest.rescue.RescueInit.init();     // W16: 倒れる・応急キット（Backpacks の後）
 	}
 }

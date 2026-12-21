@@ -106,19 +106,19 @@ public class BodyTempGameTest {
 		helper.succeed();
 	}
 
-	/** スープ: +60（上限 100）、そのあと 60 秒は冷えない。調理は 5 秒、離れると中止。 */
+	/** スープ: 屋外は +30（上限 100）、そのあと 60 秒は冷えない。調理は 5 秒、離れると中止。 */
 	@GameTest
 	public void soupGivesSixtyAndSixtySecondsOfWarmth(GameTestHelper helper) {
 		ServerPlayer p = helper.makeMockServerPlayerInLevel();
 		reset(p, 20);
 		BodyTemp.drinkSoup(p);
-		check(near(BodyTemp.get(p), 80, 0.001), "+60: " + BodyTemp.get(p));
+		check(near(BodyTemp.get(p), 50, 0.001), "+30: " + BodyTemp.get(p));
 		check(BodyTemp.warmTicks(p) == 1200, "ぽかぽか 60 秒: " + BodyTemp.warmTicks(p));
 		BodyTemp.step(p, 1180, 8800, false, false);
-		check(near(BodyTemp.get(p), 80, 0.001), "59 秒はまったく冷えない: " + BodyTemp.get(p));
+		check(near(BodyTemp.get(p), 50, 0.001), "59 秒はまったく冷えない: " + BodyTemp.get(p));
 		BodyTemp.step(p, 40, 8800, false, false);
-		check(near(BodyTemp.get(p), 80 - 12.5 * 20 / 1200.0, 0.001), "60 秒を過ぎたら冷える: " + BodyTemp.get(p));
-		reset(p, 70);
+		check(near(BodyTemp.get(p), 50 - 12.5 * 20 / 1200.0, 0.001), "60 秒を過ぎたら冷える: " + BodyTemp.get(p));
+		reset(p, 80);
 		BodyTemp.drinkSoup(p);
 		check(near(BodyTemp.get(p), 100, 0.001), "上限 100: " + BodyTemp.get(p));
 		check(BodyModel.cookTicks(false, false) == 100, "調理 5 秒");
@@ -138,7 +138,7 @@ public class BodyTempGameTest {
 		}
 		check(near(BodyTemp.get(p), 20, 0.001) && Soup.isCooking(p), "99 tick ではまだ飲んでいない: " + BodyTemp.get(p));
 		Soup.tick(p);
-		check(near(BodyTemp.get(p), 80, 0.001), "100 tick で +60: " + BodyTemp.get(p));
+		check(near(BodyTemp.get(p), 50, 0.001), "100 tick で +30: " + BodyTemp.get(p));
 		check(!Soup.isCooking(p) && !level.getBlockState(burner).getValue(GasBurnerBlock.LIT), "終わったら火が消える");
 		check(BodyTemp.warmTicks(p) == 1200, "飲んだあとぽかぽか");
 
@@ -182,7 +182,7 @@ public class BodyTempGameTest {
 		check(p.isAlive() && p.getHealth() == health, "死なない・ダメージなし");
 		check(near(speed.getValue() / base, 0.15, 1e-6), "0 で −85%");
 		BodyTemp.drinkSoup(p);
-		check(near(speed.getValue() / base, 1.0, 1e-6), "体温 60 で元の速さ: " + speed.getValue() / base);
+		check(near(speed.getValue() / base, 1.0, 1e-6), "体温 30 で元の速さ: " + speed.getValue() / base);
 		check(!speed.hasModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("everest", "body_temp_slow")), "modifier が外れる");
 		BodyTemp.set(p, 500);
 		check(BodyTemp.get(p) == 100.0, "上限 100");

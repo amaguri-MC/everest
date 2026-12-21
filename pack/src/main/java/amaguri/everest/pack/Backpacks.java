@@ -1,5 +1,6 @@
 package amaguri.everest.pack;
 
+import amaguri.everest.rescue.Rescue;
 import com.mojang.serialization.Codec;
 import java.util.Optional;
 import java.util.UUID;
@@ -11,6 +12,7 @@ import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -46,7 +48,7 @@ public final class Backpacks {
 	private static final Logger LOGGER = LoggerFactory.getLogger("everest-pack");
 
 	/** 初期の中身（W10/W11 のアイテム ID）。未登録の ID は飛ばす。 */
-	public static final String[] STARTER_ITEMS = {"gas_burner", "kocher", "tent"};
+	public static final String[] STARTER_ITEMS = {"gas_burner", "kocher", "tent", "first_aid_kit"};
 
 	/** 背負っている間の中身（永続）。置いている間はブロックエンティティが持つので、ここは空になる。 */
 	public static final AttachmentType<PackContents> CONTENTS = AttachmentRegistry.create(id("backpack_contents"), b -> b
@@ -57,6 +59,13 @@ public final class Backpacks {
 	/** リュックの色（全員に同期）。 */
 	public static final AttachmentType<DyeColor> COLOR = AttachmentRegistry.create(id("backpack_color"), b -> b
 		.persistent(DyeColor.CODEC).copyOnDeath().syncWith(DyeColor.STREAM_CODEC, AttachmentSyncPredicate.all()));
+
+	/** 下ろした場所（永続）。倒れた本人が開くとき、離れた所のリュックを呼び戻すのに使う。 */
+	public static final AttachmentType<GlobalPos> PLACED_AT = AttachmentRegistry.create(id("backpack_placed_at"), b -> b
+		.persistent(GlobalPos.CODEC).copyOnDeath());
+	/** 倒れていて自分で手当てできる（ソロ・全滅）。サーバーが毎 tick 更新し、本人のクライアントへ同期する。 */
+	public static final AttachmentType<Boolean> SELF_TREAT = AttachmentRegistry.create(id("backpack_self_treat"), b -> b
+		.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.targetOnly()));
 
 	public static final BackpackBlock BLOCK = registerBlock();
 	public static final BlockEntityType<BackpackBlockEntity> BLOCK_ENTITY = Registry.register(
@@ -163,13 +172,17 @@ public final class Backpacks {
 		}
 		contentsOf(p).clearContent();
 		p.setAttached(WORN, false);
+		p.setAttached(PLACED_AT, GlobalPos.of(level.dimension(), pos.immutable()));
 		level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 0.8F, 1.0F);
 		return true;
 	}
 
 	/** 下ろしたリュックを背負い直す（下ろした本人のみ）。 */
 	public static boolean pickUp(ServerPlayer p, BlockPos pos) {
-		ServerLevel level = p.level();
+		return pickUp(p, p.level(), pos);
+	}
+
+	private static boolean pickUp(ServerPlayer p, ServerLevel level, BlockPos pos) {
 		if (isWorn(p) || !(level.getBlockEntity(pos) instanceof BackpackBlockEntity be)) {
 			return false;
 		}
@@ -180,6 +193,7 @@ public final class Backpacks {
 		be.contents().clearContent();
 		level.removeBlock(pos, false);
 		p.setAttached(WORN, true);
+		p.removeAttached(PLACED_AT);
 		level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 0.8F, 1.2F);
 		return true;
 	}
@@ -206,6 +220,38 @@ public final class Backpacks {
 		double backX = Math.sin(yaw);   // 前向きは (-sin, cos)。背中側はその逆
 		double backZ = -Math.cos(yaw);
 		return (vx - tx) * backX + (vz - tz) * backZ >= 0.0;
+	}
+
+	/** 倒れていて、自分で手当てできる状況か（サーバー側の判定）。 */
+	static boolean maySelfTreat(ServerPlayer p) {
+		return Rescue.isDowned(p) && Rescue.canOpenOwnPack(p);
+	}
+
+	/** 本人のクライアントでも読める版（HUD と E キー用）。 */
+	public static boolean canSelfTreat(Player p) {
+		return p.getAttachedOrElse(SELF_TREAT, false);
+	}
+
+	/**
+	 * 倒れた本人が自分のリュックを開く（ソロ・全滅のときだけ）。
+	 * 下ろしたまま倒れた場合は、詰まないように背中へ呼び戻してから開く。
+	 */
+	public static boolean openOwn(ServerPlayer p) {
+		if (!maySelfTreat(p)) {
+			return false;
+		}
+		GlobalPos at = p.getAttached(PLACED_AT);
+		if (!isWorn(p) && at != null) {
+			ServerLevel level = p.level().getServer().getLevel(at.dimension());
+			if (level != null) {
+				pickUp(p, level, at.pos());
+			}
+		}
+		if (!isWorn(p)) {
+			return false;
+		}
+		return open(p, Component.translatable("container.everest.backpack"), contentsOf(p),
+			q -> q == p && isWorn(p) && maySelfTreat(p), colorOf(p));
 	}
 
 	/** 仲間の背中のリュックを開く。 */

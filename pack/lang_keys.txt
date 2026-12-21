@@ -2,7 +2,6 @@
 container.everest.backpack=リュック
 container.everest.backpack.other=%sのリュック
 block.everest.backpack=リュック
-everest.pack.hands=手
 everest.pack.msg.put_down=リュックを下ろしました
 everest.pack.msg.picked_up=リュックを背負いました
 everest.pack.msg.no_space=ここにはリュックを下ろせません
@@ -27,3 +26,8 @@ everest.pack.color.brown=茶
 everest.pack.color.green=緑
 everest.pack.color.red=赤
 everest.pack.color.black=黒
+everest.pack.hand.left=左手
+everest.pack.hand.right=右手
+everest.ui.downed.self=ザックを開いて応急キットを使おう
+everest.ui.downed.wait=倒れた… 仲間に応急キットで手当てしてもらおう
+everest.ui.downed.key=%sキーでザックを開く

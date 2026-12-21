@@ -22,3 +22,14 @@
 - スプライト名の文字列（ui/SPRITES.md）。
 - `blitSprite(…, int×8)` の引数順は 1.21 と同じ (texW, texH, u, v, x, y, w, h[, color]) と見ている。スクショで確認。
 - Fabric の HUD 要素が F1 で自動で隠れるか → 自前で `Hud.isHidden()` を見ている（二重でも害なし）。
+
+## W17 追記
+
+| 使用 API | apidump の場所 | 結果 |
+|---|---|---|
+| `GuiGraphicsExtractor.blitSprite(RenderPipeline, Identifier, int×4)`（ハート） | minecraft-client/.../client/gui.txt | 確認 |
+| `Component.keybind(String)` | minecraft/.../network/chat.txt | 確認 |
+| `LivingEntity.getHealth()` | minecraft/.../world/entity.txt | 確認 |
+| `Inventory.SLOT_OFFHAND` | world/entity/player.txt | 確認 |
+
+未確認: ハートのスプライト名 `hud/heart/container|full|half`（dump には文字列が出ない。スクショで確認）。

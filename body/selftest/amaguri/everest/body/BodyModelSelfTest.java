@@ -42,13 +42,16 @@ public final class BodyModelSelfTest {
 		check(near(r.temp(), 50), "shelter +20/min: " + r.temp());
 		check(near(BodyModel.step(95, 0, 1200, 8000, true, true).temp(), 100), "shelter cap");
 		// スープ
-		r = BodyModel.drink(20);
-		check(near(r.temp(), 80) && r.warmTicks() == 1200, "soup +60");
-		check(near(BodyModel.drink(70).temp(), 100), "soup cap");
+		r = BodyModel.drink(20, false);
+		check(near(r.temp(), 50) && r.warmTicks() == 1200, "soup +30");
+		check(near(BodyModel.drink(80, false).temp(), 100), "soup cap");
+		check(near(BodyModel.drink(5, true).temp(), 100), "soup in tent");
+		check(BodyModel.soupHealth(4, 20, false) == 10 && BodyModel.soupHealth(18, 20, false) == 20
+			&& BodyModel.soupHealth(1, 20, true) == 20, "soup health");
 		r = BodyModel.step(r.temp(), r.warmTicks(), 1199, 8000, false, false);
-		check(near(r.temp(), 80), "warm 59.95s no loss " + r.temp());
+		check(near(r.temp(), 50), "warm 59.95s no loss " + r.temp());
 		r = BodyModel.step(r.temp(), r.warmTicks(), 1200, 8000, false, false);
-		check(near(r.temp(), 80 - 12.5 * (1199.0 / 1200.0)), "after warm loss " + r.temp());
+		check(near(r.temp(), 50 - 12.5 * (1199.0 / 1200.0)), "after warm loss " + r.temp());
 		// 0 で止まる
 		check(near(BodyModel.step(1, 0, 20 * 600, 8848, true, false).temp(), 0), "floor 0");
 		// 速度

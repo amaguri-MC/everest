@@ -36,7 +36,6 @@
  "container.everest.backpack": "ザック",
  "container.everest.backpack.other": "%sのザック",
  "block.everest.backpack": "ザック",
- "everest.pack.hands": "手",
  "everest.pack.msg.put_down": "ザックを下ろしました",
  "everest.pack.msg.picked_up": "ザックを背負いました",
  "everest.pack.msg.no_space": "ここにはザックを下ろせません",
@@ -66,5 +65,19 @@
  "everest.ui.heavy": "足が重い…",
  "everest.ui.frozen": "からだが動かない…",
  "everest.ui.blizzard": "❄ 吹雪",
- "everest.ui.pack.hint": "クリックで 手⇔ザック を入れかえ・Esc で閉じる"
+ "everest.ui.pack.hint": "クリックで 手⇔ザック を入れかえ・Esc で閉じる",
+ "everest.pack.hand.left": "左手",
+ "everest.pack.hand.right": "右手",
+ "everest.ui.downed.self": "ザックを開いて応急キットを使おう",
+ "everest.ui.downed.wait": "倒れた… 仲間に応急キットで手当てしてもらおう",
+ "everest.ui.downed.key": "%sキーでザックを開く",
+ "item.everest.first_aid_kit": "応急キット",
+ "everest.rescue.treating": "手当て中 %s %s%%",
+ "everest.rescue.being_treated": "手当てしてもらっている %s %s%%",
+ "everest.rescue.cancel": "手当てが中断された",
+ "everest.rescue.revived": "手当てで立ち上がれるようになった",
+ "everest.rescue.done": "%s の手当てが終わった",
+ "everest.rescue.busy": "ほかの人が手当て中",
+ "everest.rescue.wait": "仲間の手当てを待とう",
+ "everest.rescue.wipe": "全員倒れた… 自分で応急キットを使おう"
 }

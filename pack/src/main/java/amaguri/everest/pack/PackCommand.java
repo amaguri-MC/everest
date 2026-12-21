@@ -13,7 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.DyeColor;
 
 /**
- * /everest pack color [色名]（本人用・OP 不要）。色名の補完は英語 ID、表示は日本語。
+ * /everest pack color [色名]（本人用・OP 不要）と /everest pack open（倒れた本人用）。色名の補完は英語 ID、表示は日本語。
  * 注意: /everest のルートに OP 要求が付いていると、ほかの人は使えない。要求は tp などの子ノードに付けること。
  * 念のため同じ内容を /everestpack color としても登録する。
  */
@@ -22,9 +22,15 @@ final class PackCommand {
 
 	static void init() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> {
-			dispatcher.register(Commands.literal("everest").then(Commands.literal("pack").then(colorNode())));
-			dispatcher.register(Commands.literal("everestpack").then(colorNode()));
+			dispatcher.register(Commands.literal("everest").then(Commands.literal("pack").then(colorNode()).then(openNode())));
+			dispatcher.register(Commands.literal("everestpack").then(colorNode()).then(openNode()));
 		});
+	}
+
+	/** 倒れた本人が自分のリュックを開く（クライアントが E キーで送る）。条件はサーバーで確かめる。 */
+	private static LiteralArgumentBuilder<CommandSourceStack> openNode() {
+		return Commands.literal("open")
+			.executes(c -> Backpacks.openOwn(c.getSource().getPlayerOrException()) ? 1 : 0);
 	}
 
 	private static LiteralArgumentBuilder<CommandSourceStack> colorNode() {

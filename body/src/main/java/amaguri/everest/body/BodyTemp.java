@@ -179,9 +179,14 @@ public final class BodyTemp {
 		applyModifiers(p);
 	}
 
-	/** スープを飲んだ: +60（上限 100）、60 秒は冷えない。 */
+	/** スープを飲んだ: 屋外は体温 +30・体力 +6、テントの中はどちらも満タン。60 秒は冷えない。 */
 	public static void drinkSoup(ServerPlayer p) {
-		BodyModel.Result r = BodyModel.drink(get(p));
+		drinkSoup(p, Tents.isSheltered(p));
+	}
+
+	public static void drinkSoup(ServerPlayer p, boolean sheltered) {
+		p.setHealth(BodyModel.soupHealth(p.getHealth(), p.getMaxHealth(), sheltered));
+		BodyModel.Result r = BodyModel.drink(get(p), sheltered);
 		p.setAttached(TEMP, r.temp());
 		p.setAttached(WARM, r.warmTicks());
 		applyModifiers(p);

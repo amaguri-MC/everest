@@ -27,6 +27,7 @@
 		{
 			"config": "everest_body.mixins.json",
 			"environment": "client"
-		}
+		},
+		"everest_rescue.mixins.json"
 	]
 }

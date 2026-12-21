@@ -23,6 +23,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -67,7 +68,7 @@ public class BackpackGameTest {
 				expected++;
 			}
 		}
-		check(expected >= 1, "初期アイテム（gas_burner・kocher・tent）が 1 つも登録されていない");
+		check(expected >= 1, "初期アイテム（gas_burner・kocher・tent・first_aid_kit）が 1 つも登録されていない");
 		for (int i = expected; i < 6; i++) {
 			check(c.getItem(i).isEmpty(), "残りは空: " + i);
 		}
@@ -150,6 +151,8 @@ public class BackpackGameTest {
 		// 誰でも開ける（メニューの中身はリュックそのもの）
 		BackpackMenu menu = new BackpackMenu(7, other.getInventory(), be.contents(), p -> true, color.getId());
 		check(menu.slots.size() == 8, "リュック 6 ＋ 手 2");
+		check(menu.getSlot(6).getContainerSlot() == Restrictions.LEFT_HAND, "手の左のマスはオフハンド");
+		check(menu.getSlot(7).getContainerSlot() == Restrictions.RIGHT_HAND, "手の右のマスはホットバー 0");
 		check(ItemStack.matches(menu.getSlot(5).getItem(), marker), "メニューにリュックの中身が見える");
 
 		// 他人は背負い直せない
@@ -171,13 +174,17 @@ public class BackpackGameTest {
 		PackContents pack = new PackContents();
 		Inventory inv = p.getInventory();
 		BackpackMenu menu = new BackpackMenu(3, inv, pack, x -> true, 0);
-		inv.setItem(0, new ItemStack(Items.STONE, 4));
+		inv.setItem(Restrictions.LEFT_HAND, new ItemStack(Items.STONE, 4));
 		menu.quickMoveStack(p, 6);
-		check(inv.getItem(0).isEmpty(), "手から出る");
+		check(inv.getItem(Restrictions.LEFT_HAND).isEmpty(), "左手から出る");
 		check(pack.getItem(0).is(Items.STONE) && pack.getItem(0).getCount() == 4, "リュックの先頭に入る");
 		menu.quickMoveStack(p, 0);
 		check(pack.getItem(0).isEmpty(), "リュックから出る");
-		check(inv.getItem(0).is(Items.STONE), "手に戻る（手の 0 が空いている）");
+		check(inv.getItem(0).is(Items.STONE), "右手が先に埋まる");
+		check(inv.getItem(Restrictions.LEFT_HAND).isEmpty(), "左手は空のまま");
+		// 数字キーの入れ替えは、手以外のマスへは効かない
+		menu.clicked(7, 3, ContainerInput.SWAP, p);
+		check(inv.getItem(0).is(Items.STONE) && inv.getItem(3).isEmpty(), "数字キーで手から出ない");
 		helper.succeed();
 	}
 
@@ -191,9 +198,10 @@ public class BackpackGameTest {
 		check(Restrictions.applies(true, false), "エベレストのサバイバルは制限");
 		// 手が空いていれば、バニラの add でも手（0, 1）へ入る
 		check(inv.add(new ItemStack(Items.STONE, 3)), "拾える");
-		check(inv.getItem(0).is(Items.STONE), "手の 0 に入る");
+		check(inv.getItem(0).is(Items.STONE), "右手に入る");
 		check(inv.add(new ItemStack(Items.DIRT, 2)), "拾える");
-		check(inv.getItem(1).is(Items.DIRT), "手の 1 に入る");
+		Restrictions.enforce(p); // バニラは 1 番へ入れるので、見張りが左手へ移す
+		check(inv.getItem(1).isEmpty() && inv.getItem(Restrictions.LEFT_HAND).is(Items.DIRT), "2 つ目は左手に入る");
 		// 手がふさがっていれば拾わせない
 		ItemEntity ie = new ItemEntity(level, p.getX(), p.getY(), p.getZ(), new ItemStack(Items.APPLE, 1));
 		ie.setNoPickUpDelay();
@@ -209,15 +217,15 @@ public class BackpackGameTest {
 		inv.setSelectedSlot(6);
 		Restrictions.enforce(p);
 		check(inv.getItem(5).isEmpty() && inv.getItem(20).isEmpty(), "手以外のマスは空にされる");
-		check(inv.getSelectedSlot() <= 1, "選ぶ手は 0 か 1");
+		check(inv.getSelectedSlot() == 0, "選ぶマスは 0 に固定");
 		check(countItems(level, p) == before + 2, "手がふさがっているので落ちる");
 		// 手が空けば、手へ移る
-		inv.setItem(1, ItemStack.EMPTY);
+		inv.setItem(Restrictions.LEFT_HAND, ItemStack.EMPTY);
 		inv.setItem(7, new ItemStack(Items.COAL, 2));
 		Restrictions.enforce(p);
-		check(inv.getItem(7).isEmpty() && inv.getItem(1).is(Items.COAL), "手が空いていれば手へ移る");
+		check(inv.getItem(7).isEmpty() && inv.getItem(Restrictions.LEFT_HAND).is(Items.COAL), "手が空いていれば手へ移る");
 		// 手が空いていれば拾える（見張りは遅延をかけない）
-		inv.setItem(1, ItemStack.EMPTY);
+		inv.setItem(Restrictions.LEFT_HAND, ItemStack.EMPTY);
 		ItemEntity ie2 = new ItemEntity(level, p.getX(), p.getY(), p.getZ(), new ItemStack(Items.APPLE, 1));
 		ie2.setNoPickUpDelay();
 		level.addFreshEntity(ie2);

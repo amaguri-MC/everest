@@ -20,9 +20,9 @@ public final class BackpackLayout {
 		return 18 + (i / 3) * 18;
 	}
 
-	/** 手 2 マス（ホットバーの 0 と 1）: 中央に 2 つ。 */
+	/** 手 2 マス（0=左手、1=右手）: HUD と同じく 1 マスぶん離し、リュックの左右の列の下に。 */
 	public static int handX(int i) {
-		return 71 + i * 18;
+		return 62 + i * 36;
 	}
 
 	public static int handY(int i) {
@@ -32,6 +32,5 @@ public final class BackpackLayout {
 	/** 見出しは中央寄せ（x は画面側で文字幅から決める）。 */
 	public static final int TITLE_X = 8;
 	public static final int TITLE_Y = 6;
-	public static final int HANDS_LABEL_X = 8;
 	public static final int HANDS_LABEL_Y = 61;
 }

@@ -10,7 +10,8 @@
 			"amaguri.everest.test.EverestFeaturesGameTest",
 			"amaguri.everest.test.TentGameTest",
 			"amaguri.everest.test.BodyTempGameTest",
-			"amaguri.everest.test.BackpackGameTest"
+			"amaguri.everest.test.BackpackGameTest",
+			"amaguri.everest.test.RescueGameTest"
 		],
 		"fabric-client-gametest": [
 			"amaguri.everest.test.EverestIrisClientGameTest",

@@ -34,3 +34,16 @@
 - モデルの UV 展開（上・下・左・前・右・後）と見本画像の対応は、バニラの標準展開を前提にした。実機で上下の向きだけ確認。
 - gametest のモックプレイヤーで同期つき attachment を設定できるか（Fabric の同期処理がモックの接続で落ちないか）。
 - ブロック破壊禁止は PlayerBlockBreakEvents.BEFORE。爆発などは強度 -1 の耐性（3600000）で防ぐ。
+
+## W17（両手・倒れた本人のリュック）追記
+
+| 使用 API | dump の場所 |
+|---|---|
+| `Inventory.SLOT_OFFHAND / getSelectedSlot / setSelectedSlot` | minecraft/.../world/entity/player.txt |
+| `ClientboundSetHeldSlotPacket(int)`、`ServerPlayer.connection`、`ServerGamePacketListenerImpl.send(Packet)` | network/protocol/game.txt, server/level.txt, server/network.txt |
+| `AbstractContainerMenu.clicked(int,int,ContainerInput,Player)`、`ContainerInput.SWAP`、`Slot.getContainerSlot` | world/inventory.txt |
+| `GlobalPos.of / CODEC / dimension / pos`、`MinecraftServer.getLevel`、`ServerLevel.getServer` | core.txt, server.txt, server/level.txt |
+| `AttachmentSyncPredicate.targetOnly()`、`getAttached / removeAttached` | fabric/.../attachment/v1.txt |
+| `ClientTickEvents.START_CLIENT_TICK`、`ClientPacketListener.sendCommand(String)` | fabric lifecycle, minecraft-client/.../multiplayer.txt |
+
+未確認: `rescue`（W16 が並行作成）の `Rescue.isDowned(Player)` / `canOpenOwnPack(ServerPlayer)` は CONTRACT の形で呼んでいる。

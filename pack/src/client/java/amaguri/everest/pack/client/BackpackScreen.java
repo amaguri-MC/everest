@@ -42,14 +42,20 @@ public final class BackpackScreen extends AbstractContainerScreen<BackpackMenu> 
 		g.fill(x + 2, y + 1, x + w - 2, y + 3, BLACK | color.getTextureDiffuseColor());
 
 		g.text(font, title, x + (w - font.width(title)) / 2, y + BackpackLayout.TITLE_Y, LABEL, false);
-		Component hands = Component.translatable("everest.pack.hands");
-		g.text(font, hands, x + (w - font.width(hands)) / 2, y + BackpackLayout.HANDS_LABEL_Y, LABEL, false);
+		handLabel(g, "everest.pack.hand.left", 0);
+		handLabel(g, "everest.pack.hand.right", 1);
 		for (Slot s : menu.slots) {
 			slot(g, x + s.x, y + s.y);
 		}
 		// 操作の一言はパネルの下に、バニラの灰色の文字（影付き）で
 		Component hint = Component.translatable("everest.ui.pack.hint");
 		g.text(font, hint, x + (w - font.width(hint)) / 2, y + h + 4, HINT, true);
+	}
+
+	/** 手のマスの真上に「左手」「右手」。 */
+	private void handLabel(GuiGraphicsExtractor g, String key, int i) {
+		Component c = Component.translatable(key);
+		g.text(font, c, leftPos + BackpackLayout.handX(i) + 8 - font.width(c) / 2, topPos + BackpackLayout.HANDS_LABEL_Y, LABEL, false);
 	}
 
 	/** バニラのコンテナ背景と同じ並び: 角の丸い黒の外枠、左上 2px が白、右下 2px が #555555、中が #C6C6C6。 */

@@ -25,7 +25,9 @@ public final class BodyModel {
 	/** テントの中で 1 分あたりに回復する体温。 */
 	public static final double SHELTER_RECOVERY_PER_MINUTE = 20.0;
 
-	public static final double SOUP_GAIN = 60.0;
+	/** 屋外のスープで戻る体温と体力。テントの中ではどちらも満タン。 */
+	public static final double SOUP_GAIN = 30.0;
+	public static final float SOUP_HEALTH_GAIN = 6.0F;
 	public static final int WARM_TICKS = 60 * 20;
 	public static final int COOK_TICKS = 5 * 20;
 	public static final int COOK_TICKS_BLIZZARD_OUTDOORS = 10 * 20;
@@ -60,8 +62,13 @@ public final class BodyModel {
 	}
 
 	/** スープを飲んだ結果。 */
-	public static Result drink(double temp) {
-		return new Result(clamp(temp + SOUP_GAIN), WARM_TICKS);
+	public static Result drink(double temp, boolean sheltered) {
+		return new Result(sheltered ? MAX : clamp(temp + SOUP_GAIN), WARM_TICKS);
+	}
+
+	/** スープを飲んだあとの体力。 */
+	public static float soupHealth(float health, float max, boolean sheltered) {
+		return sheltered ? max : Math.min(max, health + SOUP_HEALTH_GAIN);
 	}
 
 	/** 移動速度の減り（0.30 なら −30%）。 */
