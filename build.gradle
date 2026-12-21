@@ -26,8 +26,8 @@ sourceSets {
 		resources.srcDirs 'feat/src/main/resources', 'body/src/main/resources', 'tent/src/main/resources', 'pack/src/main/resources', 'rescue/src/main/resources', 'build/everest_res'
 	}
 	client {
-		java.srcDirs 'feat/src/client/java', 'hud/src/client/java', 'far/src/client/java', 'body/src/client/java', 'tent/src/client/java', 'pack/src/client/java', 'rescue/src/client/java', 'ui/src/client/java'
-		resources.srcDirs 'hud/src/client/resources', 'ui/src/client/resources'
+		java.srcDirs 'feat/src/client/java', 'hud/src/client/java', 'far/src/client/java', 'body/src/client/java', 'tent/src/client/java', 'pack/src/client/java', 'rescue/src/client/java', 'ui/src/client/java', 'fx/src/client/java'
+		resources.srcDirs 'hud/src/client/resources', 'ui/src/client/resources', 'fx/src/client/resources'
 	}
 }
 

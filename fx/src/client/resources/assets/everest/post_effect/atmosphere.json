@@ -1,0 +1,75 @@
+{
+  "targets": {
+    "swap": {},
+    "bloom_a": { "width": 480, "height": 270 },
+    "bloom_b": { "width": 480, "height": 270 },
+    "rays_a": { "width": 320, "height": 180 },
+    "rays_b": { "width": 320, "height": 180 }
+  },
+  "passes": [
+    {
+      "vertex_shader": "everest:post/fx_screen",
+      "fragment_shader": "everest:post/fx_bright",
+      "inputs": [
+        { "sampler_name": "In", "target": "minecraft:main", "bilinear": true },
+        { "sampler_name": "Params", "location": "everest:fx_params", "width": 16, "height": 1, "bilinear": false }
+      ],
+      "output": "bloom_a"
+    },
+    {
+      "vertex_shader": "everest:post/fx_screen",
+      "fragment_shader": "everest:post/fx_blur_h",
+      "inputs": [
+        { "sampler_name": "In", "target": "bloom_a", "bilinear": true }
+      ],
+      "output": "bloom_b"
+    },
+    {
+      "vertex_shader": "everest:post/fx_screen",
+      "fragment_shader": "everest:post/fx_blur_v",
+      "inputs": [
+        { "sampler_name": "In", "target": "bloom_b", "bilinear": true }
+      ],
+      "output": "bloom_a"
+    },
+    {
+      "vertex_shader": "everest:post/fx_screen",
+      "fragment_shader": "everest:post/fx_rays_mask",
+      "inputs": [
+        { "sampler_name": "In", "target": "minecraft:main", "bilinear": true },
+        { "sampler_name": "MainDepth", "target": "minecraft:main", "use_depth_buffer": true },
+        { "sampler_name": "Params", "location": "everest:fx_params", "width": 16, "height": 1, "bilinear": false }
+      ],
+      "output": "rays_a"
+    },
+    {
+      "vertex_shader": "everest:post/fx_screen",
+      "fragment_shader": "everest:post/fx_rays",
+      "inputs": [
+        { "sampler_name": "In", "target": "rays_a", "bilinear": true },
+        { "sampler_name": "Params", "location": "everest:fx_params", "width": 16, "height": 1, "bilinear": false }
+      ],
+      "output": "rays_b"
+    },
+    {
+      "vertex_shader": "everest:post/fx_screen",
+      "fragment_shader": "everest:post/fx_composite",
+      "inputs": [
+        { "sampler_name": "In", "target": "minecraft:main" },
+        { "sampler_name": "MainDepth", "target": "minecraft:main", "use_depth_buffer": true },
+        { "sampler_name": "Bloom", "target": "bloom_a", "bilinear": true },
+        { "sampler_name": "Rays", "target": "rays_b", "bilinear": true },
+        { "sampler_name": "Params", "location": "everest:fx_params", "width": 16, "height": 1, "bilinear": false }
+      ],
+      "output": "swap"
+    },
+    {
+      "vertex_shader": "everest:post/fx_screen",
+      "fragment_shader": "everest:post/fx_copy",
+      "inputs": [
+        { "sampler_name": "In", "target": "swap" }
+      ],
+      "output": "minecraft:main"
+    }
+  ]
+}

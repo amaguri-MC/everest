@@ -79,5 +79,7 @@
  "everest.rescue.done": "%s の手当てが終わった",
  "everest.rescue.busy": "ほかの人が手当て中",
  "everest.rescue.wait": "仲間の手当てを待とう",
- "everest.rescue.wipe": "全員倒れた… 自分で応急キットを使おう"
+ "everest.rescue.wipe": "全員倒れた… 自分で応急キットを使おう",
+ "everest.command.fx.on": "画面の雰囲気エフェクト: オン",
+ "everest.command.fx.off": "画面の雰囲気エフェクト: オフ"
 }

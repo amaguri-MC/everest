@@ -15,7 +15,8 @@
 		],
 		"fabric-client-gametest": [
 			"amaguri.everest.test.EverestIrisClientGameTest",
-			"amaguri.everest.test.EverestScreenshotClientGameTest"
+			"amaguri.everest.test.EverestScreenshotClientGameTest",
+			"amaguri.everest.test.EverestFxClientGameTest"
 		]
 	},
 	"depends": {

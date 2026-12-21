@@ -70,7 +70,13 @@ public final class Altimeter {
 	private static void writeEnabled(boolean on) {
 		try {
 			Files.createDirectories(CONFIG.getParent());
-			Files.writeString(CONFIG, "{\n  \"altimeter\": " + on + "\n}\n");
+			// 他のキー（fx など）を消さないよう、読み込んで altimeter だけ書き換える
+			com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+			if (Files.exists(CONFIG)) {
+				try { o = com.google.gson.JsonParser.parseString(Files.readString(CONFIG)).getAsJsonObject(); } catch (Exception ignored) {}
+			}
+			o.addProperty("altimeter", on);
+			Files.writeString(CONFIG, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(o));
 		} catch (Exception ignored) {
 			// 保存できなくても表示の切り替えは効く
 		}
