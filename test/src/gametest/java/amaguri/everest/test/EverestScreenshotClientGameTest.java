@@ -49,6 +49,20 @@ public class EverestScreenshotClientGameTest implements FabricClientGameTest {
 				ctx.takeScreenshot(s[1]);
 				System.out.println("[everest-test] shot " + s[1]);
 			}
+			// サバイバルの画面（専用 HUD・手 2 マス）
+			sp.getServer().runCommand("gamemode survival @a");
+			sp.getServer().runCommand("execute as @a run everest tp c3");
+			ctx.waitTicks(20);
+			sp.getServer().runCommand("execute as @a at @s run tp @s ~ ~ ~ facing 7410 2029 1820");
+			sp.getConnection().waitForChunksRender(6000);
+			ctx.waitTicks(60);
+			ctx.takeScreenshot("everest_6_hud");
+			sp.getServer().runCommand("execute as @a run everest temp 20");
+			sp.getServer().runCommand("everest blizzard start");
+			ctx.waitTicks(160);
+			ctx.takeScreenshot("everest_7_cold");
+			sp.getServer().runCommand("everest blizzard stop");
+			sp.getServer().runCommand("gamemode creative @a");
 		}
 	}
 

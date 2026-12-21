@@ -41,7 +41,7 @@ public final class BackpacksClient {
 		}
 		GameType mode = mc.gameMode.getPlayerMode();
 		boolean exempt = mode == GameType.CREATIVE || mode == GameType.SPECTATOR;
-		if (!Restrictions.applies(mc.level.dimension() == Restrictions.EVEREST, exempt)) {
+		if (!Restrictions.applies(Restrictions.isEverest(mc.level), exempt)) {
 			return;
 		}
 		if (mc.gui.screen() instanceof InventoryScreen) {

@@ -6,13 +6,16 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
 
-/** 体温が下がると画面の端が凍る（50 以下で薄く、0 で強く）。吹雪中はうっすら白い。 */
+/**
+ * 体温が下がると画面の端が凍る（50 以下で薄く、0 で強く）。吹雪中はうっすら白い。
+ * W13: 凍りはバニラの「粉雪で凍える」オーバーレイ（textures/misc/powder_snow_outline.png）を体温で濃さを変えて描く。
+ * （以前の FrostLayout の矩形の絵は使わない。二重に描かない。）
+ */
 public final class FrostHud implements HudElement {
-	private int lastW = -1;
-	private int lastH = -1;
-	private int lastQ = -1;
-	private int[] cache = new int[0];
+	private static final Identifier POWDER_SNOW_OUTLINE = Identifier.withDefaultNamespace("textures/misc/powder_snow_outline.png");
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, DeltaTracker delta) {
@@ -30,16 +33,8 @@ public final class FrostHud implements HudElement {
 		if (s <= 0f) {
 			return;
 		}
-		int q = Math.round(s * 40f);
-		if (w != lastW || h != lastH || q != lastQ) {
-			cache = FrostLayout.build(w, h, q / 40f);
-			lastW = w;
-			lastH = h;
-			lastQ = q;
-		}
-		int[] a = cache;
-		for (int i = 0; i + 4 < a.length; i += 5) {
-			g.fill(a[i], a[i + 1], a[i + 2], a[i + 3], a[i + 4]);
-		}
+		int a = Math.round(Math.max(0f, Math.min(1f, s)) * 255f);
+		// バニラの粉雪オーバーレイと同じ描き方（画面全体に引き伸ばし、白×不透明度）
+		g.blit(RenderPipelines.GUI_TEXTURED, POWDER_SNOW_OUTLINE, 0, 0, 0f, 0f, w, h, w, h, (a << 24) | 0xFFFFFF);
 	}
 }

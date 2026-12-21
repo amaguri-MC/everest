@@ -20,7 +20,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
-/** 高度計（client）。エベレスト次元でだけ、左上に標高を小さく出す。道案内は出さない。 */
+/**
+ * 高度計（client）。エベレスト型の次元でだけ、左上に標高を白文字 1 行（バニラのフォント・影付き、背景帯なし）で出す。道案内は出さない。
+ * W13: この企画用の HUD（手 2 マス・体温・吹雪、バニラ HUD の出し分け）は amaguri.everest.ui.EverestHud。入口はここから呼ぶ。
+ */
 public final class Altimeter {
 	private static final Identifier ELEMENT_ID = Identifier.fromNamespaceAndPath("everest", "altimeter");
 	private static final ResourceKey<net.minecraft.world.level.dimension.DimensionType> EVEREST_TYPE =
@@ -28,8 +31,7 @@ public final class Altimeter {
 	private static final int Y_OFFSET = 6820;
 	private static final int X = 6;
 	private static final int Y = 6;
-	private static final int TEXT_COLOR = 0xFFE6E6E6;
-	private static final int RULE_COLOR = 0x66FFFFFF;
+	private static final int TEXT_COLOR = 0xFFFFFFFF; // バニラの白
 	private static final Path CONFIG = Path.of("config", "everest.json");
 
 	private static volatile boolean enabled = true;
@@ -39,6 +41,7 @@ public final class Altimeter {
 	public static void init() {
 		enabled = readEnabled();
 		HudElementRegistry.addLast(ELEMENT_ID, new Element());
+		amaguri.everest.ui.EverestHud.init();
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
 				dispatcher.register(ClientCommands.literal("altimeter")
 						.then(ClientCommands.literal("on").executes(ctx -> set(ctx, true)))
@@ -79,14 +82,13 @@ public final class Altimeter {
 			if (!enabled) return;
 			Minecraft mc = Minecraft.getInstance();
 			if (mc.level == null || mc.player == null || mc.font == null) return;
+			if (amaguri.everest.ui.EverestHud.hidden(mc)) return; // F1
 			if (!mc.level.dimensionTypeRegistration().is(EVEREST_TYPE)) return; // プリセットでは地上界がエベレスト型になる
 
 			int elevation = (int) Math.floor(mc.player.getY()) + Y_OFFSET;
 			String text = String.format(Locale.ROOT, "%,d", elevation);
 			Component line = Component.translatable("everest.hud.altimeter", text);
-			int width = mc.font.width(line.getString());
-			graphics.text(mc.font, line, X, Y, TEXT_COLOR);
-			graphics.fill(X, Y + mc.font.lineHeight, X + width, Y + mc.font.lineHeight + 1, RULE_COLOR);
+			graphics.text(mc.font, line, X, Y, TEXT_COLOR, true);
 		}
 	}
 }

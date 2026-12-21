@@ -21,6 +21,12 @@ public final class Restrictions {
 	private Restrictions() {}
 
 	public static final int HAND_SLOTS = 2;
+	/** プリセットでは地上界が「型だけ」エベレストになるので、次元の型で判定する。 */
+	public static boolean isEverest(Level level) {
+		return level.dimensionTypeRegistration().is(ResourceKey.create(Registries.DIMENSION_TYPE,
+				net.minecraft.resources.Identifier.fromNamespaceAndPath("everest", "everest")));
+	}
+
 	public static final ResourceKey<Level> EVEREST = ResourceKey.create(Registries.DIMENSION,
 		Identifier.fromNamespaceAndPath("everest", "everest"));
 
@@ -30,7 +36,7 @@ public final class Restrictions {
 	}
 
 	public static boolean applies(ServerPlayer p) {
-		return applies(p.level().dimension() == EVEREST, p.isCreative() || p.isSpectator());
+		return applies(isEverest(p.level()), p.isCreative() || p.isSpectator());
 	}
 
 	/** 手の 2 マスのどちらかに、この stack を（一部でも）入れられるか。 */
@@ -121,6 +127,6 @@ public final class Restrictions {
 	}
 
 	public static void tick(ServerPlayer p) {
-		tick(p, p.level().dimension() == EVEREST);
+		tick(p, isEverest(p.level()));
 	}
 }
