@@ -57,3 +57,5 @@ apidump = javap の出力（minecraft-client/, fabric/）。行番号はその�
 - シェーダー時の頂点: 色＝分類色（陰影・空気遠近・昼夜は焼き込まない＝シェーダーに任せる）、UV＝(0.5,0.5)、overlay＝NO_OVERLAY、light＝FULL_SKY、法線＝格子の中心差分による面の向き（裏面は逆向き、縁の帯は上の点の法線）。
 - 奥行きの圧縮（depthFar の 0.92 倍以内）は両方の描き方で同じ。シェーダーパックの霧は圧縮後の距離で掛かる。
 - 注意: Complementary などの「描画距離の端の霧（Border Fog）」は描画距離より先を空の色で塗るので、描き方を変えても遠景が隠れうる。iris.yml は初期設定と BORDER_FOG=false の両方を撮る。
+- Distant Horizons（mod id `distanthorizons`）が入っていれば `FarTerrain.init()` は何もしない（遠景は DH の LOD に任せ、二重描画しない）。判定は `FabricLoader.isModLoaded`。
+- DH の公開 API（world generator override で far.bin から LOD を渡す案）は未使用。iris.yml が DH の jar を javap して shots-iris の `dh-api/api.txt` に出すので、それを見てから書く。

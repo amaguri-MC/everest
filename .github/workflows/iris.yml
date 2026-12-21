@@ -1,7 +1,12 @@
 name: iris
 # シェーダー（Sodium + Iris + シェーダーパック）で遠景が見えるかを撮る。build.yml とは別。
-# Sodium / Iris / シェーダーパックは Modrinth から CI で取るだけ（リポジトリには入れない）。
-# 撮る組: default（パックの初期設定） と noborderfog（Complementary の BORDER_FOG=false）
+# Sodium / Iris / Distant Horizons / シェーダーパックは Modrinth から CI で取るだけ（リポジトリには入れない）。
+# Sodium は Iris と互換な版を選ぶ（Iris の Modrinth の依存 → 各 jar の fabric.mod.json の breaks/depends で確かめる）。
+# 撮る組（shots-iris ブランチのフォルダ）:
+#   dh/          Sodium + Iris + Distant Horizons + Complementary（初期設定）。遠景は DH の LOD（FarTerrain は止まる）
+#   default/     Sodium + Iris + Complementary（初期設定）
+#   noborderfog/ 同上で Complementary の BORDER_FOG=false
+#   dh-api/      DH の jar の公開 API（javap）。far.bin から LOD を渡す world generator override を書くための資料
 on:
   push:
     branches: [main]
@@ -17,6 +22,7 @@ env:
 jobs:
   iris:
     runs-on: ubuntu-24.04
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
@@ -32,14 +38,14 @@ jobs:
         run: pip install rasterio numpy scipy scikit-image pillow matplotlib
       - name: terrain build (mod data)
         run: python terrain/build.py out build/everest_res/everest_data
-      - name: fetch Sodium / Iris / shaderpack from Modrinth
+      - name: fetch Sodium / Iris / Distant Horizons / shaderpack from Modrinth
         run: |
-          mkdir -p /tmp/irismods /tmp/shots-iris
-          python - <<'EOF'
-          import json, os, urllib.request, urllib.parse
+          mkdir -p /tmp/shots-iris
+          cat > /tmp/fetch_mods.py <<'PYEOF'
+          import io, json, os, re, sys, urllib.request, urllib.parse, zipfile
           UA = {"User-Agent": "everest-ci/1.0"}
           def get(url):
-              with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+              with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
                   return r.read()
           def versions(slug, **q):
               qs = urllib.parse.urlencode({k: json.dumps(v) for k, v in q.items()})
@@ -47,42 +53,137 @@ jobs:
           def primary(v):
               fs = v["files"]
               return next((f for f in fs if f.get("primary")), fs[0])
+          _jars = {}
+          def jar(v):
+              f = primary(v)
+              if f["url"] not in _jars:
+                  _jars[f["url"]] = get(f["url"])
+              return f, _jars[f["url"]]
+          def fmj(data):
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  return json.loads(z.read("fabric.mod.json").decode("utf-8", "replace"), strict=False)
+          def nums(s):
+              m = re.match(r"\s*v?(\d+(?:\.\d+)*)", s)
+              return tuple(int(x) for x in m.group(1).split(".")) if m else ()
+          def cmp(a, b):
+              n = max(len(a), len(b)); a = a + (0,) * (n - len(a)); b = b + (0,) * (n - len(b))
+              return (a > b) - (a < b)
+          def match1(ver, spec):
+              spec = spec.strip()
+              if spec in ("*", ""): return True
+              if " " in spec:  # AND of parts
+                  return all(match1(ver, p) for p in spec.split())
+              for op in (">=", "<=", ">", "<", "=", "~", "^"):
+                  if spec.startswith(op):
+                      t = nums(spec[len(op):]); c = cmp(nums(ver), t)
+                      return {">=": c >= 0, "<=": c <= 0, ">": c > 0, "<": c < 0, "=": c == 0,
+                              "~": nums(ver)[:2] == t[:2] and c >= 0, "^": nums(ver)[:1] == t[:1] and c >= 0}[op]
+              if ".x" in spec or spec.endswith("x"):
+                  pre = spec.split("x")[0].rstrip(".")
+                  return nums(ver)[:len(nums(pre))] == nums(pre)
+              return cmp(nums(ver), nums(spec)) == 0
+          def match(ver, spec):
+              specs = spec if isinstance(spec, list) else [spec]
+              return any(match1(ver, s) for s in specs)
+          def problems(mods):
+              """mods: {id: fabric.mod.json}。各 MOD の breaks / depends を、ほかの MOD の版で確かめる。"""
+              out = []
+              for mid, j in mods.items():
+                  for oid, spec in (j.get("breaks") or {}).items():
+                      if oid in mods and match(mods[oid]["version"], spec):
+                          out.append(f"{mid} breaks {oid} {spec} (present {mods[oid]['version']})")
+                  for oid, spec in (j.get("depends") or {}).items():
+                      if oid in mods and not match(mods[oid]["version"], spec):
+                          out.append(f"{mid} depends {oid} {spec} (present {mods[oid]['version']})")
+              return out
+
           mc = os.environ["MC_VERSION"]
           lines = []
-          mods = []
-          for slug in ["sodium", "iris"]:
-              vs = versions(slug, game_versions=[mc], loaders=["fabric"])
-              if not vs:
-                  allv = versions(slug, loaders=["fabric"])[:5]
-                  raise SystemExit(f"{slug}: {mc} 対応版が Modrinth に無い。最近の版: " + str([(v['version_number'], v['game_versions'][-3:]) for v in allv]))
-              rel = [v for v in vs if v.get("version_type") == "release"] or vs
-              v = rel[0]
-              f = primary(v)
-              path = f"/tmp/irismods/{f['filename']}"
-              open(path, "wb").write(get(f["url"]))
-              mods.append(path)
-              lines.append(f"{slug} {v['version_number']} {f['filename']} {v['game_versions']}")
+          iris_vs = versions("iris", game_versions=[mc], loaders=["fabric"])
+          sod_vs = versions("sodium", game_versions=[mc], loaders=["fabric"])
+          if not iris_vs or not sod_vs:
+              raise SystemExit(f"iris/sodium の {mc} 対応版が無い: iris {len(iris_vs)} sodium {len(sod_vs)}")
+          sod_pid = json.loads(get("https://api.modrinth.com/v2/project/sodium"))["id"]
+          chosen = None
+          for iv in iris_vs[:6]:
+              ij = fmj(jar(iv)[1])
+              # Iris の Modrinth の依存が指す Sodium（版の指定があればそれを先に）
+              dep = next((d for d in iv.get("dependencies", []) if d.get("project_id") == sod_pid), None)
+              cands = []
+              if dep and dep.get("version_id"):
+                  cands.append(json.loads(get(f"https://api.modrinth.com/v2/version/{dep['version_id']}")))
+              cands += sod_vs
+              for sv in cands:
+                  sj = fmj(jar(sv)[1])
+                  p = problems({"iris": ij, "sodium": sj})
+                  print(f"try iris {ij['version']} + sodium {sj['version']}: {p or 'OK'}")
+                  if not p:
+                      chosen = (iv, sv, ij, sj); break
+              if chosen: break
+          if not chosen:
+              raise SystemExit("Iris と Sodium の互換な組が見つからない")
+          iv, sv, ij, sj = chosen
+          os.makedirs("/tmp/irismods", exist_ok=True); os.makedirs("/tmp/dhmods", exist_ok=True)
+          paths = {}
+          for name, v in (("sodium", sv), ("iris", iv)):
+              f, data = jar(v)
+              paths[name] = f"/tmp/irismods/{f['filename']}"
+              open(paths[name], "wb").write(data)
+              lines.append(f"{name} {v['version_number']} {f['filename']} {v['game_versions']}")
+          # Distant Horizons
+          dvs = versions("distanthorizons", game_versions=[mc], loaders=["fabric"])
+          if dvs:
+              dv = dvs[0]; f, data = jar(dv)
+              paths["dh"] = f"/tmp/dhmods/{f['filename']}"
+              open(paths["dh"], "wb").write(data)
+              dj = fmj(data)
+              p = problems({"iris": ij, "sodium": sj, "distanthorizons": dj})
+              lines.append(f"distanthorizons {dv['version_number']} {f['filename']} {dv['game_versions']} compat: {p or 'OK'}")
+          else:
+              lines.append(f"distanthorizons: {mc} 対応版なし")
+          # シェーダーパック
           sp = os.environ["SHADERPACK"]
           vs = [v for v in versions(sp) if "iris" in v.get("loaders", [])]
           if not vs:
               raise SystemExit(f"{sp}: iris 用の版が無い")
-          v = vs[0]
-          f = primary(v)
+          v = vs[0]; f = primary(v)
           os.makedirs("/tmp/shaderpacks", exist_ok=True)
           open(f"/tmp/shaderpacks/{f['filename']}", "wb").write(get(f["url"]))
           lines.append(f"shaderpack {sp} {v['version_number']} {f['filename']}")
-          with open(os.environ["GITHUB_ENV"], "a") as e:
-              e.write("IRIS_MODS=" + os.pathsep.join(mods) + "\n")
+          with open(os.environ.get("GITHUB_ENV", "/dev/null"), "a") as e:
+              e.write("IRIS_MODS=" + os.pathsep.join([paths["sodium"], paths["iris"]]) + "\n")
+              e.write("DH_JAR=" + paths.get("dh", "") + "\n")
               e.write("PACK_ZIP=" + f["filename"] + "\n")
+          os.makedirs("/tmp/shots-iris", exist_ok=True)
           open("/tmp/shots-iris/VERSIONS.txt", "w").write("\n".join(lines) + "\n")
           print("\n".join(lines))
-          EOF
-      - name: gradle init script (add Sodium / Iris to the client gametest run only)
+          PYEOF
+          python /tmp/fetch_mods.py
+      - name: Distant Horizons API (javap)
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/shots-iris/dh-api /tmp/dhx
+          [ -n "$DH_JAR" ] || { echo "DH なし" > /tmp/shots-iris/dh-api/NONE.txt; exit 0; }
+          cd /tmp/dhx
+          cp "$DH_JAR" dh.jar
+          unzip -o -q dh.jar -d top
+          JARS="dh.jar $(find top -name '*.jar')"
+          for j in $JARS; do echo "== $j"; unzip -l "$j" | grep -c 'com/seibel/distanthorizons/api/.*\.class' || true; done > /tmp/shots-iris/dh-api/jars.txt
+          for j in $JARS; do
+            CLS=$(unzip -Z1 "$j" | grep '^com/seibel/distanthorizons/api/.*\.class$' | sed 's/\.class$//; s#/#.#g')
+            [ -n "$CLS" ] || continue
+            echo "$CLS" > /tmp/shots-iris/dh-api/classes.txt
+            javap -cp "$j" -public $CLS > /tmp/shots-iris/dh-api/api.txt 2>&1 || true
+            break
+          done
+          unzip -p dh.jar fabric.mod.json > /tmp/shots-iris/dh-api/fabric.mod.json || true
+          wc -l /tmp/shots-iris/dh-api/*
+      - name: gradle init script (add mods to the client gametest run only)
         run: |
           cat > /tmp/iris-init.gradle <<'EOF'
           allprojects {
             tasks.matching { it.name == 'runClientGameTest' }.configureEach { t ->
-              t.jvmArgs("-Dfabric.addMods=" + System.getenv("IRIS_MODS"))
+              t.jvmArgs("-Dfabric.addMods=" + System.getenv("RUN_MODS"))
             }
           }
           EOF
@@ -91,21 +192,24 @@ jobs:
         run: |
           for i in 1 2 3; do ./gradlew build -x test --stacktrace && exit 0; echo "retry $i"; sleep 60; done; exit 1
       - name: client gametest with shaders
-        timeout-minutes: 60
+        timeout-minutes: 200
         run: |
           RUN=build/run/clientGameTest
+          # run_one <タグ> <追加の MOD（: 区切り、空可）> <1地点の待ち tick> <打ち切り秒>
           run_one() {
-            TAG=$1
+            TAG=$1; EXTRA=$2; WAIT=$3; LIMIT=$4
             mkdir -p $RUN/config $RUN/shaderpacks
             cp /tmp/shaderpacks/* $RUN/shaderpacks/
             printf 'enableShaders=true\nshaderPack=%s\n' "$PACK_ZIP" > $RUN/config/iris.properties
             rm -f "$RUN/shaderpacks/$PACK_ZIP.txt"
             if [ "$TAG" = noborderfog ]; then printf 'BORDER_FOG=false\n' > "$RUN/shaderpacks/$PACK_ZIP.txt"; fi
             rm -rf $RUN/screenshots
-            echo "=== run $TAG"; cat $RUN/config/iris.properties
-            EVEREST_IRIS_TAG=$TAG xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew --no-configuration-cache --init-script /tmp/iris-init.gradle runClientGameTest --stacktrace &
+            RUN_MODS="$IRIS_MODS"; [ -n "$EXTRA" ] && RUN_MODS="$RUN_MODS:$EXTRA"
+            echo "=== run $TAG mods=$RUN_MODS wait=$WAIT"; cat $RUN/config/iris.properties
+            RUN_MODS="$RUN_MODS" EVEREST_IRIS_TAG=$TAG EVEREST_IRIS_WAIT_TICKS=$WAIT \
+              xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew --no-configuration-cache --init-script /tmp/iris-init.gradle runClientGameTest --stacktrace &
             P=$!
-            for i in $(seq 1 150); do sleep 10; kill -0 $P 2>/dev/null || break; done
+            for i in $(seq 1 $((LIMIT / 10))); do sleep 10; kill -0 $P 2>/dev/null || break; done
             if kill -0 $P 2>/dev/null; then
               echo "=== hung: thread dump ==="
               pkill -QUIT -f "fabric.client.gametest" || true
@@ -117,12 +221,15 @@ jobs:
             find $RUN/screenshots -name '*.png' -exec cp {} /tmp/shots-iris/$TAG/ \; 2>/dev/null || true
             cp $RUN/logs/latest.log /tmp/shots-iris/$TAG/latest.log 2>/dev/null || true
             cp $RUN/config/iris.properties /tmp/shots-iris/$TAG/ 2>/dev/null || true
-            grep -E "everest-iris|everest/far|遠景|Iris|iris|Sodium" $RUN/logs/latest.log | head -80 || true
-            echo "run $TAG exit $RC"
+            cp $RUN/config/DistantHorizons.toml /tmp/shots-iris/$TAG/ 2>/dev/null || true
+            grep -E "everest-iris|everest/far|遠景|Iris|iris|Sodium|DistantHorizons|Distant Horizons" $RUN/logs/latest.log | head -120 || true
+            echo "run $TAG exit $RC" | tee /tmp/shots-iris/$TAG/EXIT.txt
             return 0
           }
-          run_one default
-          run_one noborderfog
+          # DH は LOD の生成を待つので長め（1地点 6000 tick = 5 分）
+          if [ -n "$DH_JAR" ]; then run_one dh "$DH_JAR" 6000 3600; else mkdir -p /tmp/shots-iris/dh; echo "DH の 26.2 版なし" > /tmp/shots-iris/dh/NONE.txt; fi
+          run_one default "" 300 2400
+          run_one noborderfog "" 300 2400
       - name: push screenshots to shots-iris branch
         if: always()
         run: |

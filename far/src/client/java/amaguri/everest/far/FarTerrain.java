@@ -60,6 +60,11 @@ public final class FarTerrain {
 	public static void init() {
 		if (started) return;
 		started = true;
+		// Distant Horizons があれば遠景は DH の LOD に任せる（二重描画をしない。シェーダーパックも DH の距離に霧を合わせる）
+		if (FabricLoader.getInstance().isModLoaded("distanthorizons")) {
+			LOG.info("Distant Horizons を検出: 遠景（far.bin のメッシュ）は描かない");
+			return;
+		}
 		// メッシュは起動時に1回だけ作る（数秒かかりうるので別スレッド。できるまでは描かない）
 		Thread t = new Thread(FarTerrain::load, "everest-far-mesh");
 		t.setDaemon(true);
