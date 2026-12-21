@@ -241,9 +241,9 @@ public class BackpackGameTest {
 		check(c.getInventory().getSelectedSlot() == 6, "選ぶマスも自由");
 		ServerPlayer s = survivor(helper, GameType.SURVIVAL);
 		s.getInventory().setItem(5, new ItemStack(Items.STONE, 9));
-		Restrictions.tick(s, false);
+		Restrictions.tick(s, false, false);
 		check(s.getInventory().getItem(5).is(Items.STONE), "エベレスト以外の次元では制限なし");
-		Restrictions.tick(s, true);
+		Restrictions.tick(s, true, false); // モックはクリエ固定なのでサバイバル扱いを引数で渡す
 		check(s.getInventory().getItem(5).isEmpty(), "エベレストでは制限");
 		helper.succeed();
 	}

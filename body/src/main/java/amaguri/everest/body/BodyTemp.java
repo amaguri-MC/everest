@@ -125,7 +125,7 @@ public final class BodyTemp {
 
 	public static void set(ServerPlayer player, double value) {
 		double v = BodyModel.clamp(value);
-		if (Math.abs(get(player) - v) > 1e-9) {
+		if (get(player) != v) {
 			player.setAttached(TEMP, v);
 		}
 		applyModifiers(player);
@@ -170,7 +170,7 @@ public final class BodyTemp {
 	/** 条件を指定して時間を進める（gametest からも使う）。 */
 	public static void step(ServerPlayer p, int ticks, int elevation, boolean blizzard, boolean sheltered) {
 		BodyModel.Result r = BodyModel.step(get(p), warmTicks(p), ticks, elevation, blizzard, sheltered);
-		if (Math.abs(get(p) - r.temp()) > 1e-9) {
+		if (get(p) != r.temp()) {
 			p.setAttached(TEMP, r.temp());
 		}
 		if (warmTicks(p) != r.warmTicks()) {

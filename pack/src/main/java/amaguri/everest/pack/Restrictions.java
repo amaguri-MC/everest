@@ -120,7 +120,12 @@ public final class Restrictions {
 
 	/** 1 人ぶんの毎 tick の処理。inEverest はテストから差し替えられるように引数にしてある。 */
 	public static void tick(ServerPlayer p, boolean inEverest) {
-		if (applies(inEverest, p.isCreative() || p.isSpectator())) {
+		tick(p, inEverest, p.isCreative() || p.isSpectator());
+	}
+
+	/** テスト用: gametest のモックプレイヤーはクリエ固定なので、免除かどうかも引数で渡せる。 */
+	public static void tick(ServerPlayer p, boolean inEverest, boolean exempt) {
+		if (applies(inEverest, exempt)) {
 			guardPickups(p);
 			enforce(p);
 		}

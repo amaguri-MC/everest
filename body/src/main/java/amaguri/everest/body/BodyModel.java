@@ -37,7 +37,8 @@ public final class BodyModel {
 
 	public static double clamp(double t) {
 		if (Double.isNaN(t)) return MAX;
-		return t < 0 ? 0 : Math.min(t, MAX);
+		if (t < 1e-9) return 0;
+		return Math.min(t, MAX);
 	}
 
 	/** 体温の結果（新しい体温と、残りのぽかぽか tick）。 */
