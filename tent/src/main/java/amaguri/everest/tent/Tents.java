@@ -237,15 +237,14 @@ public final class Tents {
 				}
 			}
 		}
-		// 置く
-		BlockState wall = TentBlocks.TENT_WALL.defaultBlockState();
-		BlockState roof = TentBlocks.TENT_ROOF.defaultBlockState();
+		// 置く（部品と向きつき。見た目は TentShape の部品のモデル）
 		for (TentShape.Cell c : shell) {
-			level.setBlock(at(cx + c.du(), base + c.dy(), cz + c.dv()), c.kind() == TentShape.Kind.ROOF ? roof : wall, Block.UPDATE_ALL);
+			level.setBlock(at(cx + c.du(), base + c.dy(), cz + c.dv()), TentBlocks.stateFor(c), Block.UPDATE_ALL);
 		}
 		for (int i = 0; i < skirt.size(); i++) {
+			BlockState s = TentBlocks.stateFor(TentShape.skirtCell(skirt.get(i)[0], skirt.get(i)[1]));
 			for (int y = skirtGround[i] + 1; y < base; y++) {
-				level.setBlock(at(cx + skirt.get(i)[0], y, cz + skirt.get(i)[1]), wall, Block.UPDATE_ALL);
+				level.setBlock(at(cx + skirt.get(i)[0], y, cz + skirt.get(i)[1]), s, Block.UPDATE_ALL);
 			}
 		}
 		data.add(new TentData.Entry(owner, at(cx, base, cz), door));

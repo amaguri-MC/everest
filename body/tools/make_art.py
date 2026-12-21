@@ -1,4 +1,4 @@
-"""体温まわりのドット絵・音・見本画像を作る（Pillow / numpy / ffmpeg）。
+"""体温まわりの音・凍った画面の見本画像を作る（Pillow / numpy / ffmpeg）。コッヘルとバーナーの立体モデル・テクスチャは make_models.py。
   python3 body/tools/make_art.py [preview の出力先]
 出力: body/src/main/resources/assets/everest/{textures,sounds}、見本 preview_*.png
 縁は黒一色にしない（隣の色を暗くした色）。"""
@@ -433,32 +433,9 @@ def frost_preview(path):
 
 
 def main():
-    os.makedirs(os.path.join(RES, "textures/item"), exist_ok=True)
-    os.makedirs(os.path.join(RES, "textures/block"), exist_ok=True)
-    k = kocher_item().image()
-    b = burner_item().image()
-    bt = burner_block_tex().image()
-    pt = pot_block_tex().image()
-    k.save(os.path.join(RES, "textures/item/kocher.png"))
-    b.save(os.path.join(RES, "textures/item/gas_burner.png"))
-    bt.save(os.path.join(RES, "textures/block/gas_burner.png"))
-    pt.save(os.path.join(RES, "textures/block/gas_burner_pot.png"))
+    # コッヘル・ガスバーナーのモデルとテクスチャは make_models.py（立体のモデル。ここでは書かない）
     make_sounds(os.path.join(RES, "sounds"))
     os.makedirs(PREV, exist_ok=True)
-    # 見本 1: アイテムとテクスチャ（16 倍・格子つき）
-    sheet = Image.new("RGBA", (16 * 16 * 4 + 50, 16 * 16 + 20), (62, 70, 82, 255))
-    for i, im in enumerate((k, b, bt, pt)):
-        big = im.resize((256, 256), Image.NEAREST)
-        sheet.alpha_composite(big, (10 + i * 266, 10))
-    sheet.save(os.path.join(PREV, "preview_textures.png"))
-    # 見本 2: ブロックの立体（消えているとき・調理中）
-    texs_off = {"b": bt, "p": pt}
-    off = render_boxes(burner_boxes(False), texs_off)
-    on = render_boxes(burner_boxes(True), texs_off)
-    both = Image.new("RGBA", (off.width * 2 + 10, off.height), (30, 30, 34, 255))
-    both.paste(off, (0, 0))
-    both.paste(on, (off.width + 10, 0))
-    both.save(os.path.join(PREV, "preview_block.png"))
     frost_preview(os.path.join(PREV, "preview_frost.png"))
     print("done")
 

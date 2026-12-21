@@ -25,8 +25,9 @@ public class GasBurnerBlock extends Block {
 	public static final MapCodec<GasBurnerBlock> CODEC = simpleCodec(GasBurnerBlock::new);
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-	private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 8.0, 13.0);
-	private static final VoxelShape SHAPE_LIT = Block.box(2.0, 0.0, 2.0, 14.0, 14.0, 14.0);
+	// 形は body/tools/make_models.py のモデル（ガス缶＋五徳。調理中はコッヘルが乗る）に合わせる
+	private static final VoxelShape SHAPE = Block.box(2.5, 0.0, 2.5, 13.5, 12.5, 13.5);
+	private static final VoxelShape SHAPE_LIT = Block.box(2.5, 0.0, 2.5, 15.5, 16.0, 13.5);
 
 	public GasBurnerBlock(BlockBehaviour.Properties properties) {
 		super(properties);

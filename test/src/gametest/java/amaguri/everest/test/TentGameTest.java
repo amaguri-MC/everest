@@ -4,6 +4,8 @@ import amaguri.everest.tent.CampSite;
 import amaguri.everest.tent.TentBlocks;
 import amaguri.everest.tent.TentData;
 import amaguri.everest.tent.TentPartBlock;
+import amaguri.everest.tent.TentRoofBlock;
+import amaguri.everest.tent.TentWallBlock;
 import amaguri.everest.tent.Tents;
 import com.mojang.serialization.DataResult;
 import java.util.ArrayList;
@@ -111,8 +113,8 @@ public class TentGameTest {
 				helper.fail("キャンプの中で張れない: " + r2);
 				return;
 			}
-			if (countTentBlocks(level, inside.getX(), inside.getZ()) < 30) {
-				helper.fail("テントのブロックが足りない");
+			if (countTentBlocks(level, inside.getX(), inside.getZ()) != 39) {
+				helper.fail("テントのブロックの数が違う（外周 16×2−入口 2＋屋根 9=39）: " + countTentBlocks(level, inside.getX(), inside.getZ()));
 				return;
 			}
 			// キャンプ地が一つも無いとき（features なし）は張れない
@@ -151,8 +153,9 @@ public class TentGameTest {
 				return;
 			}
 			int placed = countTentBlocks(level, x0, z0);
-			if (placed < 31) {
-				helper.fail("ブロック数が少ない: " + placed);
+			if (placed != 39 + 5) {
+				// 39 ＋ 低くした北の 1 列（四隅を含む 5 本）のすそ
+				helper.fail("ブロック数が違う: " + placed);
 				return;
 			}
 			// 床の上（GY+1）に入口の穴がある（南側の真ん中）
@@ -329,6 +332,93 @@ public class TentGameTest {
 				helper.fail("持ち主が撤収できない");
 				return;
 			}
+			helper.succeed();
+		} finally {
+			Tents.setCampProvider(null);
+		}
+	}
+
+	/**
+	 * 形: 外形 5×5（四隅も置く）、中の 3×3×2 は空気、入口（前の真ん中 1×2）は空気で外から歩いて入れる。
+	 * 部品と向き: 南東の角は角の部品、入口の上の屋根はひさしの部品で入口の向き、入口の両隣は入口の縁つき。
+	 */
+	@GameTest
+	public void domeShapeAndInterior(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		int x0 = BX + 5120;
+		int z0 = BZ;
+		flatGround(level, x0, z0);
+		try {
+			campAt(x0, z0, "bc");
+			UUID owner = UUID.randomUUID();
+			if (Tents.pitch(level, owner, new BlockPos(x0, GY, z0), Direction.SOUTH) != Tents.PitchResult.OK) {
+				helper.fail("張れない");
+				return;
+			}
+			int base = GY + 1;
+			for (int du = -2; du <= 2; du++) {
+				for (int dv = -2; dv <= 2; dv++) {
+					for (int dy = 0; dy < 2; dy++) {
+						BlockState st = level.getBlockState(new BlockPos(x0 + du, base + dy, z0 + dv));
+						boolean inner = Math.abs(du) <= 1 && Math.abs(dv) <= 1;
+						boolean door = du == 0 && dv == 2;
+						if ((inner || door) != st.isAir()) {
+							helper.fail("形が違う (" + du + "," + dy + "," + dv + "): " + st);
+							return;
+						}
+						if (!inner && !door && st.getBlock() != TentBlocks.TENT_WALL) {
+							helper.fail("外周が側面のブロックでない (" + du + "," + dy + "," + dv + ")");
+							return;
+						}
+					}
+					boolean roof = Math.abs(du) <= 1 && Math.abs(dv) <= 1;
+					if (roof != (level.getBlockState(new BlockPos(x0 + du, base + 2, z0 + dv)).getBlock() == TentBlocks.TENT_ROOF)) {
+						helper.fail("屋根の形が違う (" + du + "," + dv + ")");
+						return;
+					}
+				}
+			}
+			// 入口の外 → 入口 → 中 と歩ける（2 マスの高さが空いている）
+			for (int dv = 3; dv >= 0; dv--) {
+				for (int dy = 0; dy < 2; dy++) {
+					if (!level.getBlockState(new BlockPos(x0, base + dy, z0 + dv)).isAir()) {
+						helper.fail("入口から入れない: dv=" + dv);
+						return;
+					}
+				}
+			}
+			BlockState corner = level.getBlockState(new BlockPos(x0 + 2, base, z0 + 2));
+			if (corner.getValue(TentWallBlock.PIECE) != TentWallBlock.Piece.CORNER || corner.getValue(TentPartBlock.FACING) != Direction.EAST) {
+				helper.fail("南東の角の部品が違う: " + corner);
+				return;
+			}
+			BlockState cornerUp = level.getBlockState(new BlockPos(x0 - 2, base + 1, z0 - 2));
+			if (cornerUp.getValue(TentWallBlock.PIECE) != TentWallBlock.Piece.CORNER_UPPER || cornerUp.getValue(TentPartBlock.FACING) != Direction.WEST) {
+				helper.fail("北西の角の上の部品が違う: " + cornerUp);
+				return;
+			}
+			BlockState visor = level.getBlockState(new BlockPos(x0, base + 2, z0 + 1));
+			if (visor.getValue(TentRoofBlock.PIECE) != TentRoofBlock.Piece.TOP_DOOR || visor.getValue(TentPartBlock.FACING) != Direction.SOUTH) {
+				helper.fail("ひさしの部品が違う: " + visor);
+				return;
+			}
+			BlockState left = level.getBlockState(new BlockPos(x0 - 1, base, z0 + 2));
+			BlockState right = level.getBlockState(new BlockPos(x0 + 1, base + 1, z0 + 2));
+			if (left.getValue(TentWallBlock.PIECE) != TentWallBlock.Piece.SIDE_DOOR_B || right.getValue(TentWallBlock.PIECE) != TentWallBlock.Piece.SIDE_UPPER_DOOR_A) {
+				helper.fail("入口の両隣の部品が違う: " + left + " / " + right);
+				return;
+			}
+			BlockState side = level.getBlockState(new BlockPos(x0 - 2, base, z0));
+			if (side.getValue(TentWallBlock.PIECE) != TentWallBlock.Piece.SIDE || side.getValue(TentPartBlock.FACING) != Direction.WEST) {
+				helper.fail("西の辺の部品が違う: " + side);
+				return;
+			}
+			// 見た目はドーム（1 マスを埋めない）だが、当たり判定は 1 マスの箱（中に閉じこもれる・外から入れない）
+			if (!corner.isCollisionShapeFullBlock(level, new BlockPos(x0 + 2, base, z0 + 2)) || corner.canOcclude()) {
+				helper.fail("当たり判定／隠面の設定が違う");
+				return;
+			}
+			Tents.pack(level, owner, new BlockPos(x0, base, z0));
 			helper.succeed();
 		} finally {
 			Tents.setCampProvider(null);

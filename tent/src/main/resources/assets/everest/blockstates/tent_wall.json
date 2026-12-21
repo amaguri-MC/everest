@@ -1,5 +1,154 @@
 {
-	"variants": {
-		"": { "model": "everest:block/tent_wall" }
-	}
+ "variants": {
+  "facing=east,piece=side": {
+   "model": "everest:block/tent_side"
+  },
+  "facing=east,piece=side_door_a": {
+   "model": "everest:block/tent_side_door_a"
+  },
+  "facing=east,piece=side_door_b": {
+   "model": "everest:block/tent_side_door_b"
+  },
+  "facing=east,piece=side_upper": {
+   "model": "everest:block/tent_side_upper"
+  },
+  "facing=east,piece=side_upper_door_a": {
+   "model": "everest:block/tent_side_upper_door_a"
+  },
+  "facing=east,piece=side_upper_door_b": {
+   "model": "everest:block/tent_side_upper_door_b"
+  },
+  "facing=east,piece=corner": {
+   "model": "everest:block/tent_corner"
+  },
+  "facing=east,piece=corner_upper": {
+   "model": "everest:block/tent_corner_upper"
+  },
+  "facing=east,piece=skirt": {
+   "model": "everest:block/tent_skirt"
+  },
+  "facing=east,piece=skirt_corner": {
+   "model": "everest:block/tent_skirt_corner"
+  },
+  "facing=south,piece=side": {
+   "model": "everest:block/tent_side",
+   "y": 90
+  },
+  "facing=south,piece=side_door_a": {
+   "model": "everest:block/tent_side_door_a",
+   "y": 90
+  },
+  "facing=south,piece=side_door_b": {
+   "model": "everest:block/tent_side_door_b",
+   "y": 90
+  },
+  "facing=south,piece=side_upper": {
+   "model": "everest:block/tent_side_upper",
+   "y": 90
+  },
+  "facing=south,piece=side_upper_door_a": {
+   "model": "everest:block/tent_side_upper_door_a",
+   "y": 90
+  },
+  "facing=south,piece=side_upper_door_b": {
+   "model": "everest:block/tent_side_upper_door_b",
+   "y": 90
+  },
+  "facing=south,piece=corner": {
+   "model": "everest:block/tent_corner",
+   "y": 90
+  },
+  "facing=south,piece=corner_upper": {
+   "model": "everest:block/tent_corner_upper",
+   "y": 90
+  },
+  "facing=south,piece=skirt": {
+   "model": "everest:block/tent_skirt",
+   "y": 90
+  },
+  "facing=south,piece=skirt_corner": {
+   "model": "everest:block/tent_skirt_corner",
+   "y": 90
+  },
+  "facing=west,piece=side": {
+   "model": "everest:block/tent_side",
+   "y": 180
+  },
+  "facing=west,piece=side_door_a": {
+   "model": "everest:block/tent_side_door_a",
+   "y": 180
+  },
+  "facing=west,piece=side_door_b": {
+   "model": "everest:block/tent_side_door_b",
+   "y": 180
+  },
+  "facing=west,piece=side_upper": {
+   "model": "everest:block/tent_side_upper",
+   "y": 180
+  },
+  "facing=west,piece=side_upper_door_a": {
+   "model": "everest:block/tent_side_upper_door_a",
+   "y": 180
+  },
+  "facing=west,piece=side_upper_door_b": {
+   "model": "everest:block/tent_side_upper_door_b",
+   "y": 180
+  },
+  "facing=west,piece=corner": {
+   "model": "everest:block/tent_corner",
+   "y": 180
+  },
+  "facing=west,piece=corner_upper": {
+   "model": "everest:block/tent_corner_upper",
+   "y": 180
+  },
+  "facing=west,piece=skirt": {
+   "model": "everest:block/tent_skirt",
+   "y": 180
+  },
+  "facing=west,piece=skirt_corner": {
+   "model": "everest:block/tent_skirt_corner",
+   "y": 180
+  },
+  "facing=north,piece=side": {
+   "model": "everest:block/tent_side",
+   "y": 270
+  },
+  "facing=north,piece=side_door_a": {
+   "model": "everest:block/tent_side_door_a",
+   "y": 270
+  },
+  "facing=north,piece=side_door_b": {
+   "model": "everest:block/tent_side_door_b",
+   "y": 270
+  },
+  "facing=north,piece=side_upper": {
+   "model": "everest:block/tent_side_upper",
+   "y": 270
+  },
+  "facing=north,piece=side_upper_door_a": {
+   "model": "everest:block/tent_side_upper_door_a",
+   "y": 270
+  },
+  "facing=north,piece=side_upper_door_b": {
+   "model": "everest:block/tent_side_upper_door_b",
+   "y": 270
+  },
+  "facing=north,piece=corner": {
+   "model": "everest:block/tent_corner",
+   "y": 270
+  },
+  "facing=north,piece=corner_upper": {
+   "model": "everest:block/tent_corner_upper",
+   "y": 270
+  },
+  "facing=north,piece=skirt": {
+   "model": "everest:block/tent_skirt",
+   "y": 270
+  },
+  "facing=north,piece=skirt_corner": {
+   "model": "everest:block/tent_skirt_corner",
+   "y": 270
+  }
+ }
 }

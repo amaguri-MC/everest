@@ -1,0 +1,87 @@
+{
+ "textures": {
+  "t": "everest:block/tent",
+  "particle": "everest:block/tent_wall"
+ },
+ "ambientocclusion": false,
+ "elements": [
+  {
+   "name": "skirt",
+   "from": [
+    -3.1374,
+    -0.3,
+    6.35
+   ],
+   "to": [
+    16.8374,
+    16.3,
+    7.35
+   ],
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     6.85,
+     -0.3,
+     6.85
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      0,
+      9.9937,
+      4.15
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4.9937,
+      4.15
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      10,
+      0,
+      10.25,
+      4.15
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      10,
+      0,
+      10.25,
+      4.15
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      10,
+      0,
+      14.9937,
+      0.25
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      10,
+      0,
+      14.9937,
+      0.25
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

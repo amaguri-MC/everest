@@ -1,0 +1,87 @@
+{
+ "textures": {
+  "t": "everest:block/tent",
+  "particle": "everest:block/tent_wall"
+ },
+ "ambientocclusion": false,
+ "elements": [
+  {
+   "name": "wall_slope",
+   "from": [
+    6.5726,
+    -0.3,
+    0
+   ],
+   "to": [
+    7.5726,
+    17.6183,
+    16
+   ],
+   "rotation": {
+    "angle": 22.5,
+    "axis": "z",
+    "origin": [
+     7.0726,
+     0,
+     8
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      10,
+      0,
+      10.25,
+      4.4796
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      10,
+      0,
+      10.25,
+      4.4796
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      4,
+      4.4796
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      5,
+      0,
+      9,
+      4.4796
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      10,
+      0,
+      10.25,
+      4
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      10,
+      0,
+      10.25,
+      4
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

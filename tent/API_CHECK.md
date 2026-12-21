@@ -71,7 +71,18 @@
 NG: 0
 
 ## 自己テスト（javac 単体）
-`tent/selftest/TentShapeSelfTest.java` と `TentShape.java`（Minecraft に依存しない形の部品）を javac で通し、入口が空き・中が囲まれ・ブロック数 31・すそ柱 11 を確認済み。
+`tent/selftest/TentShapeSelfTest.java` と `TentShape.java`（Minecraft に依存しない形の部品）を javac で通し、入口が空き・中 3×3×2 が空き・中が囲まれ・ブロック数 39（外形 5×5）・すそ柱 15、部品と向き（角・入口の両隣・ひさし）を確認済み。第 2 引数にリソースを渡すと、部品ごとのモデルとブロックステートの有無も確かめる。
+
+## ドームの見た目（W14）
+| 使用 API | dump の場所 |
+|---|---|
+| `BlockBehaviour.Properties.noOcclusion / isViewBlocking / isSuffocating(StatePredicate)` | minecraft/.../world/level/block/state.txt |
+| `EnumProperty.create(String, Class)`、`StringRepresentable.getSerializedName`、`BlockStateProperties.HORIZONTAL_FACING` | world/level/block/state/properties.txt, util.txt |
+| `BlockStateBase.isCollisionShapeFullBlock / canOcclude / getValue`（gametest） | world/level/block/state.txt |
+| モデルの要素の回転（`CuboidModelElement` の rotation: origin / axis / angle）。角度は -45〜45 の 22.5 刻みだけ使う。座標は MIN_EXTENT〜MAX_EXTENT（-16〜32） | minecraft-client/.../resources/model/cuboid.txt |
+| 面ごとの抜き（張り綱の絵）は `FaceBakery.computeMaterialTransparency`（テクスチャから自動） | 同上 |
+
+モデルは `tent/tools/make_assets.py` が作る（14 部品 × 4 向き）。見本と穴の検査は /home/claude/agent/tasks/W14/render.py。
 
 ## 未確認
 ローカルでは MC をビルドできないため、Java 全体のコンパイルと gametest の実行は CI で確認する。

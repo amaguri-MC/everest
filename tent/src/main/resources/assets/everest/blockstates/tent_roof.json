@@ -1,5 +1,64 @@
 {
-	"variants": {
-		"": { "model": "everest:block/tent_roof" }
-	}
+ "variants": {
+  "facing=east,piece=top": {
+   "model": "everest:block/tent_top"
+  },
+  "facing=east,piece=top_edge": {
+   "model": "everest:block/tent_top_edge"
+  },
+  "facing=east,piece=top_door": {
+   "model": "everest:block/tent_top_door"
+  },
+  "facing=east,piece=top_corner": {
+   "model": "everest:block/tent_top_corner"
+  },
+  "facing=south,piece=top": {
+   "model": "everest:block/tent_top",
+   "y": 90
+  },
+  "facing=south,piece=top_edge": {
+   "model": "everest:block/tent_top_edge",
+   "y": 90
+  },
+  "facing=south,piece=top_door": {
+   "model": "everest:block/tent_top_door",
+   "y": 90
+  },
+  "facing=south,piece=top_corner": {
+   "model": "everest:block/tent_top_corner",
+   "y": 90
+  },
+  "facing=west,piece=top": {
+   "model": "everest:block/tent_top",
+   "y": 180
+  },
+  "facing=west,piece=top_edge": {
+   "model": "everest:block/tent_top_edge",
+   "y": 180
+  },
+  "facing=west,piece=top_door": {
+   "model": "everest:block/tent_top_door",
+   "y": 180
+  },
+  "facing=west,piece=top_corner": {
+   "model": "everest:block/tent_top_corner",
+   "y": 180
+  },
+  "facing=north,piece=top": {
+   "model": "everest:block/tent_top",
+   "y": 270
+  },
+  "facing=north,piece=top_edge": {
+   "model": "everest:block/tent_top_edge",
+   "y": 270
+  },
+  "facing=north,piece=top_door": {
+   "model": "everest:block/tent_top_door",
+   "y": 270
+  },
+  "facing=north,piece=top_corner": {
+   "model": "everest:block/tent_top_corner",
+   "y": 270
+  }
+ }
 }

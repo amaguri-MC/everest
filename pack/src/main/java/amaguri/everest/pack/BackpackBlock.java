@@ -26,12 +26,12 @@ public class BackpackBlock extends Block implements EntityBlock {
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class);
 
-	// モデルの外形（北向き）: x 3..13, y 0..13, z 5..10 を向きに合わせて回したもの
+	// モデルの外形（北向き）: x 4.25..11.75, y 0..11.5, z 4.5..10.1（pack/tools/gen_assets.py）を向きに合わせて回したもの
 	private static final Map<Direction, VoxelShape> SHAPES = Map.of(
-		Direction.NORTH, Block.box(3.0, 0.0, 5.0, 13.0, 13.0, 10.0),
-		Direction.EAST, Block.box(6.0, 0.0, 3.0, 11.0, 13.0, 13.0),
-		Direction.SOUTH, Block.box(3.0, 0.0, 6.0, 13.0, 13.0, 11.0),
-		Direction.WEST, Block.box(5.0, 0.0, 3.0, 10.0, 13.0, 13.0));
+		Direction.NORTH, Block.box(4.25, 0.0, 4.5, 11.75, 11.5, 10.1),
+		Direction.EAST, Block.box(5.9, 0.0, 4.25, 11.5, 11.5, 11.75),
+		Direction.SOUTH, Block.box(4.25, 0.0, 5.9, 11.75, 11.5, 11.5),
+		Direction.WEST, Block.box(4.5, 0.0, 4.25, 10.1, 11.5, 11.75));
 
 	public BackpackBlock(BlockBehaviour.Properties properties) {
 		super(properties);
