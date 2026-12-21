@@ -15,6 +15,17 @@ public final class FeatureJson {
 		FeatureData d = new FeatureData();
 		readPoints(root, "rope", d.rope);
 		readPoints(root, "trail", d.trail);
+		if (root.has("ladders")) {
+			for (JsonElement e : root.getAsJsonArray("ladders")) {
+				JsonObject o = e.getAsJsonObject();
+				d.ladders.add(new FeatureData.Ladder(
+					o.get("x").getAsNumber().intValue(),
+					o.get("z").getAsNumber().intValue(),
+					o.get("y0").getAsNumber().intValue(),
+					o.get("y1").getAsNumber().intValue(),
+					o.get("facing").getAsString()));
+			}
+		}
 		if (root.has("camps")) {
 			for (JsonElement e : root.getAsJsonArray("camps")) {
 				JsonObject o = e.getAsJsonObject();

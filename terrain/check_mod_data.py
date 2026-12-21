@@ -164,7 +164,7 @@ def check(root, summit_y=2029, camp_ids=("bc", "c1", "c2", "c3", "southcol")):
     except Exception as ex:  # noqa: BLE001
         err(f"features.json を読めない: {ex}")
         return errs, info
-    for k in ("rope", "trail", "camps", "signs", "summit"):
+    for k in ("rope", "trail", "camps", "signs", "summit", "ladders"):
         if k not in F:
             err(f"features.{k} がない")
     if errs:
@@ -184,8 +184,10 @@ def check(root, summit_y=2029, camp_ids=("bc", "c1", "c2", "c3", "southcol")):
         return True
 
     rope, trail = F["rope"], F["trail"]
-    if len(rope) < 10 or len(trail) < 1:
-        err(f"rope {len(rope)} 点 / trail {len(trail)} 点 は少なすぎる")
+    if len(rope) < 10:
+        err(f"rope {len(rope)} 点は少なすぎる")
+    if trail:
+        err(f"trail が空でない ({len(trail)} 点)")
     ok = check_pts("rope", rope) and check_pts("trail", trail)
     if not ok:
         return errs, info
@@ -195,8 +197,7 @@ def check(root, summit_y=2029, camp_ids=("bc", "c1", "c2", "c3", "southcol")):
         if max(abs(a[0] - b[0]), abs(a[2] - b[2])) > 1:
             err(f"{'trail' if i < len(trail) - 1 else 'rope'} が途切れる: {a} -> {b}（trail末尾→rope先頭も含む）")
             break
-    # 歩行の段差(経路沿い) と 帯(幅3)の段差
-    walk_bad = sum(1 for a, b in zip(seq[:-1], seq[1:]) if abs(a[1] - b[1]) > 1)
+    # 帯(幅3)の列と高さ
     cells = {}
     for p in seq:
         for dx in (-1, 0, 1):
@@ -205,21 +206,75 @@ def check(root, summit_y=2029, camp_ids=("bc", "c1", "c2", "c3", "southcol")):
     for k in cells:
         cells[k] = D.y(*k)
     nodata = sum(1 for v in cells.values() if v == NODATA_H)
-    band_bad = 0
+    if nodata:
+        err(f"ルート帯にデータ無しの列が {nodata} 個")
+
+    # はしご
+    FACE = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
+    lads = F["ladders"]
+    lad_edges = []
+    seen_cols = set()
+    nlad_bad = 0
+    for i, L in enumerate(lads):
+        if not (isinstance(L, dict) and all(isinstance(L.get(k), int) and not isinstance(L.get(k), bool)
+                                            for k in ("x", "z", "y0", "y1")) and L.get("facing") in FACE):
+            err(f"ladders[{i}] の形が違う: {L!r}")
+            nlad_bad += 1
+            continue
+        x, z, y0, y1 = L["x"], L["z"], L["y0"], L["y1"]
+        fx, fz = FACE[L["facing"]]
+        wx, wz = x - fx, z - fz              # 壁 = facing の逆へ1つ隣
+        if (x, z) in seen_cols:
+            err(f"ladders[{i}] ({x},{z}) の列にはしごが重複")
+        seen_cols.add((x, z))
+        if y0 > y1:
+            err(f"ladders[{i}] y0={y0} > y1={y1}")
+        if (x, z) not in cells or (wx, wz) not in cells:
+            err(f"ladders[{i}] ({x},{z}) か壁 ({wx},{wz}) がルート帯の外")
+            nlad_bad += 1
+            continue
+        if D.y(x, z) != y0 - 1:
+            err(f"ladders[{i}] ({x},{z}) の列の地表 {D.y(x, z)} が y0-1={y0 - 1} と違う")
+        if D.y(wx, wz) < y1:
+            err(f"ladders[{i}] 壁 ({wx},{wz}) の地表 {D.y(wx, wz)} が y1={y1} より低い")
+        lad_edges.append(((x, z), (wx, wz)))
+    # つながり: 8 近傍で差<=1 の歩き + はしご(列<->壁)。ロープの隣り合う点が同じ連結成分にあること
+    parent = {k: k for k, v in cells.items() if v != NODATA_H}
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
+
     for (x, z), v in cells.items():
         if v == NODATA_H:
             continue
         for dx, dz in ((1, -1), (1, 0), (1, 1), (0, 1)):
             w = cells.get((x + dx, z + dz))
-            if w is not None and w != NODATA_H and abs(v - w) > 1:
-                band_bad += 1
-    info.update(rope=len(rope), trail=len(trail), band_cells=len(cells), walk_steps=walk_bad, band_steps=band_bad)
+            if w is not None and w != NODATA_H and abs(v - w) <= 1:
+                union((x, z), (x + dx, z + dz))
+    for a, b in lad_edges:
+        if a in parent and b in parent:
+            union(a, b)
+    walk_bad = sum(1 for a, b in zip(seq[:-1], seq[1:])
+                   if abs(a[1] - b[1]) > 1 and ((a[0], a[2]) not in parent or (b[0], b[2]) not in parent
+                                                 or find((a[0], a[2])) != find((b[0], b[2]))))
+    big = sum(1 for a, b in zip(seq[:-1], seq[1:]) if abs(a[1] - b[1]) > 1)
+    info.update(rope=len(rope), trail=len(trail), band_cells=len(cells), unresolved=walk_bad,
+                steps_gt1=big, ladders=len(lads),
+                ladder_height_total=sum(L["y1"] - L["y0"] + 1 for L in lads if isinstance(L, dict) and "y1" in L and "y0" in L),
+                ladder_longest=max((L["y1"] - L["y0"] + 1 for L in lads if isinstance(L, dict) and "y1" in L and "y0" in L), default=0))
     if walk_bad:
-        err(f"ルートの歩行段差>1 が {walk_bad} 件")
-    if band_bad:
-        err(f"ルート帯(幅3m)の段差>1 が {band_bad} 件")
-    if nodata:
-        err(f"ルート帯にデータ無しの列が {nodata} 個")
+        err(f"段差>1 で はしごでもつながらない箇所が {walk_bad} 件")
+    if rope and (rope[0][0], rope[0][2]) in parent and (rope[-1][0], rope[-1][2]) in parent \
+            and find((rope[0][0], rope[0][2])) != find((rope[-1][0], rope[-1][2])):
+        err("rope の始点と終点が(はしごを使っても)つながらない")
 
     # 山頂
     s = F["summit"]
@@ -229,6 +284,9 @@ def check(root, summit_y=2029, camp_ids=("bc", "c1", "c2", "c3", "southcol")):
         err(f"山頂の y={s['y']}（期待 {summit_y}）")
     if max(abs(rope[-1][0] - s["x"]), abs(rope[-1][2] - s["z"])) > 1:
         err("rope の終点が山頂でない")
+    bc = next((c for c in F["camps"] if c.get("id") == "bc"), None)
+    if bc and max(abs(rope[0][0] - bc["x"]), abs(rope[0][2] - bc["z"])) > 1:
+        err("rope の始点が BC でない")
     if ymax > summit_y:
         err(f"山頂より高い列がある: y={ymax}")
     # camps

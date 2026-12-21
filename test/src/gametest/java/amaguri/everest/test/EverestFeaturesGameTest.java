@@ -12,8 +12,11 @@ import amaguri.everest.feat.plan.Tent;
 import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 
@@ -212,6 +215,72 @@ public class EverestFeaturesGameTest {
 		}
 		if (inside == 0) {
 			helper.fail("中央チャンクに置くものがテストデータに無い");
+			return;
+		}
+		helper.succeed();
+	}
+
+	/**
+	 * はしご: FACING どおりに置かれ、壁（facing の反対側の隣）に付いていて、チャンク境界をまたいでも全段そろう。
+	 * はしごの列にはロープを置かないが、はしごのすぐ手前のロープはそちらへつながっている。
+	 */
+	@GameTest
+	public void laddersFollowFacingAndCrossChunkBorders(GameTestHelper helper) {
+		int ox = 3072;
+		ServerLevel level = helper.getLevel();
+		FeatureData d = data(ox);
+		// 追加の合成はしご。y0..y1 は地表(64)より上で、y=64 のサブチャンク境界をまたぐ。
+		// A: 自分の列がチャンク境界の西側で、壁が隣のチャンク  B: z 方向の境界  C, D: 東と南向き
+		String[] facings = {"west", "north", "east", "south"};
+		int[][] cols = {{BX + ox + 15, BZ + 4}, {BX + ox + 4, BZ + 15}, {BX + ox + 8, BZ + 30}, {BX + ox + 24, BZ + 30}};
+		for (int i = 0; i < 4; i++) {
+			d.ladders.add(new FeatureData.Ladder(cols[i][0], cols[i][1], 62, 67, facings[i]));
+		}
+		// A の列を通るロープ
+		d.rope.clear();
+		for (int x = BX + ox + 8; x <= BX + ox + 22; x++) {
+			d.rope.add(new int[] {x, 64, BZ + 4});
+		}
+		FeaturePlan plan = EverestFeatures.planFrom(d, surface(ox));
+		placeAll(level, plan, ox);
+		for (int i = 0; i < 4; i++) {
+			Direction face = Direction.valueOf(facings[i].toUpperCase(java.util.Locale.ROOT));
+			for (int y = 62; y <= 67; y++) {
+				BlockPos pos = new BlockPos(cols[i][0], y, cols[i][1]);
+				BlockState st = level.getBlockState(pos);
+				if (st.getBlock() != Blocks.LADDER) {
+					helper.fail("はしごが無い: " + pos);
+					return;
+				}
+				if (st.getValue(LadderBlock.FACING) != face) {
+					helper.fail("FACING が違う: " + pos + " " + st.getValue(LadderBlock.FACING));
+					return;
+				}
+				// 壁は facing の反対側。壁を立てて、はしごが付ける（生き残れる）ことを確かめる
+				BlockPos wall = pos.relative(face.getOpposite());
+				level.setBlock(wall, Blocks.STONE.defaultBlockState(), 2);
+				if (!st.canSurvive(level, pos)) {
+					helper.fail("壁に付いていない: " + pos);
+					return;
+				}
+			}
+			if (level.getBlockState(new BlockPos(cols[i][0], 61, cols[i][1])).getBlock() == Blocks.LADDER
+				|| level.getBlockState(new BlockPos(cols[i][0], 68, cols[i][1])).getBlock() == Blocks.LADDER) {
+				helper.fail("はしごが範囲の外にもある: " + i);
+				return;
+			}
+		}
+		// はしごの列にロープは無い。手前のロープははしごの列の向きへつながっている
+		for (int y = 62; y <= 67; y++) {
+			if (level.getBlockState(new BlockPos(cols[0][0], y, cols[0][1])).getBlock() instanceof FixedRopeBlock) {
+				helper.fail("はしごの列にロープがある");
+				return;
+			}
+		}
+		BlockState before = level.getBlockState(new BlockPos(cols[0][0] - 1, 65, cols[0][1]));
+		if (!(before.getBlock() instanceof FixedRopeBlock)
+			|| conn(before, 2) == RopeConn.NONE) {
+			helper.fail("はしごの手前のロープが、はしごへつながっていない");
 			return;
 		}
 		helper.succeed();

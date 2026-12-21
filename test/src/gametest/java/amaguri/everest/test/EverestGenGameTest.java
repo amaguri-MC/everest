@@ -34,6 +34,40 @@ public class EverestGenGameTest {
 	}
 
 	@GameTest
+	public void farTerrain(GameTestHelper helper) {
+		EverestData d = EverestData.get();
+		int[] bc = EverestGen.destination(d.features(), "bc");
+		check(bc != null, "bc camp missing");
+		// BC から西 3km（近景の外）に地面がある
+		int wx = bc[0] - 3000;
+		check(d.inData(wx, bc[2]), "inData 3km west of BC");
+		check(d.surfaceY(wx, bc[2]) != EverestData.NO_Y, "ground 3km west of BC");
+		check(d.cls(wx, bc[2]) != 255, "class 3km west of BC");
+		// 近景の端の内外で y が連続（隣との差 <= 3）
+		JsonObject m = d.meta();
+		int xMin = m.get("x_min").getAsInt(), xMax = m.get("x_max").getAsInt();
+		int zMin = m.get("z_min").getAsInt(), zMax = m.get("z_max").getAsInt();
+		int zMid = (zMin + zMax) / 2, xMid = (xMin + xMax) / 2;
+		for (int i = -6; i <= 6; i++) {
+			stepOk(d, xMin + i, zMid, xMin + i + 1, zMid, "west edge");
+			stepOk(d, xMax + i, zMid, xMax + i + 1, zMid, "east edge");
+			stepOk(d, xMid, zMin + i, xMid, zMin + i + 1, "north edge");
+			stepOk(d, xMid, zMax + i, xMid, zMax + i + 1, "south edge");
+		}
+		// バリア壁は遠景の外周だけ（近景の端には無い）
+		int[] w = d.wallBounds();
+		check(w != null && w[0] < xMin && w[1] > xMax && w[2] < zMin && w[3] > zMax, "wall encloses near data");
+		check(!EverestColumn.isWall(xMin, zMid, w[0], w[1], w[2], w[3]), "no wall at near edge");
+		helper.succeed();
+	}
+
+	private static void stepOk(EverestData d, int x1, int z1, int x2, int z2, String where) {
+		int a = d.surfaceY(x1, z1), b = d.surfaceY(x2, z2);
+		check(a != EverestData.NO_Y && b != EverestData.NO_Y, where + " has ground at " + x1 + "," + z1);
+		check(Math.abs(a - b) <= 3, where + " step " + a + " -> " + b + " at " + x1 + "," + z1);
+	}
+
+	@GameTest
 	public void columnPure(GameTestHelper helper) {
 		// 4段目以下は stone
 		for (int cls = 0; cls <= 4; cls++) check(EverestColumn.material(cls, 4, 1, 2, 3) == Mat.STONE, "depth4 stone cls" + cls);

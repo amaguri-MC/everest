@@ -1,7 +1,6 @@
 package amaguri.everest.gen;
 
 import amaguri.everest.feat.EverestFeatures;
-import com.google.gson.JsonObject;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.Util;
@@ -61,11 +60,9 @@ public class EverestChunkGenerator extends ChunkGenerator {
 		};
 	}
 
-	/** meta.json のデータ範囲 {xMin,xMax,zMin,zMax}。無ければ null。 */
+	/** バリア壁の範囲 {xMin,xMax,zMin,zMax}（遠景の外周）。無ければ null。 */
 	static int[] bounds(EverestData d) {
-		JsonObject m = d.meta();
-		if (!m.has("x_min") || !m.has("x_max") || !m.has("z_min") || !m.has("z_max")) return null;
-		return new int[] {m.get("x_min").getAsInt(), m.get("x_max").getAsInt(), m.get("z_min").getAsInt(), m.get("z_max").getAsInt()};
+		return d.wallBounds();
 	}
 
 	/** (x,z) の周り8近傍の最低地表（データのある列のみ。無ければ MAX_VALUE）。 */

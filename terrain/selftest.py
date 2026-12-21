@@ -121,17 +121,25 @@ def mod_test(cfg):
     import copy
     import shutil
     grid, (cx, cy) = synth_grid()
+    # 急な崖(南北に走る段。60m)を入れる: 削り 3m では足りず はしごが要る
+    jc = int((cx - 1200 - grid.emin) / grid.res)
+    grid.elev[:, jc:] += 60.0
     pts = mod_points(grid, cx, cy)
     out, mod = Path("/tmp/everest_selftest_mod"), Path("/tmp/everest_data_selftest")
     shutil.rmtree(mod, ignore_errors=True)
     res = build.process(grid, pts, cfg, out, tiles=False, mod_out=mod)
     info = res["mod"]
-    assert info["band_steps"] == 0 and info["walk_steps"] == 0, info
+    assert info["unresolved_steps"] == 0, info
+    assert info["max_fill"] == 0 and 0 < info["max_cut"] <= 3, info
+    assert info["ladders"] > 0 and info["ladder_longest"]["height"] > 3, info
+    assert info["trail_len"] == 0 and info["rope_len"] == info["path_cells"], info
     summit_y = info["summit_y"]
     errs, ci = check_mod_data.check(mod, summit_y=summit_y)
     assert not errs, errs
     print("export->check OK:", ci)
     assert ci["yellow"] > 0 and ci["signs"] >= 8, ci
+    assert ci["unresolved"] == 0 and ci["ladders"] == info["ladders"], ci
+    print("ladders:", info["ladders"], info["ladder_longest"], "cut", info["max_cut"])
 
     # 契約の確認: 差分符号化(行頭は絶対値)・並び(z 行ごと, x 増加)・-32768・uint8
     import gzip
@@ -145,6 +153,10 @@ def mod_test(cfg):
     craw = gzip.decompress((mod / "c" / f"{tx}_{tz}.bin").read_bytes())
     assert len(craw) == 65536 and ((np.frombuffer(craw, np.uint8) == 255) == (full.ravel() == -32768)).all()
     F = json.loads((mod / "features.json").read_text(encoding="utf-8"))
+    assert F["trail"] == [] and len(F["ladders"]) == info["ladders"]
+    bcc = next(c for c in F["camps"] if c["id"] == "bc")
+    assert (F["rope"][0][0], F["rope"][0][2]) == (bcc["x"], bcc["z"]) or \
+        max(abs(F["rope"][0][0] - bcc["x"]), abs(F["rope"][0][2] - bcc["z"])) <= 1
     xs = F["rope"][5][0] // 256, F["rope"][5][2] // 256
     t = check_mod_data.decode_h(gzip.decompress((mod / "h" / f"{xs[0]}_{xs[1]}.bin").read_bytes()))
     r = F["rope"][5]
@@ -177,6 +189,18 @@ def mod_test(cfg):
     (bad / "features.json").write_text(json.dumps(F2, ensure_ascii=False), encoding="utf-8")
     e4, _ = check_mod_data.check(bad, summit_y=summit_y)
     assert any("途切れ" in e for e in e4), e4
+    # はしごの負の検査: facing を逆にする / 列の高さを壊す / 消すと つながらない
+    F3 = copy.deepcopy(F)
+    L0 = F3["ladders"][0]
+    L0["facing"] = {"north": "south", "south": "north", "east": "west", "west": "east"}[L0["facing"]]
+    (bad / "features.json").write_text(json.dumps(F3, ensure_ascii=False), encoding="utf-8")
+    e5, _ = check_mod_data.check(bad, summit_y=summit_y)
+    assert e5, "はしごの向きの誤りを検出できない"
+    F4 = copy.deepcopy(F)
+    F4["ladders"] = []
+    (bad / "features.json").write_text(json.dumps(F4, ensure_ascii=False), encoding="utf-8")
+    e6, _ = check_mod_data.check(bad, summit_y=summit_y)
+    assert any("はしご" in e for e in e6), e6
     print("negative checks OK")
 
 

@@ -103,6 +103,8 @@ public final class FeaturePlan {
 		final LinkedHashMap<Long, Placed> blocks = new LinkedHashMap<>();
 		final Set<Long> routeCells = new HashSet<>();
 		final Set<Long> reserved = new HashSet<>();
+		/** はしごを置く列（ここにはロープ・杭を置かない）。 */
+		final Set<Long> ladderCols = new HashSet<>();
 
 		Builder(FeaturePlan plan, FeatureData d, Surface s) {
 			this.plan = plan;
@@ -118,6 +120,11 @@ public final class FeaturePlan {
 				routeCells.add(cellKey(p[0], p[2]));
 				plan.trailCells.add(cellKey(p[0], p[2]));
 			}
+			for (FeatureData.Ladder l : d.ladders) {
+				ladderCols.add(cellKey(l.x(), l.z()));
+				routeCells.add(cellKey(l.x(), l.z()));
+				routeCells.add(cellKey(l.x() - facingDx(l.facing()), l.z() - facingDz(l.facing())));
+			}
 			for (FeatureData.Sign sg : d.signs) {
 				reserveRadius(sg.x(), sg.z(), 2);
 			}
@@ -131,6 +138,7 @@ public final class FeaturePlan {
 			placeCairns();
 			placeRope();
 			placeSigns();
+			placeLadders();
 			group();
 		}
 
@@ -397,7 +405,7 @@ public final class FeaturePlan {
 				for (int r : radii) {
 					px = ax + (int) Math.round(Math.cos(ang) * r);
 					pz = az + (int) Math.round(Math.sin(ang) * r);
-					if (free(px, pz)) {
+					if (free(px, pz) && flagLineClear(ax, az, px, pz)) {
 						found = true;
 						break;
 					}
@@ -422,6 +430,49 @@ public final class FeaturePlan {
 						continue;
 					}
 					put(x, y, z, BlockSpec.of(NS + "prayer_flag", "axis", axis, "color", FLAG_COLORS[(i - 1) % 5]));
+				}
+			}
+		}
+
+		/** 旗の線（祈祷旗を張る間）がルートの 2 マス以内を通らない。 */
+		boolean flagLineClear(int ax, int az, int px, int pz) {
+			int steps = Math.max(Math.abs(px - ax), Math.abs(pz - az));
+			for (int i = 1; i < steps; i++) {
+				double t = (double) i / steps;
+				int x = ax + (int) Math.round((px - ax) * t);
+				int z = az + (int) Math.round((pz - az) * t);
+				if (routeNear(x, z, 2)) {
+					return false;
+				}
+			}
+			return true;
+		}
+
+		// ---- はしご ----
+
+		static int facingDx(String f) {
+			return switch (f) {
+				case "east" -> 1;
+				case "west" -> -1;
+				default -> 0;
+			};
+		}
+
+		static int facingDz(String f) {
+			return switch (f) {
+				case "south" -> 1;
+				case "north" -> -1;
+				default -> 0;
+			};
+		}
+
+		void placeLadders() {
+			for (FeatureData.Ladder l : d.ladders) {
+				if (facingDx(l.facing()) == 0 && facingDz(l.facing()) == 0 && !l.facing().equals("north") && !l.facing().equals("south")) {
+					throw new IllegalArgumentException("facing: " + l.facing());
+				}
+				for (int y = Math.min(l.y0(), l.y1()); y <= Math.max(l.y0(), l.y1()); y++) {
+					put(l.x(), y, l.z(), BlockSpec.of("minecraft:ladder", "facing", l.facing()));
 				}
 			}
 		}
@@ -507,6 +558,9 @@ public final class FeaturePlan {
 			}
 			for (Map.Entry<Long, int[]> e : cells.entrySet()) {
 				long key = e.getKey();
+				if (ladderCols.contains(key)) {
+					continue;
+				}
 				int x = cellX(key);
 				int z = cellZ(key);
 				int[] c = e.getValue();

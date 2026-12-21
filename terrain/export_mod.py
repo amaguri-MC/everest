@@ -27,6 +27,8 @@ HILLARY_TEXT = 8790
 REAL_ELEV = {"BC": 5364, "C1": 6065, "C2": 6400, "C3": 7162, "SouthCol": 7906, "Balcony": 8400, "Summit": 8849}
 CAMP_IDS = {"BC": "bc", "C1": "c1", "C2": "c2", "C3": "c3", "SouthCol": "southcol"}
 KEY_M = 1 << 24
+MAX_CUT = 3                   # 段差直しで 1 セルから削る上限(m)
+FACING_BY_WALL = {(1, 0): "west", (-1, 0): "east", (0, 1): "north", (0, -1): "south"}  # 壁の向き -> facing
 OFFS8 = [(dx, dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) if (dx, dz) != (0, 0)]
 OFFS9 = OFFS8 + [(0, 0)]
 
@@ -77,10 +79,11 @@ def build_path(recs):
 
 class Band:
     """経路沿い幅 3 (チェビシェフ距離 1 以内) の帯の高さ。
-    もとの地表 y から「8 近傍の隣との差が 1 以下」になるまで高い方を削る(なめらかな階段になる)。
-    山頂(pin)は削られないよう、山頂からの距離で下限を付け、足りない分は盛る。"""
+    もとの地表 y から、8 近傍の隣との差が 1 以下になる方向へ高い方を削る。
+    削るのは各セル最大 MAX_CUT m まで(base - MAX_CUT より下げない)。盛りはしない。
+    fixed(山頂のセル)は削らない。残った段差は はしご(make_ladders)で登る。"""
 
-    def __init__(self, path, base_fn, pin):
+    def __init__(self, path, base_fn, fixed=None):
         self.x0 = int(path[:, 0].min()) - 4
         self.z0 = int(path[:, 1].min()) - 4
         pk = self.key(path[:, 0], path[:, 1])
@@ -90,6 +93,9 @@ class Band:
         self.x = self.keys // KEY_M + self.x0
         self.z = self.keys % KEY_M + self.z0
         self.base = np.asarray(base_fn(self.x, self.z), dtype=np.int64)
+        floor = self.base - MAX_CUT
+        if fixed is not None:
+            floor = np.where((self.x == fixed[0]) & (self.z == fixed[1]), self.base, floor)
         v = self.base.copy()
         nb = np.full((n, 8), n, dtype=np.int64)
         for c, (dx, dz) in enumerate(OFFS8):
@@ -101,15 +107,11 @@ class Band:
         self.iters = 0
         for it in range(5000):
             hi = np.concatenate([v, [big]])
-            nv = np.minimum(v, hi[nb].min(axis=1) + 1)
+            nv = np.maximum(floor, np.minimum(v, hi[nb].min(axis=1) + 1))
             self.iters = it
             if np.array_equal(nv, v):
                 break
             v = nv
-        if pin is not None:
-            px, pz, py = pin
-            lb = py - np.maximum(np.abs(self.x - px), np.abs(self.z - pz))
-            v = np.maximum(v, lb)
         self.v = v
         self.nb = nb
 
@@ -132,6 +134,73 @@ class Band:
             d = np.abs(self.v - ve[self.nb[:, c]])
             bad += int(np.count_nonzero(ok & (d > 1)))
         return bad // 2
+
+
+def make_ladders(path, band):
+    """経路の隣り合う 2 セルで段差>1 が残る所に はしごを作る。
+    はしごは低い側の列(地表 = y0-1)に置き、壁は高い側の列(地表 >= y1)。
+    斜めの段差は、直交の中継セルを通して(はしごの本数が少ない方で)つなぐ。
+    戻り値: (ladders, unresolved の数)。"""
+    def h(c):
+        hit, v = band.lookup(c[0], c[1])
+        return int(v) if bool(hit) else None
+
+    lad = {}      # (x,z) -> {"wall": (wx,wz), "y0", "y1"}
+
+    def edge_cost(a, b):
+        """a-b(直交で隣)を渡る費用 (はしご本数, 高さ, 追加するはしご or None)。不可は None。"""
+        ha, hb = h(a), h(b)
+        if ha is None or hb is None:
+            return None
+        if abs(ha - hb) <= 1:
+            return (0, 0, None)
+        lo, hi = (a, b) if ha < hb else (b, a)
+        y0, y1 = min(ha, hb) + 1, max(ha, hb)
+        cur = lad.get(lo)
+        if cur is not None:
+            if cur["wall"] != hi:
+                return None
+            if cur["y1"] >= y1:
+                return (0, 0, None)
+        return (1, y1 - y0 + 1, (lo, {"wall": hi, "y0": y0, "y1": y1}))
+
+    def add(item):
+        if item is not None:
+            lad[item[0]] = item[1]
+
+    unresolved = 0
+    for a, b in zip(path[:-1], path[1:]):
+        a, b = (int(a[0]), int(a[1])), (int(b[0]), int(b[1]))
+        ha, hb = h(a), h(b)
+        if ha is None or hb is None or abs(ha - hb) <= 1:
+            continue
+        dx, dz = b[0] - a[0], b[1] - a[1]
+        if dx == 0 or dz == 0:
+            e = edge_cost(a, b)
+            if e is None:
+                unresolved += 1
+            else:
+                add(e[2])
+            continue
+        best = None
+        for c in ((b[0], a[1]), (a[0], b[1])):
+            e1, e2 = edge_cost(a, c), edge_cost(c, b)
+            if e1 is None or e2 is None:
+                continue
+            cost = (e1[0] + e2[0], e1[1] + e2[1])
+            if best is None or cost < best[0]:
+                best = (cost, e1[2], e2[2])
+        if best is None:
+            unresolved += 1
+        else:
+            add(best[1])
+            add(best[2])
+    out = []
+    for (x, z), d in sorted(lad.items()):
+        wx, wz = d["wall"]
+        facing = FACING_BY_WALL[(wx - x, wz - z)]
+        out.append({"x": x, "z": z, "y0": d["y0"], "y1": d["y1"], "facing": facing})
+    return out, unresolved
 
 
 # ---------------------------------------------------------------- 書き出し
@@ -170,9 +239,10 @@ def export(grid, fn, cls10, recs, wps, cfg, outdir):
     def base_y(x, z):
         return to_y(fn(np.asarray(x) + 0.5, np.asarray(z) + 0.5), cfg)
 
-    band = Band(path, base_y, (int(path[-1, 0]), int(path[-1, 1]), int(base_y(path[-1, 0], path[-1, 1]))))
+    band = Band(path, base_y, (int(path[-1, 0]), int(path[-1, 1])))
     bx, bz = band.x, band.z
     bcut = band.base - band.v
+    ladders, unresolved = make_ladders(path, band)
     f = band.lookup(path[:, 0], path[:, 1])[1]
 
     def surface_y(x, z):
@@ -249,8 +319,8 @@ def export(grid, fn, cls10, recs, wps, cfg, outdir):
         rs = max(1, min(rs, widx["C1"] - 200)) if widx["C1"] > 201 else max(1, min(rs, widx["C1"] // 2))
     rs = max(1, min(rs, n - 2))
 
-    trail = pts(0, rs)
-    rope = pts(rs, n)
+    trail = []
+    rope = pts(0, n)
 
     camps = []
     wp_by = {w["name"]: w for w in wps}
@@ -315,20 +385,30 @@ def export(grid, fn, cls10, recs, wps, cfg, outdir):
 
     sx, sz = int(path[-1, 0]), int(path[-1, 1])
     summit = {"x": sx, "y": int(surface_y(sx, sz)), "z": sz}
-    feats = {"rope": rope, "trail": trail, "camps": camps, "signs": signs, "summit": summit}
+    feats = {"rope": rope, "trail": trail, "camps": camps, "signs": signs, "summit": summit, "ladders": ladders}
     (outdir / "features.json").write_text(json.dumps(feats, ensure_ascii=False), encoding="utf-8")
 
     walk_bad = int(np.count_nonzero(np.abs(np.diff(f)) > 1))
     assert band.iters < 4999, "段差直しが収束しない"
+    lh = [d["y1"] - d["y0"] + 1 for d in ladders]
+    longest = ladders[int(np.argmax(lh))] if ladders else None
     return {"tiles": ntiles, "ymax": ymax, "yellow_cells": nyellow, "path_cells": n,
             "band_cells": int(len(band.v)), "band_steps": band.count_steps(), "walk_steps": walk_bad,
-            "max_cut": int(bcut.max()), "max_fill": int(-bcut.min()),
+            "max_cut": int(bcut.max()), "max_fill": int(max(0, -bcut.min())),
+            "ladders": len(ladders), "ladder_height_total": int(sum(lh)),
+            "ladder_longest": None if longest is None else {"x": longest["x"], "z": longest["z"],
+                                                           "y0": longest["y0"], "y1": longest["y1"], "height": int(max(lh))},
+            "unresolved_steps": unresolved,
             "rope_len": len(rope), "trail_len": len(trail), "rope_start_index": rs,
             "summit_y": summit["y"], "meta": meta}
 
 
 def stat_lines(info):
+    lg = info["ladder_longest"]
+    lg_txt = "なし" if lg is None else f"({lg['x']},{lg['z']}) y{lg['y0']}〜{lg['y1']} 高さ {lg['height']} m"
     return [f"- MOD 用データ: タイル {info['tiles']} 枚 / y 最大 {info['ymax']} / イエローバンド {info['yellow_cells']} ブロック",
-            f"- ルート帯(幅3m)の段差直し後: 段差>1 の箇所 {info['band_steps']}（歩行 {info['walk_steps']}）"
-            f" / 帯 {info['band_cells']} ブロック / 最大の削り {info['max_cut']} m・盛り {info['max_fill']} m",
-            f"- ロープ {info['rope_len']} 点 / 踏み跡 {info['trail_len']} 点 / 山頂 y {info['summit_y']}"]
+            f"- ルート帯(幅3m)の段差直し(削りのみ): 帯 {info['band_cells']} ブロック"
+            f" / 最大の削り {info['max_cut']} m・盛り {info['max_fill']} m",
+            f"- はしご {info['ladders']} 本 / 合計の高さ {info['ladder_height_total']} m / 一番長い {lg_txt}",
+            f"- 段差>1 ではしごにも直せなかった箇所: {info['unresolved_steps']}（歩行段差>1 {info['walk_steps']}・ルート上の隣り合う2点の組。はしごで渡る分を含む）",
+            f"- ロープ {info['rope_len']} 点（BC から山頂まで）/ 踏み跡 {info['trail_len']} 点 / 山頂 y {info['summit_y']}"]

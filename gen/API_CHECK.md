@@ -35,6 +35,11 @@
 - ✓ WorldCreationUiState#getNormalPresetList / setWorldType、WorldTypeEntry#preset、Holder#unwrapKey
 - ✓ Minecraft#options.languageCode、getLanguageManager().setSelected、reloadResourcePacks()
 
+## W8（遠景の合成）で追加
+- 追加した Minecraft API は無し。EverestData は JDK のみ（java.nio.ByteBuffer / ByteOrder、java.util.zip.GZIPInputStream）と gson（JsonObject#has / get / getAsInt。MC 同梱で dump 対象外、既存の bounds() が使っていたもの）。
+- ChunkGenerator は既存の ChunkAccess / BARRIER のまま（壁の範囲を EverestData#wallBounds に変えただけ）。
+- gametest: 既存と同じ GameTest / GameTestHelper#succeed のみ。
+
 ## 確認できなかったもの（要ビルドで確認）
 - データ json のフィールド名（dimension_type / biome の 26.2 形式）。apidump に json の実例が無いため minecraft.wiki の Dimension_type の記述と 1.21 系の形式から書いた。
 - BlockState#is(Block) は dump に見つからなかったので使わず getBlock() で比較。
