@@ -24,7 +24,7 @@ public final class BackpacksClient {
 	public static void init() {
 		ModelLayerRegistry.registerModelLayer(PackModel.LAYER, PackModel::createLayer);
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
-			if (type == EntityType.PLAYER && renderer instanceof AvatarRenderer<?>) {
+			if (type == net.minecraft.world.entity.EntityTypes.PLAYER && renderer instanceof AvatarRenderer<?>) {
 				RenderLayerParent<AvatarRenderState, PlayerModel> parent =
 					(RenderLayerParent<AvatarRenderState, PlayerModel>) (RenderLayerParent<?, ?>) renderer;
 				helper.register(new PackLayer(parent, new PackModel(context.bakeLayer(PackModel.LAYER))));
@@ -44,7 +44,7 @@ public final class BackpacksClient {
 		if (!Restrictions.applies(mc.level.dimension() == Restrictions.EVEREST, exempt)) {
 			return;
 		}
-		if (mc.screen instanceof InventoryScreen) {
+		if (mc.gui.screen() instanceof InventoryScreen) {
 			mc.setScreen(null);
 		}
 		Inventory inv = mc.player.getInventory();
