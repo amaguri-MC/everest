@@ -45,7 +45,7 @@ public final class BackpacksClient {
 			return;
 		}
 		if (mc.gui.screen() instanceof InventoryScreen) {
-			mc.setScreen(null);
+			mc.gui.setScreen(null);
 		}
 		Inventory inv = mc.player.getInventory();
 		if (inv.getSelectedSlot() >= Restrictions.HAND_SLOTS) {
