@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "everest:block/gas_burner"
+  },
+  "lit=true": {
+   "model": "everest:block/gas_burner_lit"
+  }
+ }
+}

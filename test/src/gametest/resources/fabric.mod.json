@@ -7,11 +7,16 @@
 	"entrypoints": {
 		"fabric-gametest": [
 			"amaguri.everest.test.EverestGenGameTest",
-			"amaguri.everest.test.EverestFeaturesGameTest"
+			"amaguri.everest.test.EverestFeaturesGameTest",
+			"amaguri.everest.test.TentGameTest",
+			"amaguri.everest.test.BodyTempGameTest",
+			"amaguri.everest.test.BackpackGameTest"
 		],
 		"fabric-client-gametest": [
 			"amaguri.everest.test.EverestScreenshotClientGameTest"
 		]
 	},
-	"depends": { "everest": "*" }
+	"depends": {
+		"everest": "*"
+	}
 }

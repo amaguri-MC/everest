@@ -1,0 +1,17 @@
+{
+ "blizzard_wind": {
+  "subtitle": "subtitles.everest.blizzard_wind",
+  "sounds": [
+   {
+    "name": "everest:blizzard_wind",
+    "stream": true
+   }
+  ]
+ },
+ "kocher_simmer": {
+  "subtitle": "subtitles.everest.kocher_simmer",
+  "sounds": [
+   "everest:kocher_simmer"
+  ]
+ }
+}

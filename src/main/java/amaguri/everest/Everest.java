@@ -10,5 +10,8 @@ public final class Everest implements ModInitializer {
 	public void onInitialize() {
 		amaguri.everest.gen.EverestGen.init();        // W2: 地形データ・ChunkGenerator・コマンド
 		amaguri.everest.feat.EverestFeatures.init();  // W3: ブロック登録・飾りの配置
+		amaguri.everest.body.BodyTemp.init();         // W10: 体温・吹雪・スープ
+		amaguri.everest.tent.Tents.init();            // W11: テント
+		amaguri.everest.pack.Backpacks.init();        // W12: リュック・持ち物制限
 	}
 }

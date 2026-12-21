@@ -40,9 +40,9 @@ public final class EverestGen {
 			for (String id : DESTINATIONS) {
 				tp.then(Commands.literal(id).executes(c -> teleport(c.getSource(), id)));
 			}
+			// OP 要求は子ノードに付ける（/everest pack は誰でも使えるように）
 			dispatcher.register(Commands.literal("everest")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-				.then(tp));
+				.then(tp.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))));
 		});
 	}
 
