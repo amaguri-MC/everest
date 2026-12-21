@@ -13,6 +13,7 @@
 			"amaguri.everest.test.BackpackGameTest"
 		],
 		"fabric-client-gametest": [
+			"amaguri.everest.test.EverestIrisClientGameTest",
 			"amaguri.everest.test.EverestScreenshotClientGameTest"
 		]
 	},

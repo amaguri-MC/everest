@@ -35,3 +35,25 @@ apidump = javap の出力（minecraft-client/, fabric/）。行番号はその�
 遠景は数 km〜数十 km 先にあり、投影の奥行き上限（`depthFar`）より遠い。各頂点をカメラからの光線に沿って `depthFar` の 0.92 倍以内へ近づける
 （境目までは等倍、その先は対数で単調に圧縮）。同じ光線上なので画面上の形は変わらず、奥行きの順も保たれる。
 頂点色のシェーダーなのでバニラの霧はかからない想定で、空気遠近は頂点色に焼き込む。
+
+## シェーダー（Iris）対応（W15, 2026-12-21）
+
+シェーダーパック（Iris）はデバッグ用の描き方（`debugFilledBox`）を gbuffers で捨てる/上書きするので、パック有効時だけエンティティ用の描き方に切り替える。
+シェーダー無し（バニラ、Iris ありでもパック無効）は従来の `debugFilledBox` のまま（頂点の並び・色は従来と同一をローカルで確認）。
+
+| 使い方 | API | apidump |
+|---|---|---|
+| シェーダー時の RenderType | `RenderTypes.entitySolid(Identifier)` | minecraft-client/.../renderer/rendertype.txt:220 |
+| 頂点の属性 | `VertexConsumer.setUv(float,float)` / `setOverlay(int)` / `setLight(int)` / `setNormal(PoseStack$Pose,float,float,float)` | com/mojang/blaze3d/vertex.txt:472, :480, :479, :488 |
+| overlay なし | `OverlayTexture.NO_OVERLAY` | renderer/texture.txt:88 |
+| 明るさ（空が見えている最大・ブロック光 0） | `net.minecraft.util.LightCoordsUtil.FULL_SKY` | minecraft-client/net/minecraft/util.txt:1770 |
+| 1×1 白テクスチャ | `NativeImage(int,int,boolean)` / `setPixel(int,int,int)` | com/mojang/blaze3d/platform.txt:542, :562 |
+| 動的テクスチャ | `DynamicTexture(Supplier<String>, NativeImage)` / `upload()` | renderer/texture.txt:29, :34 |
+| 登録 | `Minecraft.getTextureManager()` / `TextureManager.register(Identifier, AbstractTexture)` | client.txt:774 / renderer/texture.txt:441 |
+| Iris の有無 | `FabricLoader.getInstance().isModLoaded("iris")`（Fabric Loader。apidump の対象外） | — |
+| パック有効か | `net.irisshaders.iris.api.v0.IrisApi.getInstance().isShaderPackInUse()` をリフレクションで呼ぶ（Iris にコンパイル依存しない＝build.gradle 変更なし） | Iris 公開 API v0（apidump の対象外） |
+
+- テクスチャは assets に置かず、描画スレッドで初回に `everest:far_white` として動的に登録する（far/ に resources の srcDir が無く、build.gradle を変えずに済むため）。
+- シェーダー時の頂点: 色＝分類色（陰影・空気遠近・昼夜は焼き込まない＝シェーダーに任せる）、UV＝(0.5,0.5)、overlay＝NO_OVERLAY、light＝FULL_SKY、法線＝格子の中心差分による面の向き（裏面は逆向き、縁の帯は上の点の法線）。
+- 奥行きの圧縮（depthFar の 0.92 倍以内）は両方の描き方で同じ。シェーダーパックの霧は圧縮後の距離で掛かる。
+- 注意: Complementary などの「描画距離の端の霧（Border Fog）」は描画距離より先を空の色で塗るので、描き方を変えても遠景が隠れうる。iris.yml は初期設定と BORDER_FOG=false の両方を撮る。

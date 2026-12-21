@@ -23,6 +23,11 @@ public final class FarMesh {
 
 	public interface Sink {
 		void vertex(float x, float y, float z, int argb);
+
+		/** 法線つき（シェーダー用の描き方で使う）。(nx,ny,nz) は面の向き（正規化済み、ワールドの向き）。 */
+		default void vertex(float x, float y, float z, int argb, float nx, float ny, float nz) {
+			vertex(x, y, z, argb);
+		}
 	}
 
 	/** 1フレームの条件。 */
@@ -34,6 +39,8 @@ public final class FarMesh {
 		final float day;
 		final boolean twoSided;
 		double coneHalf = CONE_HALF_DEFAULT;
+		/** シェーダー（Iris）が陰影・霧・昼夜を付けるとき true: 色は陰影なし・空気遠近なし・明るさ 1 で出す。 */
+		boolean shaderLit;
 
 		/**
 		 * @param xRot     カメラの上下角(度, 下向きが正)
@@ -56,6 +63,11 @@ public final class FarMesh {
 			this.twoSided = twoSided;
 		}
 
+		public Frame withShaderLighting(boolean on) {
+			shaderLit = on;
+			return this;
+		}
+
 		/** 投影行列の m00・m11（= 1/tan(横の半角)・1/tan(縦の半角)）から、画面の対角を包む円錐の半角を決める。 */
 		public Frame withProjection(float m00, float m11) {
 			if (m00 > 0 && m11 > 0 && Float.isFinite(m00) && Float.isFinite(m11)) {
@@ -72,6 +84,8 @@ public final class FarMesh {
 		final float[] wx, wz; // 列・行のワールド座標
 		final float[] y;      // nz*nx、NaN=データなし
 		final int[] rgb;      // 陰影を焼き込んだ色
+		final int[] rgbFlat;  // 陰影なしの色（シェーダー用）
+		final float[] nrm;    // 法線 nx,ny,nz の並び
 
 		Lod(int nx, int nz) {
 			this.nx = nx;
@@ -80,6 +94,8 @@ public final class FarMesh {
 			this.wz = new float[nz];
 			this.y = new float[nx * nz];
 			this.rgb = new int[nx * nz];
+			this.rgbFlat = new int[nx * nz];
+			this.nrm = new float[nx * nz * 3];
 		}
 	}
 
@@ -108,6 +124,7 @@ public final class FarMesh {
 	private final int[] tc;
 	private final float[] bx, by, bz;
 	private final int[] bc;
+	private float[] tn; // いま出しているパッチの法線（Lod.nrm を指す）
 
 	// 奥行きの圧縮の係数（depthFar・innerR が変わったときだけ解き直す）
 	private float cacheR = -1, cacheF = -1;
@@ -203,6 +220,10 @@ public final class FarMesh {
 				float sh = FarColors.shade(-gx * inv, inv, -gz * inv);
 				int cls = FarColors.effectiveClass(d.clsAt(i, j), d.elevAt(i, j));
 				lod.rgb[idx] = FarColors.baked(cls, sh, FarColors.hash(i / s, j / s));
+				lod.rgbFlat[idx] = FarColors.baked(cls, 1f, FarColors.hash(i / s, j / s));
+				lod.nrm[idx * 3] = -gx * inv;
+				lod.nrm[idx * 3 + 1] = inv;
+				lod.nrm[idx * 3 + 2] = -gz * inv;
 			}
 		}
 		return lod;
@@ -310,7 +331,7 @@ public final class FarMesh {
 		ox[k] = x * s;
 		oy[k] = y * s;
 		oz[k] = z * s;
-		oc[k] = FarColors.finalArgb(rgb, FarColors.haze(d, f.innerR), f.day);
+		oc[k] = f.shaderLit ? FarColors.finalArgb(rgb, 0f, 1f) : FarColors.finalArgb(rgb, FarColors.haze(d, f.innerR), f.day);
 	}
 
 	/** 隣のパッチ (pi,pj) と粗さが違うか（隣が無い・内側なら false）。 */
@@ -322,11 +343,13 @@ public final class FarMesh {
 
 	private int emitPatch(Patch p, Lod lod, int step, boolean straddle, int edges, Frame f, Sink sink) {
 		int nx = lod.nx, nz = lod.nz;
+		int[] col = f.shaderLit ? lod.rgbFlat : lod.rgb;
+		tn = lod.nrm;
 		for (int b = 0; b < nz; b++) {
 			for (int a = 0; a < nx; a++) {
 				int k = b * nx + a;
 				if (Float.isNaN(lod.y[k])) continue;
-				transform(lod.wx[a], lod.y[k], lod.wz[b], lod.rgb[k], f, tx, ty, tz, tc, k);
+				transform(lod.wx[a], lod.y[k], lod.wz[b], col[k], f, tx, ty, tz, tc, k);
 			}
 		}
 		float r2 = f.innerR * f.innerR;
@@ -340,10 +363,10 @@ public final class FarMesh {
 					if (qx * qx + qz * qz < r2) continue;
 				}
 				// 上から見て反時計回り（X=東が右, Z=南が下）: (a,b) → (a,b+1) → (a+1,b+1) → (a+1,b)
-				quad(sink, k00, k01, k11, k10);
+				quad(sink, k00, k01, k11, k10, 1f);
 				quads++;
 				if (f.twoSided) {
-					quad(sink, k10, k11, k01, k00);
+					quad(sink, k10, k11, k01, k00, -1f);
 					quads++;
 				}
 			}
@@ -352,11 +375,16 @@ public final class FarMesh {
 		return quads;
 	}
 
-	private void quad(Sink s, int a, int b, int c, int d) {
-		s.vertex(tx[a], ty[a], tz[a], tc[a]);
-		s.vertex(tx[b], ty[b], tz[b], tc[b]);
-		s.vertex(tx[c], ty[c], tz[c], tc[c]);
-		s.vertex(tx[d], ty[d], tz[d], tc[d]);
+	/** 四角形を出す。sg=-1 は裏面（法線を逆向きに）。 */
+	private void quad(Sink s, int a, int b, int c, int d, float sg) {
+		v(s, a, sg);
+		v(s, b, sg);
+		v(s, c, sg);
+		v(s, d, sg);
+	}
+
+	private void v(Sink s, int k, float sg) {
+		s.vertex(tx[k], ty[k], tz[k], tc[k], sg * tn[k * 3], sg * tn[k * 3 + 1], sg * tn[k * 3 + 2]);
 	}
 
 	/** パッチの縁から下へ垂らす帯（隣のパッチと粗さが違うときの割れ目を隠す）。 */
@@ -376,20 +404,23 @@ public final class FarMesh {
 			int k = start + t * stride;
 			if (Float.isNaN(lod.y[k])) continue;
 			int a = k % nx, b = k / nx;
-			transform(lod.wx[a], lod.y[k] - depth, lod.wz[b], lod.rgb[k], f, bx, by, bz, bc, t);
+			transform(lod.wx[a], lod.y[k] - depth, lod.wz[b], (f.shaderLit ? lod.rgbFlat : lod.rgb)[k], f, bx, by, bz, bc, t);
 		}
 		int quads = 0;
 		for (int t = 0; t + 1 < n; t++) {
 			int k0 = start + t * stride, k1 = k0 + stride;
 			if (Float.isNaN(lod.y[k0]) || Float.isNaN(lod.y[k1])) continue;
-			sink.vertex(tx[k0], ty[k0], tz[k0], tc[k0]);
-			sink.vertex(tx[k1], ty[k1], tz[k1], tc[k1]);
-			sink.vertex(bx[t + 1], by[t + 1], bz[t + 1], bc[t + 1]);
-			sink.vertex(bx[t], by[t], bz[t], bc[t]);
-			sink.vertex(bx[t], by[t], bz[t], bc[t]);
-			sink.vertex(bx[t + 1], by[t + 1], bz[t + 1], bc[t + 1]);
-			sink.vertex(tx[k1], ty[k1], tz[k1], tc[k1]);
-			sink.vertex(tx[k0], ty[k0], tz[k0], tc[k0]);
+			// 帯の法線は上の点の法線（縦の帯でも陰影が周りの斜面とつながる）
+			float n0x = tn[k0 * 3], n0y = tn[k0 * 3 + 1], n0z = tn[k0 * 3 + 2];
+			float n1x = tn[k1 * 3], n1y = tn[k1 * 3 + 1], n1z = tn[k1 * 3 + 2];
+			sink.vertex(tx[k0], ty[k0], tz[k0], tc[k0], n0x, n0y, n0z);
+			sink.vertex(tx[k1], ty[k1], tz[k1], tc[k1], n1x, n1y, n1z);
+			sink.vertex(bx[t + 1], by[t + 1], bz[t + 1], bc[t + 1], n1x, n1y, n1z);
+			sink.vertex(bx[t], by[t], bz[t], bc[t], n0x, n0y, n0z);
+			sink.vertex(bx[t], by[t], bz[t], bc[t], n0x, n0y, n0z);
+			sink.vertex(bx[t + 1], by[t + 1], bz[t + 1], bc[t + 1], n1x, n1y, n1z);
+			sink.vertex(tx[k1], ty[k1], tz[k1], tc[k1], n1x, n1y, n1z);
+			sink.vertex(tx[k0], ty[k0], tz[k0], tc[k0], n0x, n0y, n0z);
 			quads += 2;
 		}
 		return quads;

@@ -1,0 +1,136 @@
+name: iris
+# シェーダー（Sodium + Iris + シェーダーパック）で遠景が見えるかを撮る。build.yml とは別。
+# Sodium / Iris / シェーダーパックは Modrinth から CI で取るだけ（リポジトリには入れない）。
+# 撮る組: default（パックの初期設定） と noborderfog（Complementary の BORDER_FOG=false）
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: iris
+  cancel-in-progress: true
+env:
+  MC_VERSION: "26.2"
+  SHADERPACK: complementary-reimagined
+jobs:
+  iris:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: apt (fonts, xvfb, mesa)
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk xvfb mesa-utils && fc-cache -f
+      - name: python packages
+        run: pip install rasterio numpy scipy scikit-image pillow matplotlib
+      - name: terrain build (mod data)
+        run: python terrain/build.py out build/everest_res/everest_data
+      - name: fetch Sodium / Iris / shaderpack from Modrinth
+        run: |
+          mkdir -p /tmp/irismods /tmp/shots-iris
+          python - <<'EOF'
+          import json, os, urllib.request, urllib.parse
+          UA = {"User-Agent": "everest-ci/1.0"}
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                  return r.read()
+          def versions(slug, **q):
+              qs = urllib.parse.urlencode({k: json.dumps(v) for k, v in q.items()})
+              return json.loads(get(f"https://api.modrinth.com/v2/project/{slug}/version?{qs}"))
+          def primary(v):
+              fs = v["files"]
+              return next((f for f in fs if f.get("primary")), fs[0])
+          mc = os.environ["MC_VERSION"]
+          lines = []
+          mods = []
+          for slug in ["sodium", "iris"]:
+              vs = versions(slug, game_versions=[mc], loaders=["fabric"])
+              if not vs:
+                  allv = versions(slug, loaders=["fabric"])[:5]
+                  raise SystemExit(f"{slug}: {mc} 対応版が Modrinth に無い。最近の版: " + str([(v['version_number'], v['game_versions'][-3:]) for v in allv]))
+              rel = [v for v in vs if v.get("version_type") == "release"] or vs
+              v = rel[0]
+              f = primary(v)
+              path = f"/tmp/irismods/{f['filename']}"
+              open(path, "wb").write(get(f["url"]))
+              mods.append(path)
+              lines.append(f"{slug} {v['version_number']} {f['filename']} {v['game_versions']}")
+          sp = os.environ["SHADERPACK"]
+          vs = [v for v in versions(sp) if "iris" in v.get("loaders", [])]
+          if not vs:
+              raise SystemExit(f"{sp}: iris 用の版が無い")
+          v = vs[0]
+          f = primary(v)
+          os.makedirs("/tmp/shaderpacks", exist_ok=True)
+          open(f"/tmp/shaderpacks/{f['filename']}", "wb").write(get(f["url"]))
+          lines.append(f"shaderpack {sp} {v['version_number']} {f['filename']}")
+          with open(os.environ["GITHUB_ENV"], "a") as e:
+              e.write("IRIS_MODS=" + os.pathsep.join(mods) + "\n")
+              e.write("PACK_ZIP=" + f["filename"] + "\n")
+          open("/tmp/shots-iris/VERSIONS.txt", "w").write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          EOF
+      - name: gradle init script (add Sodium / Iris to the client gametest run only)
+        run: |
+          cat > /tmp/iris-init.gradle <<'EOF'
+          allprojects {
+            tasks.matching { it.name == 'runClientGameTest' }.configureEach { t ->
+              t.jvmArgs("-Dfabric.addMods=" + System.getenv("IRIS_MODS"))
+            }
+          }
+          EOF
+      - run: chmod +x ./gradlew
+      - name: build (3回まで再試行：Maven取得失敗対策)
+        run: |
+          for i in 1 2 3; do ./gradlew build -x test --stacktrace && exit 0; echo "retry $i"; sleep 60; done; exit 1
+      - name: client gametest with shaders
+        timeout-minutes: 60
+        run: |
+          RUN=build/run/clientGameTest
+          run_one() {
+            TAG=$1
+            mkdir -p $RUN/config $RUN/shaderpacks
+            cp /tmp/shaderpacks/* $RUN/shaderpacks/
+            printf 'enableShaders=true\nshaderPack=%s\n' "$PACK_ZIP" > $RUN/config/iris.properties
+            rm -f "$RUN/shaderpacks/$PACK_ZIP.txt"
+            if [ "$TAG" = noborderfog ]; then printf 'BORDER_FOG=false\n' > "$RUN/shaderpacks/$PACK_ZIP.txt"; fi
+            rm -rf $RUN/screenshots
+            echo "=== run $TAG"; cat $RUN/config/iris.properties
+            EVEREST_IRIS_TAG=$TAG xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew --no-configuration-cache --init-script /tmp/iris-init.gradle runClientGameTest --stacktrace &
+            P=$!
+            for i in $(seq 1 150); do sleep 10; kill -0 $P 2>/dev/null || break; done
+            if kill -0 $P 2>/dev/null; then
+              echo "=== hung: thread dump ==="
+              pkill -QUIT -f "fabric.client.gametest" || true
+              sleep 5
+              kill $P || true
+            fi
+            wait $P && RC=0 || RC=$?
+            mkdir -p /tmp/shots-iris/$TAG
+            find $RUN/screenshots -name '*.png' -exec cp {} /tmp/shots-iris/$TAG/ \; 2>/dev/null || true
+            cp $RUN/logs/latest.log /tmp/shots-iris/$TAG/latest.log 2>/dev/null || true
+            cp $RUN/config/iris.properties /tmp/shots-iris/$TAG/ 2>/dev/null || true
+            grep -E "everest-iris|everest/far|遠景|Iris|iris|Sodium" $RUN/logs/latest.log | head -80 || true
+            echo "run $TAG exit $RC"
+            return 0
+          }
+          run_one default
+          run_one noborderfog
+      - name: push screenshots to shots-iris branch
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/shots-iris
+          cd /tmp/shots-iris
+          git init -q -b shots-iris
+          git config user.name ci; git config user.email ci@example.com
+          echo "${GITHUB_SHA}" > COMMIT.txt
+          git add -A; git commit -qm "shots-iris ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots-iris
