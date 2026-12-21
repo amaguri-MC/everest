@@ -2,6 +2,8 @@ package amaguri.everest.test;
 
 import amaguri.everest.feat.EverestFeatures;
 import amaguri.everest.feat.FixedRopeBlock;
+import amaguri.everest.feat.FixedRopeClimbBlock;
+import amaguri.everest.feat.ModBlocks;
 import amaguri.everest.feat.RopeConn;
 import amaguri.everest.feat.TentBlock;
 import amaguri.everest.feat.plan.FeatureData;
@@ -15,8 +17,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 
@@ -248,27 +250,34 @@ public class EverestFeaturesGameTest {
 			for (int y = 62; y <= 67; y++) {
 				BlockPos pos = new BlockPos(cols[i][0], y, cols[i][1]);
 				BlockState st = level.getBlockState(pos);
-				if (st.getBlock() != Blocks.LADDER) {
+				if (st.getBlock() != ModBlocks.FIXED_ROPE_CLIMB) {
 					helper.fail("はしごが無い: " + pos);
 					return;
 				}
-				if (st.getValue(LadderBlock.FACING) != face) {
-					helper.fail("FACING が違う: " + pos + " " + st.getValue(LadderBlock.FACING));
+				if (st.getValue(FixedRopeClimbBlock.FACING) != face) {
+					helper.fail("FACING が違う: " + pos + " " + st.getValue(FixedRopeClimbBlock.FACING));
 					return;
 				}
 				// 壁は facing の反対側。壁を立てて、はしごが付ける（生き残れる）ことを確かめる
 				BlockPos wall = pos.relative(face.getOpposite());
 				level.setBlock(wall, Blocks.STONE.defaultBlockState(), 2);
-				if (!st.canSurvive(level, pos)) {
-					helper.fail("壁に付いていない: " + pos);
+				if (!st.is(BlockTags.CLIMBABLE) || !st.getCollisionShape(level, pos).isEmpty()) {
+					helper.fail("登れない（climbable でない）か、当たり判定がある: " + pos);
 					return;
 				}
 			}
-			if (level.getBlockState(new BlockPos(cols[i][0], 61, cols[i][1])).getBlock() == Blocks.LADDER
-				|| level.getBlockState(new BlockPos(cols[i][0], 68, cols[i][1])).getBlock() == Blocks.LADDER) {
+			if (level.getBlockState(new BlockPos(cols[i][0], 61, cols[i][1])).getBlock() == ModBlocks.FIXED_ROPE_CLIMB
+				|| level.getBlockState(new BlockPos(cols[i][0], 68, cols[i][1])).getBlock() == ModBlocks.FIXED_ROPE_CLIMB) {
 				helper.fail("はしごが範囲の外にもある: " + i);
 				return;
 			}
+		}
+		// 地面を這うロープは climbable でない（歩くと減速しない）
+		if (ModBlocks.FIXED_ROPE.defaultBlockState().is(BlockTags.CLIMBABLE)
+			|| ModBlocks.FIXED_ROPE_RED.defaultBlockState().is(BlockTags.CLIMBABLE)
+			|| ModBlocks.ROPE_ANCHOR.defaultBlockState().is(BlockTags.CLIMBABLE)) {
+			helper.fail("地面のロープが climbable になっている");
+			return;
 		}
 		// はしごの列にロープは無い。手前のロープははしごの列の向きへつながっている
 		for (int y = 62; y <= 67; y++) {

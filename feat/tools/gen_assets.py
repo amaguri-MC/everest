@@ -331,6 +331,17 @@ def flag_model(color):
             'east': {'uv': [3, 3, 3.5, 10], 'texture': '#flag'}, 'west': {'uv': [3, 3, 3.5, 10], 'texture': '#flag'}})]
     return {'textures': t, 'elements': els}
 
+def climb_model():
+    t = {'rope': f'{NS}:block/fixed_rope', 'particle': f'{NS}:block/fixed_rope'}
+    # facing=south（壁は北側 z=0）の向き。太さ 2、全高
+    return {'textures': t, 'elements': [box([7, 0, 0], [9, 16, 2], {
+        'north': {'uv': [0, 0, 2, 16], 'texture': '#rope'},
+        'south': {'uv': [0, 0, 2, 16], 'texture': '#rope'},
+        'east': {'uv': [0, 0, 2, 16], 'texture': '#rope'},
+        'west': {'uv': [0, 0, 2, 16], 'texture': '#rope'},
+        'up': {'uv': [0, 0, 2, 2], 'texture': '#rope'},
+        'down': {'uv': [0, 0, 2, 2], 'texture': '#rope'}})]}
+
 def main():
     # ---- textures
     for name, pal in ROPE_PAL.items():
@@ -345,6 +356,7 @@ def main():
         w_png(f'textures/block/prayer_flag_{c}.png', tex_flag(base, 200 + i))
     w_png('textures/item/fixed_rope.png', icon_rope(ROPE_PAL['fixed_rope']))
     w_png('textures/item/fixed_rope_red.png', icon_rope(ROPE_PAL['fixed_rope_red']))
+    w_png('textures/item/fixed_rope_climb.png', icon_rope(ROPE_PAL['fixed_rope']))
     w_png('textures/item/rope_anchor.png', icon_anchor())
     w_png('textures/item/prayer_flag.png', icon_flags())
 
@@ -353,6 +365,12 @@ def main():
         for k, m in rope_models(tex).items():
             w_json(f'models/block/{pre}_{k}.json', m)
         w_json(f'blockstates/{pre}.json', rope_blockstate(pre))
+    w_json('models/block/fixed_rope_climb.json', climb_model())
+    w_json('blockstates/fixed_rope_climb.json', {'variants': {
+        'facing=south': {'model': f'{NS}:block/fixed_rope_climb'},
+        'facing=west': {'model': f'{NS}:block/fixed_rope_climb', 'y': 90},
+        'facing=north': {'model': f'{NS}:block/fixed_rope_climb', 'y': 180},
+        'facing=east': {'model': f'{NS}:block/fixed_rope_climb', 'y': 270}}})
     w_json('models/block/rope_anchor_stake.json', anchor_models())
     w_json('blockstates/rope_anchor.json', anchor_blockstate())
     for c in CLOTH:
@@ -370,7 +388,7 @@ def main():
     w_json('blockstates/prayer_flag.json', {'variants': fv})
 
     # ---- items
-    items = ['fixed_rope', 'fixed_rope_red', 'rope_anchor', 'prayer_flag'] + [f'tent_{c}' for c in CLOTH]
+    items = ['fixed_rope', 'fixed_rope_red', 'fixed_rope_climb', 'rope_anchor', 'prayer_flag'] + [f'tent_{c}' for c in CLOTH]
     for it in items:
         w_json(f'items/{it}.json', {'model': {'type': 'minecraft:model', 'model': f'{NS}:item/{it}'}})
         w_json(f'models/item/{it}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/{it}'}})
@@ -379,6 +397,7 @@ def main():
     lang = {
         'block.everest.fixed_rope': '固定ロープ',
         'block.everest.fixed_rope_red': '固定ロープ（赤）',
+        'block.everest.fixed_rope_climb': '固定ロープ（縦）',
         'block.everest.rope_anchor': 'ロープ用アンカー',
         'block.everest.prayer_flag': '祈祷旗',
         'block.everest.tent_yellow': 'テント（黄）',

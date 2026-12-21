@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=south": {
+			"model": "everest:block/fixed_rope_climb"
+		},
+		"facing=west": {
+			"model": "everest:block/fixed_rope_climb",
+			"y": 90
+		},
+		"facing=north": {
+			"model": "everest:block/fixed_rope_climb",
+			"y": 180
+		},
+		"facing=east": {
+			"model": "everest:block/fixed_rope_climb",
+			"y": 270
+		}
+	}
+}

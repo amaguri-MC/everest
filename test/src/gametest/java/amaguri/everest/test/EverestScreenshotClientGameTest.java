@@ -14,7 +14,7 @@ public class EverestScreenshotClientGameTest implements FabricClientGameTest {
 		{"bc", "everest_1_bc"},
 		{"c2", "everest_2_c2"},
 		{"c3", "everest_3_c3"},
-		{"summit", "everest_4_summit"},
+		{"summit", "everest_4_summit"}, {"ladder", "everest_5_ladder"},
 	};
 
 	@Override
@@ -41,6 +41,7 @@ public class EverestScreenshotClientGameTest implements FabricClientGameTest {
 				// 山頂の方を向く（山頂では BC の方＝西を見下ろす）
 				sp.getServer().runCommand(s[0].equals("summit")
 						? "execute as @a at @s run tp @s ~ ~ ~ 90 25"
+						: s[0].equals("ladder") ? "execute as @a at @s run tp @s ~ ~ ~ facing 7410 2029 1820"
 						: "execute as @a at @s run tp @s ~ ~ ~ facing 7410 2029 1820");
 				sp.getConnection().waitForChunksDownload(6000);
 				ctx.waitTicks(100);

@@ -78,7 +78,7 @@
 | `gametest.framework.GameTestHelper` | `public void succeed()` |  |
 | `world.level.Level` | `public net.minecraft.world.level.chunk.LevelChunk getChunk(int, int)` | テストでチャンク取得 |
 | `world.level.BlockGetter` | `public abstract net.minecraft.world.level.block.state.BlockState getBlockState(net.minecraft.core.BlockPos)` |  |
-| `world.level.block.Blocks` | `public static final net.minecraft.world.level.block.Block LADDER` | はしご（レジストリ id minecraft:ladder で引く） |
+| `world.level.block.Blocks` | `public static final net.minecraft.world.level.block.Block LADDER` | （旧: バニラ ladder。現在は everest:fixed_rope_climb を使う） |
 | `world.level.block.LadderBlock` | `public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING` | はしごの向き（プロパティ名 facing、値は north/south/east/west） |
 | `core.Direction` | `public static net.minecraft.core.Direction valueOf(java.lang.String)` | gametest で facing 名から Direction |
 | `core.BlockPos` | `public net.minecraft.core.BlockPos relative(net.minecraft.core.Direction)` | gametest で壁の位置 |
@@ -86,6 +86,10 @@
 | `world.level.Level` | `public boolean setBlock(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, int)` | gametest で壁を立てる |
 | `world.level.block.Blocks` | `public static final net.minecraft.world.level.block.Block STONE` | 同上 |
 | `world.level.block.state.BlockState` | `public boolean canSurvive(net.minecraft.world.level.LevelReader, net.minecraft.core.BlockPos)` | はしごが壁に付いているかの検査 |
+| `tags.BlockTags` | `public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> CLIMBABLE` | climbable タグ（LivingEntity.onClimbable が見る） |
+| `world.level.block.state.properties.BlockStateProperties` | `public static final EnumProperty<net.minecraft.core.Direction> HORIZONTAL_FACING` | 縦ロープの向き |
+| `world.entity.LivingEntity` | `public boolean onClimbable()` | 登れる判定の本体（タグ参照） |
+| `core.TypedInstance` | `public default boolean is(net.minecraft.tags.TagKey<T>)` | BlockState.is(BlockTags.CLIMBABLE) |
 
 ## dump の対象外（ライブラリ）
 

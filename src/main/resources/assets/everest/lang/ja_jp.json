@@ -9,5 +9,6 @@
  "everest.hud.altimeter": "標高 %s m",
  "everest.command.altimeter.on": "高度計を表示しました",
  "everest.command.altimeter.off": "高度計を隠しました",
- "generator.everest.everest": "エベレスト（実寸）"
+ "generator.everest.everest": "エベレスト（実寸）",
+ "block.everest.fixed_rope_climb": "固定ロープ（縦）"
 }

@@ -18,6 +18,8 @@ public final class ModBlocks {
 
 	public static final Block FIXED_ROPE = register("fixed_rope", FixedRopeBlock::new, ropeProps());
 	public static final Block FIXED_ROPE_RED = register("fixed_rope_red", FixedRopeBlock::new, ropeProps());
+	/** 壁に縦に張るロープ（climbable タグ）。地面を這うロープは歩行が遅くならないようタグに入れない。 */
+	public static final Block FIXED_ROPE_CLIMB = register("fixed_rope_climb", FixedRopeClimbBlock::new, ropeProps());
 	public static final Block ROPE_ANCHOR = register("rope_anchor", RopeAnchorBlock::new,
 		BlockBehaviour.Properties.of().noCollision().noOcclusion().strength(0.5F).sound(SoundType.METAL).noLootTable());
 	public static final Block TENT_YELLOW = register("tent_yellow", TentBlock::new, tentProps());

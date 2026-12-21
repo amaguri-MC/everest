@@ -1,0 +1,76 @@
+{
+	"textures": {
+		"rope": "everest:block/fixed_rope",
+		"particle": "everest:block/fixed_rope"
+	},
+	"elements": [
+		{
+			"from": [
+				7,
+				0,
+				0
+			],
+			"to": [
+				9,
+				16,
+				2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": "#rope"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": "#rope"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": "#rope"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": "#rope"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						2
+					],
+					"texture": "#rope"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						2
+					],
+					"texture": "#rope"
+				}
+			}
+		}
+	]
+}

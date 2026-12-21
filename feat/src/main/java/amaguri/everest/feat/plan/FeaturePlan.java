@@ -472,7 +472,7 @@ public final class FeaturePlan {
 					throw new IllegalArgumentException("facing: " + l.facing());
 				}
 				for (int y = Math.min(l.y0(), l.y1()); y <= Math.max(l.y0(), l.y1()); y++) {
-					put(l.x(), y, l.z(), BlockSpec.of("minecraft:ladder", "facing", l.facing()));
+					put(l.x(), y, l.z(), BlockSpec.of(NS + "fixed_rope_climb", "facing", l.facing()));
 				}
 			}
 		}

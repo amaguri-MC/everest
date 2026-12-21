@@ -30,7 +30,7 @@ public final class EverestGen {
 	public static final String MOD_ID = "everest";
 	public static final Identifier ID = Identifier.fromNamespaceAndPath(MOD_ID, "everest");
 	public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, ID);
-	public static final String[] DESTINATIONS = {"bc", "c1", "c2", "c3", "southcol", "summit"};
+	public static final String[] DESTINATIONS = {"bc", "c1", "c2", "c3", "southcol", "summit", "ladder"};
 
 	public static void init() {
 		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, ID, EverestChunkGenerator.CODEC);
@@ -76,6 +76,16 @@ public final class EverestGen {
 			int y = s.has("y") ? s.get("y").getAsInt() : EverestData.NO_Y;
 			int sy = EverestData.get().surfaceY(x, z);
 			return new int[] {x, sy != EverestData.NO_Y ? sy : y, z};
+		}
+		if (id.equals("ladder")) { // 確認用: 一番長い縦ロープの下
+			if (!features.has("ladders")) return null;
+			int[] best = null; int bh = -1;
+			for (JsonElement e : features.getAsJsonArray("ladders")) {
+				JsonObject l = e.getAsJsonObject();
+				int h = l.get("y1").getAsInt() - l.get("y0").getAsInt();
+				if (h > bh) { bh = h; best = new int[] {l.get("x").getAsInt(), l.get("y0").getAsInt() - 1, l.get("z").getAsInt()}; }
+			}
+			return best;
 		}
 		if (!features.has("camps")) return null;
 		JsonArray camps = features.getAsJsonArray("camps");

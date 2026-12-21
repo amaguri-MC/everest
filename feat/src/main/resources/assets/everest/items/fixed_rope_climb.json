@@ -1,0 +1,6 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "everest:item/fixed_rope_climb"
+	}
+}

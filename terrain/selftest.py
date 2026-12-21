@@ -130,7 +130,7 @@ def mod_test(cfg):
     res = build.process(grid, pts, cfg, out, tiles=False, mod_out=mod)
     info = res["mod"]
     assert info["unresolved_steps"] == 0, info
-    assert info["max_fill"] == 0 and 0 < info["max_cut"] <= 3, info
+    assert info["max_fill"] == 0 and info["max_cut"] == 0, info
     assert info["ladders"] > 0 and info["ladder_longest"]["height"] > 3, info
     assert info["trail_len"] == 0 and info["rope_len"] == info["path_cells"], info
     summit_y = info["summit_y"]

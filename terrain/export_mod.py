@@ -27,7 +27,7 @@ HILLARY_TEXT = 8790
 REAL_ELEV = {"BC": 5364, "C1": 6065, "C2": 6400, "C3": 7162, "SouthCol": 7906, "Balcony": 8400, "Summit": 8849}
 CAMP_IDS = {"BC": "bc", "C1": "c1", "C2": "c2", "C3": "c3", "SouthCol": "southcol"}
 KEY_M = 1 << 24
-MAX_CUT = 3                   # 段差直しで 1 セルから削る上限(m)
+MAX_CUT = 0                   # 段差直しはしない(地形は DEM のまま)。段差は はしごで渡す
 FACING_BY_WALL = {(1, 0): "west", (-1, 0): "east", (0, 1): "north", (0, -1): "south"}  # 壁の向き -> facing
 OFFS8 = [(dx, dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) if (dx, dz) != (0, 0)]
 OFFS9 = OFFS8 + [(0, 0)]
