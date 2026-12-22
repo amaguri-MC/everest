@@ -8,7 +8,7 @@ public final class FarColors {
 	static final int[] BASE = {
 			0x5F7A40, // 草: くすんだ緑
 			0x7C7B76, // 岩: 石・安山岩・凝灰岩の灰
-			0xB08A56, // 黄土: 黄土色
+			0xA18463, // 黄土: 締まった土・砂岩・荒い土の平均
 			0xCBB88A, // 砂
 			0xA39A80, // 水底（干上がった所）
 			0x938650, // 枯れ草
@@ -39,11 +39,11 @@ public final class FarColors {
 		return rgb(((c >> 16) & 0xff) * k, ((c >> 8) & 0xff) * k, (c & 0xff) * k);
 	}
 
-	/** 空気遠近の混ぜ具合。d はカメラからの距離、r は描画距離の境目。遠いほど淡く、境目はバニラの霧になじませる。 */
+	/** 空気遠近の混ぜ具合。d はカメラからの距離、r は描画距離の境目。遠いほど淡く、境目は近くの地形とほぼ同じ濃さ。 */
 	static float haze(float d, float r) {
 		float t = Math.min(0.80f, 1f - (float) Math.exp(-d / 16000f));
 		float edge = 1f - (d - r) / (2f * r + 96f);
-		if (edge > 0f) t = Math.max(t, 0.30f * Math.min(1f, edge));
+		if (edge > 0f) t = Math.max(t, 0.06f * Math.min(1f, edge));
 		return t;
 	}
 

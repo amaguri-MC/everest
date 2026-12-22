@@ -80,13 +80,12 @@ public final class GwColumn {
 		return Mat.STONE;
 	}
 
-	/** 黄土の地表: 締まった土を地に、荒い土や黄・白のテラコッタの斑。 */
+	/** 黄土の地表: 締まった土を地に、砂っぽい明るい所と荒い土が広くにじむ。 */
 	private static Mat loessTop(int x, int z) {
-		double v = patch(x, 6, z, 13);
-		if (v < 0.30) return Mat.COARSE_DIRT;
+		double v = noise(x, 6 * 977, z, 24) * 0.7 + noise(x, 7 * 977, z, 7) * 0.3 + (GwData.rand(x, 6, z) - 0.5) * 0.30;
+		if (v < 0.36) return Mat.COARSE_DIRT;
 		if (v < 0.60) return Mat.PACKED_MUD;
-		if (v < 0.74) return Mat.YELLOW_TERRACOTTA;
-		return patch(x, 7, z, 8) < 0.3 ? Mat.TERRACOTTA : patch(x, 7, z, 8) < 0.7 ? Mat.PACKED_MUD : Mat.WHITE_TERRACOTTA;
+		return Mat.SANDSTONE;
 	}
 
 	/** 黄土の崖に見える水平の地層（古土壌の濃い帯がある）。 */
@@ -94,8 +93,8 @@ public final class GwColumn {
 		int band = Math.floorMod(y + (int) Math.round(noise(x, 8, z, 40) * 5), 17);
 		if (band < 2) return Mat.TERRACOTTA;
 		if (band < 3) return Mat.COARSE_DIRT;
-		if (band >= 7 && band < 9) return Mat.YELLOW_TERRACOTTA;
-		if (band == 13) return Mat.WHITE_TERRACOTTA;
+		if (band >= 7 && band < 9) return Mat.SANDSTONE;
+		if (band == 13) return Mat.SANDSTONE;
 		return Mat.PACKED_MUD;
 	}
 

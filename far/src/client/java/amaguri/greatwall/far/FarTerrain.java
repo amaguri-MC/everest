@@ -59,6 +59,11 @@ public final class FarTerrain {
 
 	private FarTerrain() {}
 
+	/** この世界で遠景を描いているか（霧の扱いに使う）。 */
+	public static boolean active(net.minecraft.client.multiplayer.ClientLevel level) {
+		return mesh != null && level != null && level.dimensionTypeRegistration().is(WALL_TYPE);
+	}
+
 	public static void init() {
 		if (started) return;
 		started = true;

@@ -1,0 +1,8 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "amaguri.greatwall.far.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": ["FogRendererMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

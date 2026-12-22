@@ -84,6 +84,7 @@ public final class FarMesh {
 		final float[] y;      // nz*nx、NaN=データなし
 		final int[] rgb;      // 陰影を焼き込んだ色
 		final int[] rgbFlat;  // 陰影なしの色（シェーダー用）
+		final boolean[] water; // 水面の頂点
 		final float[] nrm;    // 法線 nx,ny,nz の並び
 
 		Lod(int nx, int nz) {
@@ -94,6 +95,7 @@ public final class FarMesh {
 			this.y = new float[nx * nz];
 			this.rgb = new int[nx * nz];
 			this.rgbFlat = new int[nx * nz];
+			this.water = new boolean[nx * nz];
 			this.nrm = new float[nx * nz * 3];
 		}
 	}
@@ -123,6 +125,8 @@ public final class FarMesh {
 	private final int[] tc;
 	private final float[] bx, by, bz;
 	private final int[] bc;
+	private boolean[] tw; // 同じく水面かどうか
+	private float[] twY; // 同じく高さ
 	private float[] tn; // いま出しているパッチの法線（Lod.nrm を指す）
 
 	// 奥行きの圧縮の係数（depthFar・innerR が変わったときだけ解き直す）
@@ -221,6 +225,7 @@ public final class FarMesh {
 				float inv = (float) (1.0 / Math.sqrt(gx * gx + 1 + gz * gz));
 				float sh = FarColors.shade(-gx * inv, inv, -gz * inv);
 				int color = color(d, i, j, s);
+				lod.water[idx] = d.clsAt(i, j) >= FarColors.BASE.length - 1;
 				lod.rgb[idx] = FarColors.baked(color, sh, FarColors.hash(i / s, j / s));
 				lod.rgbFlat[idx] = FarColors.baked(color, 1f, FarColors.hash(i / s, j / s));
 				lod.nrm[idx * 3] = -gx * inv;
@@ -367,6 +372,8 @@ public final class FarMesh {
 		int nx = lod.nx, nz = lod.nz;
 		int[] col = f.shaderLit ? lod.rgbFlat : lod.rgb;
 		tn = lod.nrm;
+		tw = lod.water;
+		twY = lod.y;
 		for (int b = 0; b < nz; b++) {
 			for (int a = 0; a < nx; a++) {
 				int k = b * nx + a;
@@ -399,14 +406,25 @@ public final class FarMesh {
 
 	/** 四角形を出す。sg=-1 は裏面（法線を逆向きに）。 */
 	private void quad(Sink s, int a, int b, int c, int d, float sg) {
-		v(s, a, sg);
-		v(s, b, sg);
-		v(s, c, sg);
-		v(s, d, sg);
+		int land = -1;
+		if (tw[a] || tw[b] || tw[c] || tw[d]) land = shoreColor(a, b, c, d);
+		v(s, a, sg, land);
+		v(s, b, sg, land);
+		v(s, c, sg, land);
+		v(s, d, sg, land);
 	}
 
-	private void v(Sink s, int k, float sg) {
-		s.vertex(tx[k], ty[k], tz[k], tc[k], sg * tn[k * 3], sg * tn[k * 3 + 1], sg * tn[k * 3 + 2]);
+	/** 水面と崖にまたがる面は、崖に水の色がにじまないよう陸の頂点の番号を返す（平らな水辺は -1 でそのまま）。 */
+	private int shoreColor(int a, int b, int c, int d) {
+		int land = !tw[a] ? a : !tw[b] ? b : !tw[c] ? c : !tw[d] ? d : -1;
+		if (land < 0) return -1;
+		float lo = Math.min(Math.min(twY[a], twY[b]), Math.min(twY[c], twY[d]));
+		float hi = Math.max(Math.max(twY[a], twY[b]), Math.max(twY[c], twY[d]));
+		return hi - lo > 3f ? land : -1;
+	}
+
+	private void v(Sink s, int k, float sg, int land) {
+		s.vertex(tx[k], ty[k], tz[k], land >= 0 && tw[k] ? tc[land] : tc[k], sg * tn[k * 3], sg * tn[k * 3 + 1], sg * tn[k * 3 + 2]);
 	}
 
 	/** パッチの縁から下へ垂らす帯（隣のパッチと粗さが違うときの割れ目を隠す）。 */
