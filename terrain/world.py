@@ -313,8 +313,12 @@ def ease_legs(E, wet, water, segs, xz, x0, z0, cell):
     add[ok] = d[::4][k[ok]] * (1 - smooth01((dist_[ok] - 20) / 240))
     add = np.where(ok, gaussian_filter(add, 1.0), 0)
     out = np.where(wet, E, E + add)
-    edge = ok & ~wet & (distance_transform_edt(~wet) < 3) if wet.any() else np.zeros(E.shape, bool)
-    return np.where(edge, np.maximum(out, np.minimum(E, out + 50)), out)
+    if not wet.any():
+        return out
+    far_, idx = distance_transform_edt(~wet, return_indices=True)
+    level = np.nan_to_num(water)[tuple(idx)]
+    edge = ok & ~wet & (far_ < 4)  # 岸が水面より下がらないように
+    return np.where(edge, np.maximum(out, np.minimum(E, level + .6)), out)
 
 
 # ------------------------------------------------------------ 壁の床
