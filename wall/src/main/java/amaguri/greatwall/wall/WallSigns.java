@@ -2,6 +2,7 @@ package amaguri.greatwall.wall;
 
 import amaguri.greatwall.gen.GwChunkGenerator;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -33,15 +34,21 @@ public final class WallSigns {
 			if (WallPlan.get().signsIn(p.getMinBlockX() >> 4, p.getMinBlockZ() >> 4).isEmpty()) return;
 			PENDING.computeIfAbsent(level, k -> ConcurrentHashMap.newKeySet()).add(p.pack());
 		});
+		ServerChunkEvents.CHUNK_UNLOAD.register((level, chunk) -> {
+			Set<Long> set = PENDING.get(level);
+			if (set != null) set.remove(chunk.getPos().pack());
+		});
+		ServerLevelEvents.UNLOAD.register((server, level) -> PENDING.remove(level));
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			Set<Long> set = PENDING.get(level);
 			if (set == null || set.isEmpty()) return;
 			Iterator<Long> it = set.iterator();
 			while (it.hasNext()) {
 				long key = it.next();
-				it.remove();
 				LevelChunk c = level.getChunkSource().getChunkNow(ChunkPos.getX(key), ChunkPos.getZ(key));
-				if (c != null) write(level, c);
+				if (c == null) continue; // まだ取れない時は次の tick に。外れたら CHUNK_UNLOAD で消す
+				it.remove();
+				write(level, c);
 			}
 		});
 	}
