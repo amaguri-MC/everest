@@ -21,7 +21,7 @@
     {"id": "badaling", "label": "八達嶺", "blocks": 4000, "parts": [
       {"id": "badaling", "label": "八達嶺", "blocks": 4000, "start": [40.3484, 116.0247], "end": [40.3367, 115.9939]}]},
     {"id": "laoniuwan", "label": "偏関・老牛湾", "blocks": 1500, "parts": [
-      {"id": "laoniuwan", "label": "老牛湾", "blocks": 1500, "anchor": "end", "start": [39.6449, 111.4564], "end": [39.6371, 111.4360]}]},
+      {"id": "laoniuwan", "label": "老牛湾", "blocks": 1500, "anchor": "end", "start": [39.6464, 111.4598], "end": [39.6411, 111.4409]}]},
     {"id": "zhenbeitai", "label": "楡林・鎮北台", "blocks": 1000, "parts": [
       {"id": "zhenbeitai", "label": "鎮北台", "blocks": 1000, "anchor": "end", "start": [38.3431, 109.7575], "end": [38.3358, 109.7256]}]},
     {"id": "shuidonggou", "label": "水洞溝", "blocks": 1500, "parts": [

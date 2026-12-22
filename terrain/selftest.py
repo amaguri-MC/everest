@@ -53,6 +53,15 @@ dem = (A, la0, lo0, -d, d)
 st = S.analyze({"line": [P(-500, 0), P(500, 0)]}, dem, loc)[3]
 assert abs(st["climb"] - 500) < 2 and abs(st["slope_max_deg"] - 26.57) < .2 and st["steeper_than_45_pct"] == 0, st
 
+# 実際の全区間: 線の実長が配分どおりか
+import json
+for pl in cfg["places"]:
+    for q in pl["parts"]:
+        js = json.loads((S.HERE / "osm" / f"{q['id']}.json").read_text(encoding="utf-8"))
+        ln = S.trace(S.ways_of(js), q, cfg)["line"]
+        got = sum(S.dist(a, b) for a, b in zip(ln, ln[1:]))
+        assert abs(got - q["blocks"]) < 1, (q["id"], got)
+
 legs, km, scale = S.travel(cfg)
 assert abs(sum(l["blocks"] for l in legs) - cfg["travel_blocks"]) <= len(legs)
 print(f"移動区間 {km:.0f}km 縮尺 1/{scale:.0f}")

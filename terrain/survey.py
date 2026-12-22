@@ -187,7 +187,7 @@ def trace(ways, part, cfg):
     avail = sum(d for d, _ in edges)
     line, left, gap = [pts[path[0]]], float(part["blocks"]), 0.0
     for (d, g), a, b in zip(edges, path, path[1:]):
-        if left <= 0:
+        if left <= 1e-6:  # 端数が残ると次の点まで飛ぶ
             break
         f = min(1.0, left / d) if d else 1.0
         pa, pb = pts[a], pts[b]
