@@ -378,7 +378,8 @@ def main(out):
             rep["parts"].append(r)
             try:  # 1か所の失敗で残りを止めない
                 bbox = part_bbox(part, cfg["margin_deg"])
-                js = overpass(cfg, bbox)
+                cache = HERE / "osm" / f"{part['id']}.json"  # 混雑するので取得済みの線を使う。範囲を変えたら消す
+                js = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else overpass(cfg, bbox)
                 (out / "osm" / f"{part['id']}.json").write_text(json.dumps(js, ensure_ascii=False), encoding="utf-8")
                 ways = ways_of(js)
                 r["osm_ways"] = len(ways)

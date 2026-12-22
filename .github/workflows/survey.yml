@@ -5,6 +5,10 @@ on:
   push:
     branches: [great-wall]
 
+concurrency:
+  group: survey
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
