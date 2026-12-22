@@ -290,7 +290,7 @@ def build(cfg, fake=False, log=print):
     cls[(shore < 45) & (E < 6) & (soil == GRASS)] = SAND
     cls[wet] = SEABED
 
-    route = make_route(cfg, parts, segs, xz, E, x0, z0)
+    route = make_route(cfg, parts, segs, xz, E, np.where(wet, np.nan_to_num(water), E), x0, z0)
     return dict(cfg=cfg, parts=parts, segs=segs, xz=xz, E=E, cls=cls, water=water, x0=x0, z0=z0, w=w, h=h, bad=bad, region=RG, **route)
 
 
@@ -304,7 +304,9 @@ def ease_legs(E, wet, water, segs, xz, x0, z0, cell):
         if kind == "leg":
             s = np.arange(a, b + 1)
             m[a:b + 1] = smooth01(np.minimum(s - a, b - s) / 80)
-    d = (gaussian_filter1d(g, 45) - g) * m
+    t = gaussian_filter1d(g, 45)
+    t = -limit_slope(-t, .55)  # 断崖は斜面に切り開く
+    d = (gaussian_filter1d(t, 12) - g) * m
     dist_, k = cKDTree(xz[::4]).query(np.stack(np.meshgrid(x0 + np.arange(E.shape[1]) * cell, z0 + np.arange(E.shape[0]) * cell), -1).reshape(-1, 2),
                                       distance_upper_bound=260, workers=-1)
     dist_, k = dist_.reshape(E.shape), k.reshape(E.shape)
@@ -332,7 +334,7 @@ def limit_slope(v, m):
     return np.maximum(a, b)
 
 
-def make_route(cfg, parts, segs, xz, E, x0, z0):
+def make_route(cfg, parts, segs, xz, E, top, x0, z0):
     W, n = cfg["world"], len(xz)
     style, ruin = np.zeros(n, np.uint8), np.zeros(n)
     last = None
@@ -356,8 +358,8 @@ def make_route(cfg, parts, segs, xz, E, x0, z0):
     t = np.gradient(xz, axis=0)
     t /= np.maximum(np.hypot(*t.T), 1e-9)[:, None]
     nor = np.stack([-t[:, 1], t[:, 0]], 1)
-    g = [bilinear(E, x0, z0, W["cell"], xz[:, 0] + nor[:, 0] * u, xz[:, 1] + nor[:, 1] * u) for u in range(-4, 5)]
-    ground, gmax = g[4], np.max(g, 0)
+    g = [bilinear(top, x0, z0, W["cell"], xz[:, 0] + nor[:, 0] * u, xz[:, 1] + nor[:, 1] * u) for u in range(-4, 5)]
+    ground, gmax = bilinear(E, x0, z0, W["cell"], xz[:, 0], xz[:, 1]), np.max(g, 0)
     height = np.where(style == 2, 5.0, 7.0) * (1 - .62 * ruin)
     want = np.maximum(gmax, 0) + np.maximum(height, 1.5)
     towers = []
