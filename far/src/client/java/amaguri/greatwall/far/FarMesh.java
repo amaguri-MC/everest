@@ -209,7 +209,8 @@ public final class FarMesh {
 		for (int b = 0; b < js.length; b++) {
 			for (int a = 0; a < is.length; a++) {
 				int i = is[a], j = js[b];
-				int e = sample(d, i, j, s);
+				// 水面はその点の高さのまま（粗い格子で周りの崖の高さまで持ち上げない）
+				int e = d.clsAt(i, j) >= FarColors.BASE.length - 1 ? d.elevAt(i, j) : sample(d, i, j, s);
 				int idx = b * lod.nx + a;
 				if (e == FarData.NODATA) {
 					lod.y[idx] = Float.NaN;
