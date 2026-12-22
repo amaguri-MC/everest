@@ -129,7 +129,7 @@ public class GwChunkGenerator extends ChunkGenerator {
 
 	@Override
 	public int getSeaLevel() {
-		return 2400; // 高さによる寒さ(雪・凍結)が起きないように。水は自前で置く
+		return 2031; // 高さによる寒さ(雪・凍結)が起きないように。水は自前で置く
 	}
 
 	@Override

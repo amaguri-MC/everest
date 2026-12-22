@@ -278,7 +278,7 @@ def build(cfg, fake=False, log=print):
     depth = np.clip(distance_transform_edt(wet) * cell * .12, 0, 14)
     water = np.where(wet, WL, np.nan)
     E = np.where(wet, np.minimum(E, WL) - 1 - depth, np.where((WM > .02) & np.isfinite(WM), np.maximum(E, .3), E))
-    E = np.clip(E, W["y_min"] + 8, W["y_min"] + W["height"] - 120)
+    E = np.clip(E, W["y_min"] + 8, W["y_min"] + W["height"] - 56)
 
     E = ease_legs(E, wet, water, segs, xz, x0, z0, cell)
     gz_, gx_ = np.gradient(E, cell)

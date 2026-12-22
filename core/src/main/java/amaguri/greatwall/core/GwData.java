@@ -19,7 +19,7 @@ import java.util.zip.GZIPInputStream;
 public final class GwData {
 	private GwData() {}
 
-	public static final int MIN_Y = -64, HEIGHT = 2560;
+	public static final int MIN_Y = -64, HEIGHT = 2096;
 	/** 地表の種類。 */
 	public static final int GRASS = 0, ROCK = 1, LOESS = 2, SAND = 3, SEABED = 4, DRY = 5;
 

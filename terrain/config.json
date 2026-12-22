@@ -410,7 +410,7 @@
   "r2": 3000,
   "wiggle": 0.1,
   "y_min": -64,
-  "height": 2560,
+  "height": 2096,
   "max_slope": 0.8,
   "tower_gap": [
    150,

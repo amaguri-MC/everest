@@ -1,6 +1,6 @@
 # 3c_Great Wall 取り決め
 海（老龍頭）から砂漠（嘉峪関）まで 54,000 ブロックをただ歩く Fabric MOD（Minecraft 26.2, Java 25）。mod id `greatwall`、パッケージ `amaguri.greatwall`。
-Y = 実際の標高(m)。X=東, Z=南。世界の高さ -64〜2495。道は東→西。
+Y = 実際の標高(m)。X=東, Z=南。世界の高さ -64〜2031（26.2 の上限。道から5km以上離れた1976m超の山だけ平らに切る）。道は東→西。
 
 ## データ（CI が `terrain/world.py` で作り jar の `gw_data/` に入れる）
 - すべて little endian・gzip。読むのは `core/`（GwData, GwRoute）だけ。各担当は core の API だけを使う。
