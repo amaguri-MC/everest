@@ -280,6 +280,7 @@ def build(cfg, fake=False, log=print):
     E = np.where(wet, np.minimum(E, WL) - 1 - depth, np.where((WM > .02) & np.isfinite(WM), np.maximum(E, .3), E))
     E = np.clip(E, W["y_min"] + 8, W["y_min"] + W["height"] - 120)
 
+    E = ease_legs(E, wet, water, segs, xz, x0, z0, cell)
     gz_, gx_ = np.gradient(E, cell)
     slope = np.hypot(gx_, gz_)
     soil = np.array([SOIL[r] for r in REGIONS], np.uint8)[RG]
@@ -291,6 +292,29 @@ def build(cfg, fake=False, log=print):
 
     route = make_route(cfg, parts, segs, xz, E, x0, z0)
     return dict(cfg=cfg, parts=parts, segs=segs, xz=xz, E=E, cls=cls, water=water, x0=x0, z0=z0, w=w, h=h, bad=bad, region=RG, **route)
+
+
+def ease_legs(E, wet, water, segs, xz, x0, z0, cell):
+    """移動区間だけ、道沿いの急な段差をならす（名所の本物の地形は変えない）。"""
+    n = len(xz)
+    top = np.where(wet, np.nan_to_num(water), E)
+    g = bilinear(top, x0, z0, cell, xz[:, 0], xz[:, 1])
+    m = np.zeros(n)
+    for kind, _, a, b in segs:
+        if kind == "leg":
+            s = np.arange(a, b + 1)
+            m[a:b + 1] = smooth01(np.minimum(s - a, b - s) / 80)
+    d = (gaussian_filter1d(g, 45) - g) * m
+    dist_, k = cKDTree(xz[::4]).query(np.stack(np.meshgrid(x0 + np.arange(E.shape[1]) * cell, z0 + np.arange(E.shape[0]) * cell), -1).reshape(-1, 2),
+                                      distance_upper_bound=260, workers=-1)
+    dist_, k = dist_.reshape(E.shape), k.reshape(E.shape)
+    ok = np.isfinite(dist_)
+    add = np.zeros(E.shape, np.float32)
+    add[ok] = d[::4][k[ok]] * (1 - smooth01((dist_[ok] - 20) / 240))
+    add = np.where(ok, gaussian_filter(add, 1.0), 0)
+    out = np.where(wet, E, E + add)
+    edge = ok & ~wet & (distance_transform_edt(~wet) < 3) if wet.any() else np.zeros(E.shape, bool)
+    return np.where(edge, np.maximum(out, np.minimum(E, out + 50)), out)
 
 
 # ------------------------------------------------------------ 壁の床
