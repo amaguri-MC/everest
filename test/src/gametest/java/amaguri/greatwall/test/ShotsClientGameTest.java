@@ -25,8 +25,6 @@ public class ShotsClientGameTest implements FabricClientGameTest {
 		java.util.concurrent.CompletableFuture<Void> reload = ctx.computeOnClient(mc -> {
 			mc.options.languageCode = "ja_jp";
 			mc.getLanguageManager().setSelected("ja_jp");
-			mc.options.renderDistance().set(7);
-			mc.options.simulationDistance().set(5);
 			return mc.reloadResourcePacks();
 		});
 		ctx.waitFor(mc -> reload.isDone(), 2400);
