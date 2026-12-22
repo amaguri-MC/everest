@@ -78,7 +78,8 @@ relation["name"~"长城|長城|Great Wall"]["boundary"!~"."]({b});
 def is_wall(e):
     """名前に長城と付くだけの道路・駐車場・観光区域の外周を除く。"""
     t = e.get("tags", {})
-    return t.get("barrier") in ("city_wall", "wall") or t.get("historic") in ("citywalls", "city_wall") or set(t) <= {"name", "name:en", "name:zh", "source", "wikidata"} and t.get("name") == "长城"
+    v = {t.get(k + x) for k in ("", "was:") for x in ("barrier", "historic")}  # was: は崩れて途切れた区間
+    return bool(v & {"city_wall", "wall", "citywalls"})
 
 
 def ways_of(js):
