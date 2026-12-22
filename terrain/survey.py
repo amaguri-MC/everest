@@ -75,11 +75,17 @@ relation["name"~"长城|長城|Great Wall"]["boundary"!~"."]({b});
     raise RuntimeError(f"Overpass 失敗: {err}")
 
 
+def is_wall(e):
+    """名前に長城と付くだけの道路・駐車場・観光区域の外周を除く。"""
+    t = e.get("tags", {})
+    return t.get("barrier") in ("city_wall", "wall") or t.get("historic") in ("citywalls", "city_wall") or set(t) <= {"name", "name:en", "name:zh", "source", "wikidata"} and t.get("name") == "长城"
+
+
 def ways_of(js):
     """out geom(bbox) は範囲外の点が null になるので、そこで線を切る。"""
     out = []
     for e in js.get("elements", []):
-        if e.get("type") != "way":
+        if e.get("type") != "way" or not is_wall(e):
             continue
         cur = []
         for g in e.get("geometry", []) + [None]:
@@ -163,7 +169,14 @@ def reachable(adj, s):
 
 
 def trace(ways, part, cfg):
-    """start に最も近い点から end 方向へ、必要な長さだけ切り出す。"""
+    """start に最も近い点から end 方向へ、必要な長さだけ切り出す。
+    anchor が "end" なら end で終わるように、出発側を切り詰める。"""
+    if part.get("anchor") == "end":
+        tr = trace(ways, {**part, "anchor": "start", "start": part["end"], "end": part["start"]}, cfg)
+        if tr:
+            tr["line"].reverse()
+            tr["snap_start"], tr["snap_end"] = tr["snap_end"], tr["snap_start"]
+        return tr
     pts, adj = build_graph(ways, cfg["gap_m"], cfg["gap_cost"])
     if not pts:
         return None
@@ -200,6 +213,19 @@ def tiles(bbox):
             for lo in range(math.floor(bbox[1]), math.floor(bbox[3]) + 1)]
 
 
+def fill_gaps(a, nodata=-9999, limit=0.02):
+    """タイルの継ぎ目に出る細い欠けを最寄りの値で埋める。広い欠けは異常として止める。"""
+    from scipy.ndimage import distance_transform_edt
+    bad = ~np.isfinite(a) | (a == nodata)
+    if not bad.any():
+        return a
+    if bad.mean() > limit:
+        raise RuntimeError(f"DEM の欠けが広い ({bad.mean() * 100:.1f}%)")
+    print(f"DEM の欠け {int(bad.sum())} 画素を補完", flush=True)
+    i, j = distance_transform_edt(bad, return_distances=False, return_indices=True)
+    return a[i, j]
+
+
 def fetch_dem(cfg, bbox):
     """戻り: (標高, 北西端セル中心の lat, lon, dlat, dlon)"""
     import rasterio
@@ -211,9 +237,7 @@ def fetch_dem(cfg, bbox):
         finally:
             for s in src:
                 s.close()
-    a = a[0].astype(float)
-    if (a == -9999).any():
-        raise RuntimeError("DEM に欠けがある")
+    a = fill_gaps(a[0].astype(float))
     return a, tr.f + tr.e / 2, tr.c + tr.a / 2, tr.e, tr.a
 
 
@@ -273,7 +297,7 @@ def draw_part(path, part, ways, tr, dem, loc, u, xz, h):
     a.annotate("出発", xz[0], xytext=(8, 8), textcoords="offset points", fontsize=12,
                bbox=dict(fc="white", ec="none", alpha=.8, pad=2))
     a.set(xlim=(x0, x1), ylim=(z1, z0), xlabel="東西 (ブロック)", ylabel="南北 (ブロック、下が南)")
-    a.set_title(f"{part['label']}  赤={len(u) - 1:,}ブロックの道  黒=地図にある長城の線", fontsize=15)
+    a.set_title(f"{part['label']}  赤={tr['length']:,.0f}ブロックの道  黒=地図にある長城の線", fontsize=15)
     b.fill_between(u, h, h.min() - 5, color="#9db58a")
     b.plot(u, h, color="#d62718")
     b.set(xlim=(0, max(u[-1], 1)), xlabel="歩いた距離 (ブロック)", ylabel="標高 (m)")
@@ -365,8 +389,9 @@ def main(out):
                     r[k] = round(tr[k], 1)
                 if tr["length"] < part["blocks"] - 1:
                     r["warnings"].append(f"長さ不足 {part['blocks'] - tr['length']:.0f}m")
-                if tr["snap_start"] > cfg["snap_warn_m"]:
-                    r["warnings"].append(f"出発点が目安から {tr['snap_start']:.0f}m ずれた")
+                k, n1 = ("snap_end", "終点") if part.get("anchor") == "end" else ("snap_start", "出発点")
+                if tr[k] > cfg["snap_warn_m"]:
+                    r["warnings"].append(f"{n1}が目安から {tr[k]:.0f}m ずれた")
                 if tr["gap"] > 0:
                     r["warnings"].append(f"線の切れ目を {tr['gap']:.0f}m 補った")
                 dem = fetch_dem(cfg, bbox)

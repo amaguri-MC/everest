@@ -33,7 +33,17 @@ assert abs(u[-1] - 2600) < 5
 short = S.trace([w1], dict(part, blocks=9000), cfg)
 assert abs(short["length"] - short["available"]) < 1e-6 and short["length"] < 9000
 assert S.trace([], part, cfg) is None
-assert S.ways_of({"elements": [{"type": "way", "geometry": [{"lat": 1, "lon": 1}, {"lat": 1, "lon": 2}, None, {"lat": 1, "lon": 3}]}]}) == [[(1, 1), (1, 2)]]
+rev = S.trace([w1, w2, w3], dict(part, anchor="end"), cfg)
+assert abs(rev["length"] - 2600) < 1e-6 and S.dist(rev["line"][-1], part["end"]) < 80 and loc.xz(rev["line"][0])[0] < 0
+g = np.ones((100, 100)) * 7
+g[:, 50] = -9999
+assert (S.fill_gaps(g) == 7).all()
+try:
+    S.fill_gaps(np.where(np.arange(100) < 50, -9999.0, g))
+    raise SystemExit("広い欠けを見逃した")
+except RuntimeError:
+    pass
+assert S.ways_of({"elements": [{"type": "way", "tags": {"name": "长城路"}, "geometry": [{"lat": 5, "lon": 5}, {"lat": 6, "lon": 6}]}, {"type": "way", "tags": {"barrier": "city_wall"}, "geometry": [{"lat": 1, "lon": 1}, {"lat": 1, "lon": 2}, None, {"lat": 1, "lon": 3}]}]}) == [[(1, 1), (1, 2)]]
 
 # 傾き 0.5 の斜面: 東へ 2m 進むと 1m 上がる
 d = 1 / 3600
