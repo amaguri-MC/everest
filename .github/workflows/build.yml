@@ -21,6 +21,18 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
+      - name: gradle cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            .gradle/loom-cache
+          key: gw-gradle-${{ hashFiles('build.gradle', 'gradle.properties') }}-${{ github.run_id }}
+          restore-keys: |
+            gw-gradle-${{ hashFiles('build.gradle', 'gradle.properties') }}-
+            gw-gradle-
+          save-always: true
       - name: apt (fonts, xvfb)
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk xvfb && fc-cache -f
       - name: python packages
@@ -32,7 +44,11 @@ jobs:
       - run: chmod +x ./gradlew
       - name: build (3回まで再試行：Maven取得失敗対策)
         run: |
-          for i in 1 2 3; do ./gradlew build --stacktrace && exit 0; echo "retry $i"; sleep 60; done; exit 1
+          for t in 60 120 180 240 0; do
+            ./gradlew build --stacktrace > /tmp/b.log 2>&1 && { tail -5 /tmp/b.log; exit 0; }
+            grep -qE "429|Could not (GET|HEAD|resolve|download)|timed out" /tmp/b.log || break
+            echo "配布サーバーの都合で失敗。$t 秒待って再試行"; sleep $t
+          done; cat /tmp/b.log; exit 1
       - name: server gametest
         run: ./gradlew runGameTest --stacktrace
       - name: client gametest (screenshots)
