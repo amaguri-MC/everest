@@ -25,7 +25,8 @@ public class ShotsClientGameTest implements FabricClientGameTest {
 		java.util.concurrent.CompletableFuture<Void> reload = ctx.computeOnClient(mc -> {
 			mc.options.languageCode = "ja_jp";
 			mc.getLanguageManager().setSelected("ja_jp");
-			mc.options.renderDistance().set(12);
+			mc.options.renderDistance().set(7);
+			mc.options.simulationDistance().set(5);
 			return mc.reloadResourcePacks();
 		});
 		ctx.waitFor(mc -> reload.isDone(), 2400);
@@ -33,7 +34,7 @@ public class ShotsClientGameTest implements FabricClientGameTest {
 		var w = amaguri.greatwall.wall.WallPlan.get();
 		try (TestSingleplayerContext sp = ctx.worldBuilder().adjustSettings(ShotsClientGameTest::selectPreset).create()) {
 			sp.getConnection().waitForChunksDownload(6000);
-			ctx.waitTicks(60);
+			ctx.waitTicks(10);
 			ctx.takeScreenshot("gw_00_spawn");
 			sp.getServer().runCommand("gamemode spectator @a");
 			for (Object[] a : AT) {
@@ -53,9 +54,9 @@ public class ShotsClientGameTest implements FabricClientGameTest {
 	}
 
 	private static void shot(ClientGameTestContext ctx, TestSingleplayerContext sp, String name) {
-		ctx.waitTicks(20);
+		ctx.waitTicks(6);
 		sp.getConnection().waitForChunksDownload(6000);
-		ctx.waitTicks(70);
+		ctx.waitTicks(12);
 		sp.getConnection().waitForChunksRender(6000);
 		ctx.takeScreenshot(name);
 		System.out.println("[gw-test] shot " + name);

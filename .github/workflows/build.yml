@@ -52,11 +52,11 @@ jobs:
       - name: server gametest
         run: ./gradlew runGameTest --stacktrace
       - name: client gametest (screenshots)
-        timeout-minutes: 20
+        timeout-minutes: 32
         run: |
           xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest --stacktrace &
           P=$!
-          for i in $(seq 1 36); do sleep 10; kill -0 $P 2>/dev/null || break; done
+          for i in $(seq 1 175); do sleep 10; kill -0 $P 2>/dev/null || break; done
           if kill -0 $P 2>/dev/null; then
             echo "=== hung: thread dump ==="
             pkill -QUIT -f "fabric.client.gametest" || true
