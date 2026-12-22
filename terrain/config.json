@@ -1,45 +1,463 @@
 {
-  "note": "座標は目安。実際の壁の線は OpenStreetMap に吸着させ、ずれは report.json に出す。長さは 1ブロック=1m",
-  "total_blocks": 54000,
-  "travel_blocks": 22000,
-  "walk_speed": 4.317,
-  "sprint_speed": 5.612,
-  "gap_m": 600,
-  "gap_cost": 10.0,
-  "margin_deg": 0.02,
-  "snap_warn_m": 500,
-  "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_{tile}_DEM/Copernicus_DSM_COG_10_{tile}_DEM.tif",
-  "overpass": ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"],
-  "places": [
-    {"id": "shanhaiguan", "label": "山海関・老龍頭", "blocks": 2000, "parts": [
-      {"id": "laolongtou", "label": "老龍頭", "blocks": 1000, "start": [39.9668, 119.7965], "end": [40.0000, 119.7600]},
-      {"id": "shanhai_gate", "label": "山海関", "blocks": 1000, "start": [40.0050, 119.7560], "end": [40.0400, 119.7400]}]},
-    {"id": "jinshanling", "label": "金山嶺", "blocks": 10500, "parts": [
-      {"id": "jinshanling", "label": "金山嶺", "blocks": 10500, "start": [40.6624, 117.2741], "end": [40.6901, 117.1699]}]},
-    {"id": "mutianyu", "label": "慕田峪・箭扣", "blocks": 8000, "parts": [
-      {"id": "mutianyu", "label": "慕田峪・箭扣", "blocks": 8000, "start": [40.4300, 116.5800], "end": [40.4600, 116.4950]}]},
-    {"id": "badaling", "label": "八達嶺", "blocks": 4000, "parts": [
-      {"id": "badaling", "label": "八達嶺", "blocks": 4000, "start": [40.3484, 116.0247], "end": [40.3367, 115.9939]}]},
-    {"id": "laoniuwan", "label": "偏関・老牛湾", "blocks": 1500, "parts": [
-      {"id": "laoniuwan", "label": "老牛湾", "blocks": 1500, "anchor": "end", "start": [39.6464, 111.4598], "end": [39.6411, 111.4409]}]},
-    {"id": "zhenbeitai", "label": "楡林・鎮北台", "blocks": 1000, "parts": [
-      {"id": "zhenbeitai", "label": "鎮北台", "blocks": 1000, "anchor": "end", "start": [38.3431, 109.7575], "end": [38.3358, 109.7256]}]},
-    {"id": "shuidonggou", "label": "水洞溝", "blocks": 1500, "parts": [
-      {"id": "shuidonggou", "label": "水洞溝", "blocks": 1500, "start": [38.2950, 106.5200], "end": [38.3000, 106.4950]}]},
-    {"id": "shandan", "label": "山丹", "blocks": 1500, "parts": [
-      {"id": "shandan", "label": "山丹", "blocks": 1500, "start": [38.7133, 101.1940], "end": [38.7608, 101.1286]}]},
-    {"id": "jiayuguan", "label": "嘉峪関・懸壁長城", "blocks": 2000, "parts": [
-      {"id": "xuanbi", "label": "懸壁長城", "blocks": 1000, "start": [39.8544, 98.1690], "end": [39.8400, 98.1874]},
-      {"id": "jiayu_fort", "label": "嘉峪関", "blocks": 1000, "anchor": "end", "start": [39.8150, 98.2080], "end": [39.8015, 98.2165]}]}
+ "note": "座標は目安。実際の壁の線は OpenStreetMap に吸着させ、ずれは report.json に出す。長さは 1ブロック=1m",
+ "total_blocks": 54000,
+ "travel_blocks": 22000,
+ "walk_speed": 4.317,
+ "sprint_speed": 5.612,
+ "gap_m": 600,
+ "gap_cost": 10.0,
+ "margin_deg": 0.02,
+ "snap_warn_m": 500,
+ "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_{tile}_DEM/Copernicus_DSM_COG_10_{tile}_DEM.tif",
+ "overpass": [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter"
+ ],
+ "places": [
+  {
+   "id": "shanhaiguan",
+   "label": "山海関・老龍頭",
+   "blocks": 2000,
+   "parts": [
+    {
+     "id": "laolongtou",
+     "label": "老龍頭",
+     "blocks": 1000,
+     "start": [
+      39.9668,
+      119.7965
+     ],
+     "end": [
+      40.0,
+      119.76
+     ],
+     "styles": [
+      [
+       0,
+       0,
+       0.0
+      ]
+     ],
+     "region": "yan",
+     "r1": 5000,
+     "r2": 7000
+    },
+    {
+     "id": "shanhai_gate",
+     "label": "山海関",
+     "blocks": 1000,
+     "start": [
+      40.005,
+      119.756
+     ],
+     "end": [
+      40.04,
+      119.74
+     ],
+     "styles": [
+      [
+       0,
+       0,
+       0.05
+      ]
+     ],
+     "region": "yan"
+    }
+   ]
+  },
+  {
+   "id": "jinshanling",
+   "label": "金山嶺",
+   "blocks": 10500,
+   "parts": [
+    {
+     "id": "jinshanling",
+     "label": "金山嶺",
+     "blocks": 10500,
+     "start": [
+      40.6624,
+      117.2741
+     ],
+     "end": [
+      40.6901,
+      117.1699
+     ],
+     "styles": [
+      [
+       0,
+       1,
+       0.55
+      ],
+      [
+       1800,
+       0,
+       0.12
+      ],
+      [
+       7300,
+       1,
+       0.45
+      ]
+     ],
+     "region": "yan"
+    }
+   ]
+  },
+  {
+   "id": "mutianyu",
+   "label": "慕田峪・箭扣",
+   "blocks": 8000,
+   "parts": [
+    {
+     "id": "mutianyu",
+     "label": "慕田峪・箭扣",
+     "blocks": 8000,
+     "start": [
+      40.43,
+      116.58
+     ],
+     "end": [
+      40.46,
+      116.495
+     ],
+     "styles": [
+      [
+       0,
+       0,
+       0.0
+      ],
+      [
+       4300,
+       1,
+       0.75
+      ]
+     ],
+     "region": "yan"
+    }
+   ]
+  },
+  {
+   "id": "badaling",
+   "label": "八達嶺",
+   "blocks": 4000,
+   "parts": [
+    {
+     "id": "badaling",
+     "label": "八達嶺",
+     "blocks": 4000,
+     "start": [
+      40.3484,
+      116.0247
+     ],
+     "end": [
+      40.3367,
+      115.9939
+     ],
+     "styles": [
+      [
+       0,
+       1,
+       0.4
+      ],
+      [
+       1300,
+       0,
+       0.0
+      ]
+     ],
+     "region": "yan"
+    }
+   ]
+  },
+  {
+   "id": "laoniuwan",
+   "label": "偏関・老牛湾",
+   "blocks": 1500,
+   "parts": [
+    {
+     "id": "laoniuwan",
+     "label": "老牛湾",
+     "blocks": 1500,
+     "anchor": "end",
+     "start": [
+      39.6464,
+      111.4598
+     ],
+     "end": [
+      39.6411,
+      111.4409
+     ],
+     "styles": [
+      [
+       0,
+       1,
+       0.6
+      ]
+     ],
+     "region": "loess"
+    }
+   ]
+  },
+  {
+   "id": "zhenbeitai",
+   "label": "楡林・鎮北台",
+   "blocks": 1000,
+   "parts": [
+    {
+     "id": "zhenbeitai",
+     "label": "鎮北台",
+     "blocks": 1000,
+     "anchor": "end",
+     "start": [
+      38.3431,
+      109.7575
+     ],
+     "end": [
+      38.3358,
+      109.7256
+     ],
+     "styles": [
+      [
+       0,
+       2,
+       0.4
+      ],
+      [
+       700,
+       0,
+       0.1
+      ]
+     ],
+     "region": "loess"
+    }
+   ]
+  },
+  {
+   "id": "shuidonggou",
+   "label": "水洞溝",
+   "blocks": 1500,
+   "parts": [
+    {
+     "id": "shuidonggou",
+     "label": "水洞溝",
+     "blocks": 1500,
+     "start": [
+      38.295,
+      106.52
+     ],
+     "end": [
+      38.3,
+      106.495
+     ],
+     "styles": [
+      [
+       0,
+       2,
+       0.55
+      ]
+     ],
+     "region": "arid"
+    }
+   ]
+  },
+  {
+   "id": "shandan",
+   "label": "山丹",
+   "blocks": 1500,
+   "parts": [
+    {
+     "id": "shandan",
+     "label": "山丹",
+     "blocks": 1500,
+     "start": [
+      38.7133,
+      101.194
+     ],
+     "end": [
+      38.7608,
+      101.1286
+     ],
+     "styles": [
+      [
+       0,
+       2,
+       0.45
+      ]
+     ],
+     "region": "steppe"
+    }
+   ]
+  },
+  {
+   "id": "jiayuguan",
+   "label": "嘉峪関・懸壁長城",
+   "blocks": 2000,
+   "parts": [
+    {
+     "id": "xuanbi",
+     "label": "懸壁長城",
+     "blocks": 1000,
+     "start": [
+      39.84,
+      98.1874
+     ],
+     "end": [
+      39.8544,
+      98.169
+     ],
+     "styles": [
+      [
+       0,
+       2,
+       0.4
+      ],
+      [
+       450,
+       0,
+       0.05
+      ]
+     ],
+     "region": "gobi",
+     "anchor": "end"
+    },
+    {
+     "id": "jiayu_fort",
+     "label": "嘉峪関",
+     "blocks": 1000,
+     "anchor": "end",
+     "start": [
+      39.815,
+      98.208
+     ],
+     "end": [
+      39.8015,
+      98.2165
+     ],
+     "styles": [
+      [
+       0,
+       2,
+       0.25
+      ],
+      [
+       800,
+       0,
+       0.0
+      ]
+     ],
+     "region": "gobi"
+    }
+   ]
+  }
+ ],
+ "legs": [
+  [
+   [
+    40.42,
+    118.32
+   ]
   ],
-  "legs": [
-    [[40.42, 118.32]],
-    [],
-    [],
-    [[40.84, 114.88], [40.40, 113.30]],
-    [[39.05, 111.00]],
-    [[37.60, 107.60]],
-    [[37.50, 105.20], [37.20, 104.10], [37.95, 102.70]],
-    [[39.00, 100.40]]
+  [],
+  [],
+  [
+   [
+    40.84,
+    114.88
+   ],
+   [
+    40.4,
+    113.3
+   ]
+  ],
+  [
+   [
+    39.05,
+    111.0
+   ]
+  ],
+  [
+   [
+    37.6,
+    107.6
+   ]
+  ],
+  [
+   [
+    37.5,
+    105.2
+   ],
+   [
+    37.2,
+    104.1
+   ],
+   [
+    37.95,
+    102.7
+   ]
+  ],
+  [
+   [
+    39.0,
+    100.4
+   ]
   ]
+ ],
+ "world": {
+  "cell": 8,
+  "margin": 3600,
+  "r1": 1500,
+  "r2": 3000,
+  "wiggle": 0.1,
+  "y_min": -64,
+  "height": 2560,
+  "max_slope": 0.8,
+  "tower_gap": [
+   150,
+   260
+  ],
+  "earth_tower_gap": [
+   380,
+   520
+  ],
+  "inner_legs": {
+   "laolongtou": {
+    "blocks": 300
+   },
+   "xuanbi": {
+    "blocks": 700,
+    "dir": [
+     -0.6,
+     0.8
+    ]
+   }
+  },
+  "relief": {
+   "yan": [
+    40.62,
+    117.0,
+    1.0
+   ],
+   "loess": [
+    39.3,
+    111.4,
+    0.8
+   ],
+   "arid": [
+    38.0,
+    106.75,
+    0.8
+   ],
+   "steppe": [
+    38.7,
+    101.3,
+    0.5
+   ],
+   "gobi": [
+    39.9,
+    98.0,
+    0.5
+   ]
+  }
+ }
 }
