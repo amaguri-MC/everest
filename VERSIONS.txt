@@ -1,0 +1,4 @@
+sodium mc26.2-0.9.2-fabric sodium-fabric-0.9.2+mc26.2.jar ['26.2']
+iris 1.11.4+26.2-fabric iris-fabric-1.11.4+mc26.2.jar ['26.2']
+distanthorizons 3.4.1-26.2 DistantHorizons-3.4.1-26.2-fabric-neoforge.jar ['26.2'] compat: OK
+shaderpack complementary-reimagined r5.10.1 ComplementaryReimagined_r5.10.1.zip

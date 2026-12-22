@@ -1,0 +1,1601 @@
+Compiled from "DhApi.java"
+public class com.seibel.distanthorizons.api.DhApi$Delayed {
+  public static com.seibel.distanthorizons.api.interfaces.config.IDhApiConfig configs;
+  public static com.seibel.distanthorizons.api.interfaces.data.IDhApiTerrainDataRepo terrainRepo;
+  public static com.seibel.distanthorizons.api.interfaces.world.IDhApiWorldProxy worldProxy;
+  public static com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderProxy renderProxy;
+  public static com.seibel.distanthorizons.api.interfaces.factories.IDhApiWrapperFactory wrapperFactory;
+  public static com.seibel.distanthorizons.api.interfaces.render.IDhApiCustomRenderObjectFactory customRenderObjectFactory;
+  public com.seibel.distanthorizons.api.DhApi$Delayed();
+}
+Compiled from "DhApi.java"
+public class com.seibel.distanthorizons.api.DhApi {
+  public static final java.lang.String READ_ME;
+  public static final java.lang.String HEY_YOU_YOURE_FINALLY_AWAKE;
+  public static final com.seibel.distanthorizons.api.interfaces.events.IDhApiEventInjector events;
+  public static final com.seibel.distanthorizons.api.interfaces.override.worldGenerator.IDhApiWorldGeneratorOverrideRegister worldGenOverrides;
+  public static final com.seibel.distanthorizons.coreapi.interfaces.dependencyInjection.IOverrideInjector<com.seibel.distanthorizons.api.interfaces.override.IDhApiOverrideable> overrides;
+  public com.seibel.distanthorizons.api.DhApi();
+  public static java.lang.String readMe();
+  public static java.lang.String heyYou_YoureFinallyAwake();
+  public static int getApiMajorVersion();
+  public static int getApiMinorVersion();
+  public static int getApiPatchVersion();
+  public static java.lang.String getModVersion();
+  public static boolean getIsDevVersion();
+  public static int getNetworkProtocolVersion();
+  public static boolean isDhThread();
+}
+Compiled from "EDhApiDetailLevel.java"
+public final class com.seibel.distanthorizons.api.enums.EDhApiDetailLevel extends java.lang.Enum<com.seibel.distanthorizons.api.enums.EDhApiDetailLevel> {
+  public static final com.seibel.distanthorizons.api.enums.EDhApiDetailLevel BLOCK;
+  public static final com.seibel.distanthorizons.api.enums.EDhApiDetailLevel CHUNK;
+  public static final com.seibel.distanthorizons.api.enums.EDhApiDetailLevel REGION;
+  public final byte detailLevel;
+  public final byte widthInBlocks;
+  public static com.seibel.distanthorizons.api.enums.EDhApiDetailLevel[] values();
+  public static com.seibel.distanthorizons.api.enums.EDhApiDetailLevel valueOf(java.lang.String);
+}
+Compiled from "DisallowSelectingViaConfigGui.java"
+public interface com.seibel.distanthorizons.api.enums.config.DisallowSelectingViaConfigGui extends java.lang.annotation.Annotation {
+}
+Compiled from "EDhApiBlocksToAvoid.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiBlocksToAvoid extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiBlocksToAvoid> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiBlocksToAvoid NONE;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiBlocksToAvoid NON_COLLIDING;
+  public final boolean noCollision;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiBlocksToAvoid[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiBlocksToAvoid valueOf(java.lang.String);
+}
+Compiled from "EDhApiDataCompressionMode.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiDataCompressionMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiDataCompressionMode> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDataCompressionMode UNCOMPRESSED;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDataCompressionMode LZ4;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDataCompressionMode Z_STD_BLOCK;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDataCompressionMode Z_STD_STREAM;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDataCompressionMode LZMA2;
+  public final byte value;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiDataCompressionMode[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiDataCompressionMode valueOf(java.lang.String);
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiDataCompressionMode getFromValue(byte) throws java.lang.IllegalArgumentException;
+}
+Compiled from "EDhApiDatabaseSyncMode.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiDatabaseSyncMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiDatabaseSyncMode> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDatabaseSyncMode FULL;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDatabaseSyncMode NORMAL;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDatabaseSyncMode OFF;
+  public final byte value;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiDatabaseSyncMode[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiDatabaseSyncMode valueOf(java.lang.String);
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiDatabaseSyncMode getFromValue(byte);
+}
+Compiled from "EDhApiDepthDirection.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiDepthDirection extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiDepthDirection> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDepthDirection FORWARD_Z;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDepthDirection REVERSE_Z;
+  public final float nearDepth;
+  public final float farDepth;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiDepthDirection[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiDepthDirection valueOf(java.lang.String);
+}
+Compiled from "EDhApiDepthRange.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiDepthRange extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiDepthRange> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDepthRange ZERO_TO_POS_ONE;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiDepthRange NEG_ONE_TO_POS_ONE;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiDepthRange[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiDepthRange valueOf(java.lang.String);
+}
+Compiled from "EDhApiGLErrorHandlingMode.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiGLErrorHandlingMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiGLErrorHandlingMode> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGLErrorHandlingMode IGNORE;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGLErrorHandlingMode LOG;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGLErrorHandlingMode LOG_THROW;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiGLErrorHandlingMode[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiGLErrorHandlingMode valueOf(java.lang.String);
+}
+Compiled from "EDhApiGlProfileMode.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiGlProfileMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiGlProfileMode> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGlProfileMode CORE;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGlProfileMode COMPAT;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGlProfileMode ANY;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiGlProfileMode[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiGlProfileMode valueOf(java.lang.String);
+}
+Compiled from "EDhApiGpuUploadMethod.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiGpuUploadMethod extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiGpuUploadMethod> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGpuUploadMethod AUTO;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGpuUploadMethod BUFFER_STORAGE;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGpuUploadMethod SUB_DATA;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGpuUploadMethod DATA;
+  public final boolean useEarlyMapping;
+  public final boolean useBufferStorage;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiGpuUploadMethod[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiGpuUploadMethod valueOf(java.lang.String);
+}
+Compiled from "EDhApiGrassSideRendering.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiGrassSideRendering extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiGrassSideRendering> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGrassSideRendering AS_GRASS;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGrassSideRendering FADE_TO_DIRT;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGrassSideRendering AS_DIRT;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiGrassSideRendering GRASS_TOP_BLOCK;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiGrassSideRendering[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiGrassSideRendering valueOf(java.lang.String);
+}
+Compiled from "EDhApiHorizontalQuality.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiHorizontalQuality extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiHorizontalQuality> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiHorizontalQuality LOWEST;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiHorizontalQuality LOW;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiHorizontalQuality MEDIUM;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiHorizontalQuality HIGH;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiHorizontalQuality EXTREME;
+  public final double quadraticBase;
+  public final int distanceUnitInBlocks;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiHorizontalQuality[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiHorizontalQuality valueOf(java.lang.String);
+}
+Compiled from "EDhApiLodShading.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiLodShading extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiLodShading> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiLodShading AUTO;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiLodShading ENABLED;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiLodShading DISABLED;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiLodShading[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiLodShading valueOf(java.lang.String);
+}
+Compiled from "EDhApiLoggerLevel.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiLoggerLevel extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiLoggerLevel> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiLoggerLevel ALL;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiLoggerLevel DEBUG;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiLoggerLevel INFO;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiLoggerLevel WARN;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiLoggerLevel ERROR;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiLoggerLevel DISABLED;
+  public final org.apache.logging.log4j.Level level;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiLoggerLevel[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiLoggerLevel valueOf(java.lang.String);
+}
+Compiled from "EDhApiMaxHorizontalResolution.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution BLOCK;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution TWO_BLOCKS;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution FOUR_BLOCKS;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution HALF_CHUNK;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution CHUNK;
+  public final int dataPointLengthCount;
+  public final int dataPointWidth;
+  public final byte detailLevel;
+  public final int[] startX;
+  public final int[] startZ;
+  public final int[] endX;
+  public final int[] endZ;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution valueOf(java.lang.String);
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution[] getSelfAndLowerDetails(com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution);
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution getDetailForDistance(com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution, int, int);
+}
+Compiled from "EDhApiMcRenderingFadeMode.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiMcRenderingFadeMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiMcRenderingFadeMode> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiMcRenderingFadeMode NONE;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiMcRenderingFadeMode SINGLE_PASS;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiMcRenderingFadeMode DOUBLE_PASS;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiMcRenderingFadeMode[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiMcRenderingFadeMode valueOf(java.lang.String);
+}
+Compiled from "EDhApiRenderingApi.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiRenderingApi extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiRenderingApi> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiRenderingApi VULKAN;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiRenderingApi OPEN_GL;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiRenderingApi UNKNOWN;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiRenderingApi[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiRenderingApi valueOf(java.lang.String);
+}
+Compiled from "EDhApiRenderingEngine.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiRenderingEngine extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiRenderingEngine> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiRenderingEngine AUTO;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiRenderingEngine OPEN_GL;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiRenderingEngine BLAZE_3D;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiRenderingEngine API;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiRenderingEngine[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiRenderingEngine valueOf(java.lang.String);
+}
+Compiled from "EDhApiServerFolderNameMode.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiServerFolderNameMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiServerFolderNameMode> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiServerFolderNameMode NAME_ONLY;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiServerFolderNameMode IP_ONLY;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiServerFolderNameMode NAME_IP;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiServerFolderNameMode NAME_IP_PORT;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiServerFolderNameMode NAME_IP_PORT_MC_VERSION;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiServerFolderNameMode[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiServerFolderNameMode valueOf(java.lang.String);
+}
+Compiled from "EDhApiUpdateBranch.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiUpdateBranch extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiUpdateBranch> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiUpdateBranch AUTO;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiUpdateBranch STABLE;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiUpdateBranch NIGHTLY;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiUpdateBranch[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiUpdateBranch valueOf(java.lang.String);
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiUpdateBranch convertAutoToStableOrNightly(com.seibel.distanthorizons.api.enums.config.EDhApiUpdateBranch);
+}
+Compiled from "EDhApiVerticalQuality.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality HEIGHT_MAP;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality LOW;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality MEDIUM;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality HIGH;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality VERY_HIGH;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality EXTREME;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality PIXEL_ART;
+  public final int[] maxVerticalData;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality valueOf(java.lang.String);
+  public int calculateMaxNumberOfVerticalSlicesAtDetailLevel(byte);
+}
+Compiled from "EDhApiWorldCompressionMode.java"
+public final class com.seibel.distanthorizons.api.enums.config.EDhApiWorldCompressionMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.EDhApiWorldCompressionMode> {
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiWorldCompressionMode MERGE_SAME_BLOCKS;
+  public static final com.seibel.distanthorizons.api.enums.config.EDhApiWorldCompressionMode VISUALLY_EQUAL;
+  public final byte value;
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiWorldCompressionMode[] values();
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiWorldCompressionMode valueOf(java.lang.String);
+  public static com.seibel.distanthorizons.api.enums.config.EDhApiWorldCompressionMode getFromValue(byte);
+}
+Compiled from "EDhApiQualityPreset.java"
+public final class com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiQualityPreset extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiQualityPreset> {
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiQualityPreset CUSTOM;
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiQualityPreset MINIMUM;
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiQualityPreset LOW;
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiQualityPreset MEDIUM;
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiQualityPreset HIGH;
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiQualityPreset EXTREME;
+  public static com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiQualityPreset[] values();
+  public static com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiQualityPreset valueOf(java.lang.String);
+}
+Compiled from "EDhApiThreadPreset.java"
+public final class com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiThreadPreset extends java.lang.Enum<com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiThreadPreset> {
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiThreadPreset CUSTOM;
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiThreadPreset MINIMAL_IMPACT;
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiThreadPreset LOW_IMPACT;
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiThreadPreset BALANCED;
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiThreadPreset AGGRESSIVE;
+  public static final com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiThreadPreset I_PAID_FOR_THE_WHOLE_CPU;
+  public static com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiThreadPreset[] values();
+  public static com.seibel.distanthorizons.api.enums.config.quickOptions.EDhApiThreadPreset valueOf(java.lang.String);
+}
+Compiled from "EDhApiBlockMaterial.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial UNKNOWN;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial LEAVES;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial STONE;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial WOOD;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial METAL;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial DIRT;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial LAVA;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial DEEPSLATE;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial SNOW;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial SAND;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial TERRACOTTA;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial NETHER_STONE;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial WATER;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial GRASS;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial AIR;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial ILLUMINATED;
+  public final byte index;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial valueOf(java.lang.String);
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial getFromIndex(int);
+}
+Compiled from "EDhApiDebugRendering.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering OFF;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering SHOW_DETAIL;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering SHOW_BLOCK_MATERIAL;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering SHOW_OVERLAPPING_QUADS;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering valueOf(java.lang.String);
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering next(com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering);
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering previous(com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering);
+}
+Compiled from "EDhApiDirection.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection DOWN;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection UP;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection NORTH;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection SOUTH;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection WEST;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection EAST;
+  public final int x;
+  public final int y;
+  public final int z;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection valueOf(java.lang.String);
+}
+Compiled from "EDhApiFogColorMode.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiFogColorMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiFogColorMode> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiFogColorMode USE_WORLD_FOG_COLOR;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiFogColorMode USE_SKY_COLOR;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiFogColorMode[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiFogColorMode valueOf(java.lang.String);
+}
+Compiled from "EDhApiFogDrawMode.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiFogDrawMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiFogDrawMode> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiFogDrawMode USE_OPTIFINE_SETTING;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiFogDrawMode FOG_ENABLED;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiFogDrawMode FOG_DISABLED;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiFogDrawMode[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiFogDrawMode valueOf(java.lang.String);
+}
+Compiled from "EDhApiFogFalloff.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff LINEAR;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff EXPONENTIAL;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff EXPONENTIAL_SQUARED;
+  public final int value;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff valueOf(java.lang.String);
+}
+Compiled from "EDhApiHeightFogDirection.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection ABOVE_CAMERA;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection BELOW_CAMERA;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection ABOVE_AND_BELOW_CAMERA;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection ABOVE_SET_HEIGHT;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection BELOW_SET_HEIGHT;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection ABOVE_AND_BELOW_SET_HEIGHT;
+  public final boolean basedOnCamera;
+  public final boolean fogAppliesUp;
+  public final boolean fogAppliesDown;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection valueOf(java.lang.String);
+}
+Compiled from "EDhApiHeightFogMixMode.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode SPHERICAL;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode CYLINDRICAL;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode MAX;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode ADDITION;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode MULTIPLY;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode INVERSE_MULTIPLY;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode LIMITED_ADDITION;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode MULTIPLY_ADDITION;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode INVERSE_MULTIPLY_ADDITION;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode AVERAGE;
+  public final int value;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode valueOf(java.lang.String);
+}
+Compiled from "EDhApiRenderPass.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiRenderPass extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiRenderPass> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiRenderPass OPAQUE_AND_TRANSPARENT;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiRenderPass OPAQUE;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiRenderPass TRANSPARENT;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiRenderPass[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiRenderPass valueOf(java.lang.String);
+}
+Compiled from "EDhApiRendererMode.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode DEFAULT;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode DEBUG_TRIANGLE;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode DISABLED;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode valueOf(java.lang.String);
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode next(com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode);
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode previous(com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode);
+}
+Compiled from "EDhApiTerrainRenderPass.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainRenderPass extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainRenderPass> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainRenderPass OPAQUE;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainRenderPass OPAQUE_WITHOUT_SSAO;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainRenderPass TRANSPARENT;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainRenderPass[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainRenderPass valueOf(java.lang.String);
+}
+Compiled from "EDhApiTerrainVertexFormat.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainVertexFormat extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainVertexFormat> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainVertexFormat POS_META_COLOR_MATERIAL_NORMAL_TEXTURE;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainVertexFormat POS_META_COLOR_MATERIAL_NORMAL_TEXTURE_OFFSET;
+  public final int bytesPerVertex;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainVertexFormat[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainVertexFormat valueOf(java.lang.String);
+}
+Compiled from "EDhApiTransparency.java"
+public final class com.seibel.distanthorizons.api.enums.rendering.EDhApiTransparency extends java.lang.Enum<com.seibel.distanthorizons.api.enums.rendering.EDhApiTransparency> {
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiTransparency DISABLED;
+  public static final com.seibel.distanthorizons.api.enums.rendering.EDhApiTransparency COMPLETE;
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiTransparency[] values();
+  public static com.seibel.distanthorizons.api.enums.rendering.EDhApiTransparency valueOf(java.lang.String);
+}
+Compiled from "EDhApiDistantGeneratorMode.java"
+public final class com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode extends java.lang.Enum<com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode> {
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode PRE_EXISTING_ONLY;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode SURFACE;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode FEATURES;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode INTERNAL_SERVER;
+  public final byte complexity;
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode[] values();
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode valueOf(java.lang.String);
+}
+Compiled from "EDhApiDistantGeneratorProgressDisplayLocation.java"
+public final class com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorProgressDisplayLocation extends java.lang.Enum<com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorProgressDisplayLocation> {
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorProgressDisplayLocation OVERLAY;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorProgressDisplayLocation CHAT;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorProgressDisplayLocation LOG;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorProgressDisplayLocation DISABLED;
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorProgressDisplayLocation[] values();
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorProgressDisplayLocation valueOf(java.lang.String);
+}
+Compiled from "EDhApiGeneratorPlan.java"
+public final class com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiGeneratorPlan extends java.lang.Enum<com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiGeneratorPlan> {
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiGeneratorPlan SURFACE_THEN_CHUNKS;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiGeneratorPlan SURFACE_ONLY;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiGeneratorPlan CHUNKS_ONLY;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiGeneratorPlan DISABLED;
+  public final boolean generationEnabled;
+  public final boolean chunkGenEnabled;
+  public final boolean surfaceGenEnabled;
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiGeneratorPlan[] values();
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiGeneratorPlan valueOf(java.lang.String);
+}
+Compiled from "EDhApiLevelType.java"
+public final class com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiLevelType extends java.lang.Enum<com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiLevelType> {
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiLevelType SERVER_LEVEL;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiLevelType CLIENT_LEVEL;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiLevelType UNKNOWN;
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiLevelType[] values();
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiLevelType valueOf(java.lang.String);
+}
+Compiled from "EDhApiWorldGenerationStep.java"
+public final class com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep extends java.lang.Enum<com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep> {
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep DOWN_SAMPLED;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep EMPTY;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep STRUCTURE_START;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep STRUCTURE_REFERENCE;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep BIOMES;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep NOISE;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep SURFACE;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep CARVERS;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep LIQUID_CARVERS;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep TERRAIN;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep FEATURES;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep LIGHT;
+  public final java.lang.String name;
+  public final byte value;
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep[] values();
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep valueOf(java.lang.String);
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep fromValue(int);
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep fromName(java.lang.String);
+}
+Compiled from "EDhApiWorldGeneratorReturnType.java"
+public final class com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGeneratorReturnType extends java.lang.Enum<com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGeneratorReturnType> {
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGeneratorReturnType VANILLA_CHUNKS;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGeneratorReturnType API_CHUNKS;
+  public static final com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGeneratorReturnType API_DATA_SOURCES;
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGeneratorReturnType[] values();
+  public static com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGeneratorReturnType valueOf(java.lang.String);
+}
+Compiled from "IDhApiUnsafeWrapper.java"
+public interface com.seibel.distanthorizons.api.interfaces.IDhApiUnsafeWrapper {
+  public abstract java.lang.Object getWrappedMcObject();
+}
+Compiled from "IDhApiBiomeWrapper.java"
+public interface com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper extends com.seibel.distanthorizons.api.interfaces.IDhApiUnsafeWrapper {
+  public abstract java.lang.String getName();
+  public abstract java.lang.String getSerialString();
+}
+Compiled from "IDhApiBlockStateWrapper.java"
+public interface com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper extends com.seibel.distanthorizons.api.interfaces.IDhApiUnsafeWrapper {
+  public abstract boolean isAir();
+  public abstract boolean isSolid();
+  public abstract boolean isLiquid();
+  public abstract int getOpacity();
+  public abstract java.lang.String getSerialString();
+  public abstract byte getMaterialId();
+}
+Compiled from "IDhApiConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.IDhApiConfig {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiGraphicsConfig graphics();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.both.IDhApiWorldGenerationConfig worldGenerator();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiMultiplayerConfig multiplayer();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiMultiThreadingConfig multiThreading();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiDebuggingConfig debugging();
+}
+Compiled from "IDhApiConfigGroup.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup extends com.seibel.distanthorizons.coreapi.interfaces.dependencyInjection.IBindable {
+}
+Compiled from "IDhApiConfigValue.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<T> {
+  public abstract T getValue();
+  public abstract T getTrueValue();
+  public abstract T getApiValue();
+  public abstract boolean setValue(T);
+  public abstract boolean setValue(T, java.lang.String);
+  public abstract boolean clearValue();
+  public abstract boolean getCanBeOverrodeByApi();
+  public abstract T getDefaultValue();
+  public abstract T getMaxValue();
+  public abstract T getMinValue();
+  public abstract void addChangeListener(java.util.function.Consumer<T>);
+}
+Compiled from "IDhApiWorldGenerationConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.both.IDhApiWorldGenerationConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> enableDistantWorldGeneration();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiGeneratorPlan> GeneratorPlan();
+  public default com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode> distantGeneratorMode();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode> chunkGeneratorMode();
+}
+Compiled from "IDhApiAmbientOcclusionConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiAmbientOcclusionConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> enabled();
+}
+Compiled from "IDhApiDebuggingConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiDebuggingConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.rendering.EDhApiDebugRendering> debugRendering();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> debugKeybindings();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> renderWireframe();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> lodOnlyMode();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> debugWireframeRendering();
+}
+Compiled from "IDhApiFarFogConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiFarFogConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> farFogStartDistance();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> farFogEndDistance();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> farFogMinThickness();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> farFogMaxThickness();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff> farFogFalloff();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> farFogDensity();
+}
+Compiled from "IDhApiFogConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiFogConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiFarFogConfig farFog();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiHeightFogConfig heightFog();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.rendering.EDhApiFogDrawMode> drawMode();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> enableDhFog();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.rendering.EDhApiFogColorMode> color();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> disableVanillaFog();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> enableVanillaFog();
+}
+Compiled from "IDhApiGenericRenderingConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiGenericRenderingConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> renderingEnabled();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> beaconRenderingEnabled();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> cloudRenderingEnabled();
+}
+Compiled from "IDhApiGraphicsConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiGraphicsConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiFogConfig fog();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiAmbientOcclusionConfig ambientOcclusion();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiNoiseTextureConfig noiseTexture();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiTextureConfig texture();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.client.IDhApiGenericRenderingConfig genericRendering();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Integer> chunkRenderDistance();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> renderingEnabled();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.rendering.EDhApiRendererMode> renderingMode();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.config.EDhApiMaxHorizontalResolution> maxHorizontalResolution();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.config.EDhApiVerticalQuality> verticalQuality();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.config.EDhApiHorizontalQuality> horizontalQuality();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> useCameraPositionForQualityDropOff();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.rendering.EDhApiTransparency> transparency();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.config.EDhApiBlocksToAvoid> blocksToAvoid();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> tintWithAvoidedBlocks();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Integer> getBiomeBlending();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> overdrawPreventionRadius();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> brightnessMultiplier();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> saturationMultiplier();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> caveCullingEnabled();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Integer> caveCullingHeight();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Integer> earthCurvatureRatio();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> lodOnlyMode();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.config.EDhApiLodShading> lodShading();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> disableFrustumCulling();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> disableShadowFrustumCulling();
+}
+Compiled from "IDhApiHeightFogConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiHeightFogConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode> heightFogMixMode();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection> heightFogDirection();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> heightFogBaseHeight();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> heightFogStartingHeightPercent();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> heightFogEndingHeightPercent();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> heightFogMinThickness();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> heightFogMaxThickness();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff> heightFogFalloff();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> heightFogDensity();
+}
+Compiled from "IDhApiLoggingConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiLoggingConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+}
+Compiled from "IDhApiMultiThreadingConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiMultiThreadingConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Integer> threadCount();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Double> threadRuntimeRatio();
+}
+Compiled from "IDhApiMultiplayerConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiMultiplayerConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<com.seibel.distanthorizons.api.enums.config.EDhApiServerFolderNameMode> folderSavingMode();
+}
+Compiled from "IDhApiNoiseTextureConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiNoiseTextureConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> noiseEnabled();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Integer> noiseSteps();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Float> noiseIntensity();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Integer> noiseDropoff();
+}
+Compiled from "IDhApiTextureConfig.java"
+public interface com.seibel.distanthorizons.api.interfaces.config.client.IDhApiTextureConfig extends com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigGroup {
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Boolean> texturesEnabled();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.Integer> maxTexturedLodDetailLevel();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.String> blocksDontRenderTextureCsv();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.String> blocksDontUseSideTextureCsv();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.String> blockTagsDontUseSideTextureCsv();
+  public abstract com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue<java.lang.String> blocksAlwaysRasterizeTextureCsv();
+}
+Compiled from "IDhApiTerrainDataCache.java"
+public interface com.seibel.distanthorizons.api.interfaces.data.IDhApiTerrainDataCache extends java.lang.AutoCloseable {
+  public abstract void clear();
+  public abstract void close();
+}
+Compiled from "IDhApiTerrainDataRepo.java"
+public interface com.seibel.distanthorizons.api.interfaces.data.IDhApiTerrainDataRepo {
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint> getSingleDataPointAtBlockPos(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, int, int, int, com.seibel.distanthorizons.api.interfaces.data.IDhApiTerrainDataCache);
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint[]> getColumnDataAtBlockPos(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, int, int, com.seibel.distanthorizons.api.interfaces.data.IDhApiTerrainDataCache);
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint[][][]> getAllTerrainDataAtChunkPos(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, int, int, com.seibel.distanthorizons.api.interfaces.data.IDhApiTerrainDataCache);
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint[][][]> getAllTerrainDataAtRegionPos(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, int, int, com.seibel.distanthorizons.api.interfaces.data.IDhApiTerrainDataCache);
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint[][][]> getAllTerrainDataAtDetailLevelAndPos(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, byte, int, int, com.seibel.distanthorizons.api.interfaces.data.IDhApiTerrainDataCache);
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<com.seibel.distanthorizons.api.objects.data.DhApiRaycastResult> raycast(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, double, double, double, float, float, float, int, com.seibel.distanthorizons.api.interfaces.data.IDhApiTerrainDataCache);
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Void> overwriteChunkDataAsync(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, java.lang.Object[]) throws java.lang.ClassCastException;
+  public abstract com.seibel.distanthorizons.api.interfaces.data.IDhApiTerrainDataCache createSoftCache();
+}
+Compiled from "IDhApiEventInjector.java"
+public interface com.seibel.distanthorizons.api.interfaces.events.IDhApiEventInjector extends com.seibel.distanthorizons.coreapi.interfaces.dependencyInjection.IDependencyInjector<com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent> {
+  public abstract boolean unbind(java.lang.Class<? extends com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent>, java.lang.Class<? extends com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent>) throws java.lang.IllegalArgumentException;
+  public abstract <T, U extends com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<T>> boolean fireAllEvents(java.lang.Class<U>, T);
+}
+Compiled from "IDhApiWrapperFactory.java"
+public interface com.seibel.distanthorizons.api.interfaces.factories.IDhApiWrapperFactory {
+  public abstract com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper getBiomeWrapper(java.lang.Object[], com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper) throws java.lang.ClassCastException;
+  public abstract com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper getBlockStateWrapper(java.lang.Object[], com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper) throws java.lang.ClassCastException;
+  public abstract com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper getAirBlockStateWrapper();
+  public abstract com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper getBiomeWrapper(java.lang.String, com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper) throws java.io.IOException, java.lang.ClassCastException;
+  public abstract com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper getDefaultBlockStateWrapper(java.lang.String, com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper) throws java.io.IOException, java.lang.ClassCastException;
+}
+Compiled from "IDhApiOverrideable.java"
+public interface com.seibel.distanthorizons.api.interfaces.override.IDhApiOverrideable extends com.seibel.distanthorizons.coreapi.interfaces.dependencyInjection.IBindable {
+  public default int getPriority();
+}
+Compiled from "IDhApiSaveStructure.java"
+public interface com.seibel.distanthorizons.api.interfaces.override.levelHandling.IDhApiSaveStructure extends com.seibel.distanthorizons.api.interfaces.override.IDhApiOverrideable {
+  public abstract java.io.File overrideFilePath(java.io.File, com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper);
+}
+Compiled from "IDhApiCullingFrustum.java"
+public interface com.seibel.distanthorizons.api.interfaces.override.rendering.IDhApiCullingFrustum extends com.seibel.distanthorizons.api.interfaces.override.IDhApiOverrideable {
+  public abstract void update(int, int, com.seibel.distanthorizons.api.objects.math.DhApiMat4f);
+  public abstract boolean intersects(int, int, int, int);
+}
+Compiled from "IDhApiFramebuffer.java"
+public interface com.seibel.distanthorizons.api.interfaces.override.rendering.IDhApiFramebuffer extends com.seibel.distanthorizons.api.interfaces.override.IDhApiOverrideable {
+  public abstract boolean overrideThisFrame();
+  public abstract void bind();
+  public abstract void addDepthAttachment(int, boolean);
+  public abstract int getId();
+  public abstract int getStatus();
+  public abstract void addColorAttachment(int, int);
+  public abstract void destroy();
+}
+Compiled from "IDhApiGenericObjectShaderProgram.java"
+public interface com.seibel.distanthorizons.api.interfaces.override.rendering.IDhApiGenericObjectShaderProgram extends com.seibel.distanthorizons.api.interfaces.override.IDhApiOverrideable {
+  public abstract boolean overrideThisFrame();
+  public abstract int getId();
+  public abstract void free();
+  public abstract void bind(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+  public abstract void unbind();
+  public abstract void bindVertexBuffer(int);
+  public abstract void fillIndirectUniformData(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam, com.seibel.distanthorizons.api.objects.render.DhApiRenderableBoxGroupShading, com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup, com.seibel.distanthorizons.api.objects.math.DhApiVec3d);
+  public abstract void fillSharedDirectUniformData(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam, com.seibel.distanthorizons.api.objects.render.DhApiRenderableBoxGroupShading, com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup, com.seibel.distanthorizons.api.objects.math.DhApiVec3d);
+  public abstract void fillDirectUniformData(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam, com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup, com.seibel.distanthorizons.api.objects.render.DhApiRenderableBox, com.seibel.distanthorizons.api.objects.math.DhApiVec3d);
+}
+Compiled from "IDhApiShaderProgram.java"
+public interface com.seibel.distanthorizons.api.interfaces.override.rendering.IDhApiShaderProgram extends com.seibel.distanthorizons.api.interfaces.override.IDhApiOverrideable {
+  public abstract boolean overrideThisFrame();
+  public abstract int getId();
+  public abstract void free();
+  public abstract void bind();
+  public abstract void unbind();
+  public abstract void fillUniformData(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+  public abstract void setModelOffsetPos(com.seibel.distanthorizons.api.objects.math.DhApiVec3f);
+  public abstract void bindVertexBuffer(int);
+}
+Compiled from "IDhApiShadowCullingFrustum.java"
+public interface com.seibel.distanthorizons.api.interfaces.override.rendering.IDhApiShadowCullingFrustum extends com.seibel.distanthorizons.api.interfaces.override.rendering.IDhApiCullingFrustum {
+}
+Compiled from "AbstractDhApiChunkWorldGenerator.java"
+public abstract class com.seibel.distanthorizons.api.interfaces.override.worldGenerator.AbstractDhApiChunkWorldGenerator implements java.io.Closeable,com.seibel.distanthorizons.api.interfaces.override.IDhApiOverrideable,com.seibel.distanthorizons.api.interfaces.override.worldGenerator.IDhApiWorldGenerator {
+  public com.seibel.distanthorizons.api.interfaces.override.worldGenerator.AbstractDhApiChunkWorldGenerator();
+  public final byte getSmallestDataDetailLevel();
+  public final byte getLargestDataDetailLevel();
+  public final java.util.concurrent.CompletableFuture<java.lang.Void> generateChunks(int, int, int, byte, com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode, java.util.concurrent.ExecutorService, java.util.function.Consumer<java.lang.Object[]>) throws java.lang.ClassCastException;
+  public final java.util.concurrent.CompletableFuture<java.lang.Void> generateApiChunks(int, int, int, byte, com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode, java.util.concurrent.ExecutorService, java.util.function.Consumer<com.seibel.distanthorizons.api.objects.data.DhApiChunk>);
+  public abstract java.lang.Object[] generateChunk(int, int, com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode);
+  public abstract com.seibel.distanthorizons.api.objects.data.DhApiChunk generateApiChunk(int, int, com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode);
+}
+Compiled from "IDhApiWorldGenerator.java"
+public interface com.seibel.distanthorizons.api.interfaces.override.worldGenerator.IDhApiWorldGenerator extends java.io.Closeable,com.seibel.distanthorizons.api.interfaces.override.IDhApiOverrideable {
+  public default byte getSmallestDataDetailLevel();
+  public default byte getLargestDataDetailLevel();
+  public default boolean runApiValidation();
+  public default java.util.concurrent.CompletableFuture<java.lang.Void> generateChunks(int, int, int, byte, com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode, java.util.concurrent.ExecutorService, java.util.function.Consumer<java.lang.Object[]>);
+  public default java.util.concurrent.CompletableFuture<java.lang.Void> generateApiChunks(int, int, int, byte, com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode, java.util.concurrent.ExecutorService, java.util.function.Consumer<com.seibel.distanthorizons.api.objects.data.DhApiChunk>);
+  public default java.util.concurrent.CompletableFuture<java.lang.Void> generateLod(int, int, int, int, byte, com.seibel.distanthorizons.api.objects.data.IDhApiFullDataSource, com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiDistantGeneratorMode, java.util.concurrent.ExecutorService, java.util.function.Consumer<com.seibel.distanthorizons.api.objects.data.IDhApiFullDataSource>);
+  public default com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGeneratorReturnType getReturnType();
+  public abstract void preGeneratorTaskStart();
+  public abstract void close();
+}
+Compiled from "IDhApiWorldGeneratorOverrideRegister.java"
+public interface com.seibel.distanthorizons.api.interfaces.override.worldGenerator.IDhApiWorldGeneratorOverrideRegister {
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Void> registerWorldGeneratorOverride(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, com.seibel.distanthorizons.api.interfaces.override.worldGenerator.IDhApiWorldGenerator);
+}
+Compiled from "IDhApiBlazeTextureWrapper.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.IDhApiBlazeTextureWrapper extends com.seibel.distanthorizons.api.interfaces.IDhApiUnsafeWrapper {
+  public abstract java.lang.String getName();
+  public abstract int getWidth();
+  public abstract int getHeight();
+}
+Compiled from "IDhApiCustomRenderObjectFactory.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.IDhApiCustomRenderObjectFactory extends com.seibel.distanthorizons.coreapi.interfaces.dependencyInjection.IBindable {
+  public abstract com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup createForSingleBox(java.lang.String, com.seibel.distanthorizons.api.objects.render.DhApiRenderableBox) throws java.lang.IllegalArgumentException;
+  public abstract com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup createRelativePositionedGroup(java.lang.String, com.seibel.distanthorizons.api.objects.math.DhApiVec3d, java.util.List<com.seibel.distanthorizons.api.objects.render.DhApiRenderableBox>);
+  public abstract com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup createAbsolutePositionedGroup(java.lang.String, java.util.List<com.seibel.distanthorizons.api.objects.render.DhApiRenderableBox>);
+}
+Compiled from "IDhApiCustomRenderRegister.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.IDhApiCustomRenderRegister {
+  public abstract void add(com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup) throws java.lang.IllegalArgumentException;
+  public abstract com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup remove(long);
+  public abstract java.util.Collection<? extends com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup> getRenderBoxList();
+}
+Compiled from "IDhApiRenderProxy.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderProxy {
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Boolean> clearRenderDataCache();
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Boolean> reloadRenderDataCache();
+  public abstract com.seibel.distanthorizons.api.enums.config.EDhApiRenderingApi getRenderingApi() throws java.lang.IllegalStateException;
+  public abstract com.seibel.distanthorizons.api.enums.config.EDhApiRenderingEngine getRenderingEngine() throws java.lang.IllegalStateException;
+  public abstract boolean isNativeRenderer() throws java.lang.IllegalStateException;
+  public abstract com.seibel.distanthorizons.api.enums.config.EDhApiDepthRange getDepthRange() throws java.lang.IllegalStateException;
+  public abstract com.seibel.distanthorizons.api.enums.config.EDhApiDepthDirection getDepthDirection() throws java.lang.IllegalStateException;
+  public abstract java.util.concurrent.CompletableFuture<com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.String>> setRenderDefinitionOverrideAsync(com.seibel.distanthorizons.api.interfaces.render.renderDef.AbstractDhApiRenderDefinition, java.lang.String);
+  public abstract java.util.concurrent.CompletableFuture<com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.String>> clearRenderDefinitionOverrideAsync();
+  public default com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Integer> getDhDepthTextureId();
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Integer> getDhDepthTextureGlId();
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<com.seibel.distanthorizons.api.interfaces.render.IDhApiBlazeTextureWrapper> getDhDepthTextureBlazeWrapper();
+  public default com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Integer> getDhColorTextureId();
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Integer> getDhColorTextureGlId();
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<com.seibel.distanthorizons.api.interfaces.render.IDhApiBlazeTextureWrapper> getDhColorTextureBlazeWrapper();
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Integer> getDhBlockRatioAtlasTextureGlId();
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<com.seibel.distanthorizons.api.interfaces.render.IDhApiBlazeTextureWrapper> getDhBlockRatioAtlasTextureBlazeWrapper();
+  public abstract void setDeferTransparentRendering(boolean);
+  public abstract boolean getDeferTransparentRendering();
+  public abstract float getNearClipPlaneDistanceInBlocks(float);
+  public abstract void setUseDhRenderInjections(boolean);
+  public abstract boolean getUseDhRenderInjections();
+  public abstract void renderLodPass(com.seibel.distanthorizons.api.objects.math.DhApiMat4f, com.seibel.distanthorizons.api.objects.math.DhApiMat4f, float, com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, boolean) throws java.lang.RuntimeException;
+  public abstract void renderVanillaFadePass(com.seibel.distanthorizons.api.objects.math.DhApiMat4f, com.seibel.distanthorizons.api.objects.math.DhApiMat4f, float, com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, boolean) throws java.lang.RuntimeException;
+}
+Compiled from "IDhApiRenderableBoxGroup.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup extends java.util.List<com.seibel.distanthorizons.api.objects.render.DhApiRenderableBox> {
+  public abstract long getId();
+  public abstract java.lang.String getResourceLocationNamespace();
+  public abstract java.lang.String getResourceLocationPath();
+  public abstract void setActive(boolean);
+  public abstract boolean isActive();
+  public abstract void setSsaoEnabled(boolean);
+  public abstract boolean isSsaoEnabled();
+  public abstract void setOriginBlockPos(com.seibel.distanthorizons.api.objects.math.DhApiVec3d);
+  public abstract com.seibel.distanthorizons.api.objects.math.DhApiVec3d getOriginBlockPos();
+  public abstract void setPreRenderFunc(java.util.function.Consumer<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+  public abstract void setPostRenderFunc(java.util.function.Consumer<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+  public abstract void triggerBoxChange();
+  public abstract void setSkyLight(int);
+  public abstract int getSkyLight();
+  public abstract void setBlockLight(int);
+  public abstract int getBlockLight();
+  public abstract void setShading(com.seibel.distanthorizons.api.objects.render.DhApiRenderableBoxGroupShading);
+  public abstract com.seibel.distanthorizons.api.objects.render.DhApiRenderableBoxGroupShading getShading();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer getRenderVertexBufferContainer();
+}
+Compiled from "AbstractDhApiRenderDefinition.java"
+public abstract class com.seibel.distanthorizons.api.interfaces.render.renderDef.AbstractDhApiRenderDefinition implements com.seibel.distanthorizons.api.interfaces.override.IDhApiOverrideable {
+  public com.seibel.distanthorizons.api.interfaces.render.renderDef.AbstractDhApiRenderDefinition();
+  public abstract java.lang.String getName();
+  public abstract com.seibel.distanthorizons.api.enums.config.EDhApiDepthDirection getDepthDirection();
+  public abstract com.seibel.distanthorizons.api.enums.config.EDhApiDepthRange getDepthRange();
+  public abstract com.seibel.distanthorizons.api.enums.config.EDhApiRenderingApi getRenderApi();
+  public abstract boolean isNativeRenderer();
+  public com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainVertexFormat getTerrainVertexFormat();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiMetaRenderer getMetaRenderer();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiTerrainRenderer getTerrainRenderer();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiSsaoRenderer getSsaoRenderer();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiFogRenderer getFogRenderer();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiFarFadeRenderer getFarFadeRenderer();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiAntiAliasRenderer getAntiAliasRenderer();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiDebugWireframeRenderer getDebugWireframeRenderer();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiVanillaFadeRenderer getVanillaFadeRenderer();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiTestTriangleRenderer getTestTriangleRenderer();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiGenericRenderer getGenericRenderer();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiBlockTextureAtlas getTextureAtlasWrapper();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiVertexBufferWrapper createVboWrapper(java.lang.String);
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiTerrainContainerUniformBufferWrapper createLodContainerUniformWrapper();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer createGenericObjectVboContainer();
+}
+Compiled from "IDhApiAntiAliasRenderer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiAntiAliasRenderer {
+  public abstract void render(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+}
+Compiled from "IDhApiBlockTextureAtlas.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiBlockTextureAtlas {
+  public abstract void writeToTexture(java.nio.ByteBuffer, int, int, int, int);
+  public abstract void tryCreateOrResize(int, int);
+  public abstract void beforeWriteToTexture();
+  public abstract void afterWriteToTexture();
+}
+Compiled from "IDhApiDebugWireframeRenderer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiDebugWireframeRenderer {
+  public abstract void beginRenderBatch(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+  public abstract void renderBox(com.seibel.distanthorizons.api.objects.render.IDebugBox);
+  public abstract void endRenderBatch(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+}
+Compiled from "IDhApiFarFadeRenderer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiFarFadeRenderer {
+  public abstract void render(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+}
+Compiled from "IDhApiFogRenderer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiFogRenderer {
+  public abstract void render(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam, com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam);
+}
+Compiled from "IDhApiGenericRenderer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiGenericRenderer extends java.lang.AutoCloseable {
+  public abstract void preRender(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+  public abstract void render(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam, com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup);
+  public abstract void postRender(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+  public abstract void close();
+}
+Compiled from "IDhApiMetaRenderer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiMetaRenderer {
+  public abstract void runRenderPassSetup(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+  public abstract void runRenderPassCleanup(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+  public abstract void copyToMcTexture(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+  public abstract void clearDhDepthAndColorTextures(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+}
+Compiled from "IDhApiSsaoRenderer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiSsaoRenderer {
+  public abstract void render(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+}
+Compiled from "IDhApiTerrainRenderer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiTerrainRenderer {
+  public abstract void render(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam, com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainRenderPass, com.seibel.distanthorizons.api.objects.util.IDhApiReadOnlyList<? extends com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiTerrainBufferContainer>);
+}
+Compiled from "IDhApiTestTriangleRenderer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiTestTriangleRenderer {
+  public abstract void render(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+}
+Compiled from "IDhApiVanillaFadeRenderer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiVanillaFadeRenderer {
+  public abstract void render(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+}
+Compiled from "IDhApiGenericObjectVertexBufferContainer.java"
+public final class com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState extends java.lang.Enum<com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState> {
+  public static final com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState NEW;
+  public static final com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState UPDATING_DATA;
+  public static final com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState READY_FOR_GPU_UPLOAD;
+  public static final com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState RENDER;
+  public static final com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState ERROR;
+  public static com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState[] values();
+  public static com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState valueOf(java.lang.String);
+}
+Compiled from "IDhApiGenericObjectVertexBufferContainer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer extends java.lang.AutoCloseable {
+  public abstract void uploadDataToGpu();
+  public abstract void updateCpuSideVertexData(java.util.List<com.seibel.distanthorizons.api.objects.render.DhApiRenderableBox>);
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState getState();
+  public abstract void setState(com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer$EState);
+  public abstract void close();
+}
+Compiled from "IDhApiTerrainBufferContainer.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiTerrainBufferContainer {
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiVertexBufferWrapper[] getVboOpaqueWrappers();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiVertexBufferWrapper[] getVboTransparentWrappers();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiVertexBufferWrapper[] getVboWithoutSsaoWrappers();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiTerrainContainerUniformBufferWrapper getUniformContainer();
+  public abstract byte getDetailLevel();
+  public abstract int getLodPosX();
+  public abstract int getLodPosZ();
+  public abstract com.seibel.distanthorizons.api.objects.math.DhApiVec3i getMinCornerBlockPos();
+}
+Compiled from "IDhApiTerrainContainerUniformBufferWrapper.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiTerrainContainerUniformBufferWrapper extends java.lang.AutoCloseable {
+  public abstract void tryUpload(com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiTerrainBufferContainer);
+  public abstract void close();
+}
+Compiled from "IDhApiVertexBufferWrapper.java"
+public interface com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiVertexBufferWrapper extends com.seibel.distanthorizons.coreapi.interfaces.dependencyInjection.IBindable,java.lang.AutoCloseable {
+  public abstract void uploadVertexBuffer(java.nio.ByteBuffer, int);
+  public abstract void uploadIndexBuffer(java.nio.ByteBuffer, int);
+  public abstract int getVertexCount();
+  public abstract void close();
+}
+Compiled from "IDhApiCopyable.java"
+public interface com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable {
+  public abstract com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "IDhApiDimensionTypeWrapper.java"
+public interface com.seibel.distanthorizons.api.interfaces.world.IDhApiDimensionTypeWrapper extends com.seibel.distanthorizons.api.interfaces.IDhApiUnsafeWrapper {
+  public abstract boolean hasCeiling();
+  public abstract boolean hasSkyLight();
+}
+Compiled from "IDhApiLevelWrapper.java"
+public interface com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper extends com.seibel.distanthorizons.api.interfaces.IDhApiUnsafeWrapper {
+  public abstract com.seibel.distanthorizons.api.interfaces.world.IDhApiDimensionTypeWrapper getDimensionType();
+  public abstract java.lang.String getDimensionName();
+  public abstract java.lang.String getDhIdentifier();
+  public abstract com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiLevelType getLevelType();
+  public abstract boolean hasCeiling();
+  public abstract boolean hasSkyLight();
+  public default int getHeight();
+  public abstract int getMaxHeight();
+  public default int getMinHeight();
+  public abstract com.seibel.distanthorizons.api.interfaces.render.IDhApiCustomRenderRegister getRenderRegister();
+  public abstract java.io.File getDhSaveFolder();
+  public abstract com.seibel.distanthorizons.api.objects.DhApiResult<java.awt.Color> getBlockColorPreApi(com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper, com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper, int, int, int, com.seibel.distanthorizons.api.objects.data.IDhApiFullDataSource);
+}
+Compiled from "IDhApiWorldProxy.java"
+public interface com.seibel.distanthorizons.api.interfaces.world.IDhApiWorldProxy {
+  public abstract boolean worldLoaded();
+  public abstract void setReadOnly(boolean) throws java.lang.IllegalStateException;
+  public abstract boolean getReadOnly() throws java.lang.IllegalStateException;
+  public abstract com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper getSinglePlayerLevel() throws java.lang.IllegalStateException;
+  public abstract java.lang.Iterable<com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper> getAllLoadedLevelWrappers() throws java.lang.IllegalStateException;
+  public abstract java.lang.Iterable<com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper> getAllLoadedLevelsForDimensionType(com.seibel.distanthorizons.api.interfaces.world.IDhApiDimensionTypeWrapper) throws java.lang.IllegalStateException;
+  public abstract java.lang.Iterable<com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper> getAllLoadedLevelsWithDimensionNameLike(java.lang.String) throws java.lang.IllegalStateException;
+}
+Compiled from "DhApiEventRegister.java"
+public class com.seibel.distanthorizons.api.methods.events.DhApiEventRegister {
+  public com.seibel.distanthorizons.api.methods.events.DhApiEventRegister();
+  public static com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Void> on(java.lang.Class<? extends com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent>, com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent);
+  public static com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Void> off(java.lang.Class<? extends com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent>, java.lang.Class<com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent>);
+}
+Compiled from "DhApiAfterColorDepthTextureCreatedEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiAfterColorDepthTextureCreatedEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiAfterColorDepthTextureCreatedEvent();
+  public abstract void onResize(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam>);
+}
+Compiled from "DhApiAfterDhInitEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiAfterDhInitEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<java.lang.Void>, com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiOneTimeEvent<java.lang.Void> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiAfterDhInitEvent();
+  public abstract void afterDistantHorizonsInit(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<java.lang.Void>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<java.lang.Void>);
+}
+Compiled from "DhApiAfterRenderEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiAfterRenderEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<java.lang.Void> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiAfterRenderEvent();
+  public abstract void afterRender(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<java.lang.Void>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<java.lang.Void>);
+}
+Compiled from "DhApiBeforeApplyShaderRenderEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeApplyShaderRenderEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiCancelableEvent<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeApplyShaderRenderEvent();
+  public abstract void beforeRender(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+}
+Compiled from "DhApiBeforeBufferRenderEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeBufferRenderEvent$EventParam extends com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public com.seibel.distanthorizons.api.objects.math.DhApiVec3f modelPos;
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeBufferRenderEvent$EventParam();
+  public void update(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam, com.seibel.distanthorizons.api.objects.math.DhApiVec3f);
+  public boolean getCopyBeforeFire();
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeBufferRenderEvent$EventParam copy();
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiBeforeBufferRenderEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeBufferRenderEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeBufferRenderEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeBufferRenderEvent();
+  public abstract void beforeRender(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeBufferRenderEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeBufferRenderEvent$EventParam>);
+}
+Compiled from "DhApiBeforeColorDepthTextureCreatedEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeColorDepthTextureCreatedEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeColorDepthTextureCreatedEvent();
+  public abstract void onResize(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam>);
+}
+Compiled from "DhApiBeforeDeferredRenderEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeDeferredRenderEvent extends com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeRenderEvent {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeDeferredRenderEvent();
+}
+Compiled from "DhApiBeforeDhInitEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeDhInitEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<java.lang.Void> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeDhInitEvent();
+  public abstract void beforeDistantHorizonsInit(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<java.lang.Void>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<java.lang.Void>);
+}
+Compiled from "DhApiBeforeFogRenderEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeFogRenderEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeFogRenderEvent$EventParam();
+  public void update(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam, com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam);
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam getRenderParam();
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam getOriginalFogRenderParam();
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiMutableFogRenderParam getFogRenderParam();
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeFogRenderEvent$EventParam copy();
+  public boolean getCopyBeforeFire();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiBeforeFogRenderEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeFogRenderEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiCancelableEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeFogRenderEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeFogRenderEvent();
+  public abstract void beforeRender(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeFogRenderEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeFogRenderEvent$EventParam>);
+}
+Compiled from "DhApiBeforeGenericObjectRenderEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericObjectRenderEvent$EventParam extends com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public long boxGroupId;
+  public java.lang.String resourceLocationNamespace;
+  public java.lang.String resourceLocationPath;
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericObjectRenderEvent$EventParam();
+  public void update(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam, com.seibel.distanthorizons.api.interfaces.render.IDhApiRenderableBoxGroup);
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericObjectRenderEvent$EventParam copy();
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiBeforeGenericObjectRenderEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericObjectRenderEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiCancelableEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericObjectRenderEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericObjectRenderEvent();
+  public abstract void beforeRender(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericObjectRenderEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericObjectRenderEvent$EventParam>);
+}
+Compiled from "DhApiBeforeGenericRenderCleanupEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericRenderCleanupEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericRenderCleanupEvent();
+  public abstract void beforeCleanup(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+}
+Compiled from "DhApiBeforeGenericRenderSetupEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericRenderSetupEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeGenericRenderSetupEvent();
+  public abstract void beforeSetup(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+}
+Compiled from "DhApiBeforeRenderCleanupEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeRenderCleanupEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeRenderCleanupEvent();
+  public abstract void beforeCleanup(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+}
+Compiled from "DhApiBeforeRenderEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeRenderEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiCancelableEvent<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeRenderEvent();
+  public abstract void beforeRender(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+}
+Compiled from "DhApiBeforeRenderPassEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeRenderPassEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeRenderPassEvent();
+  public abstract void beforeRender(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+}
+Compiled from "DhApiBeforeRenderSetupEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeRenderSetupEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeRenderSetupEvent();
+  public abstract void beforeSetup(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+}
+Compiled from "DhApiBeforeTextureClearEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeTextureClearEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiCancelableEvent<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeTextureClearEvent();
+  public abstract void beforeClear(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam>);
+}
+Compiled from "DhApiBlockColorOverrideEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockColorOverrideEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockColorOverrideEvent$EventParam();
+  public void update(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, com.seibel.distanthorizons.api.objects.data.IDhApiFullDataSource, com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper, com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper, int, int, int, int, int, int);
+  public com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper getBlockStateWrapper();
+  public com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper getBiomeWrapper();
+  public com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper getLevelWrapper();
+  public com.seibel.distanthorizons.api.objects.data.IDhApiFullDataSource getDataSource();
+  public int getColorAsInt();
+  public int getAlpha();
+  public int getRed();
+  public int getGreen();
+  public int getBlue();
+  public void setColor(int, int, int) throws java.lang.IllegalArgumentException;
+  public void setColor(int, int, int, int) throws java.lang.IllegalArgumentException;
+  public int getTintColorAsInt();
+  public int getBaseColorAsInt();
+  public int getBlockPosX();
+  public int getBlockPosY();
+  public int getBlockPosZ();
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockColorOverrideEvent$EventParam copy();
+  public boolean getCopyBeforeFire();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiBlockColorOverrideEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockColorOverrideEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockColorOverrideEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockColorOverrideEvent();
+  public abstract void onBlockColorOverridden(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockColorOverrideEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockColorOverrideEvent$EventParam>);
+}
+Compiled from "DhApiBlockModelOverrideEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockModelOverrideEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockModelOverrideEvent$EventParam(com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper);
+  public com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper getBlockStateWrapper();
+  public void clearQuads();
+  public void addQuad(com.seibel.distanthorizons.api.objects.render.DhApiModelQuad);
+  public void addModelFromBlock(com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper);
+  public boolean getKeepBlockModel();
+  public java.util.List<com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper> getCopiedBlocks();
+  public java.util.List<com.seibel.distanthorizons.api.objects.render.DhApiModelQuad> getAddedQuads();
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockModelOverrideEvent$EventParam copy();
+  public boolean getCopyBeforeFire();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiBlockModelOverrideEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockModelOverrideEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockModelOverrideEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockModelOverrideEvent();
+  public abstract void onBlockModelOverridden(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockModelOverrideEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockModelOverrideEvent$EventParam>);
+}
+Compiled from "DhApiBlockStateWrapperCreatedEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockStateWrapperCreatedEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockStateWrapperCreatedEvent$EventParam(com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper);
+  public com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper getBlockStateWrapper();
+  public void setBlockMaterial(com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial);
+  public com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial getBlockMaterial();
+  public void setOpacity(int);
+  public java.lang.Integer getOpacity();
+  public void setAllowApiColorOverride(boolean);
+  public java.lang.Boolean getAllowApiColorOverride();
+  public void setAllowApiTextureOverride(boolean);
+  public java.lang.Boolean getAllowApiTextureOverride();
+  public void setAllowApiModelOverride(boolean);
+  public java.lang.Boolean getAllowApiModelOverride();
+  public boolean getOverridesSet();
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockStateWrapperCreatedEvent$EventParam copy();
+  public boolean getCopyBeforeFire();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiBlockStateWrapperCreatedEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockStateWrapperCreatedEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockStateWrapperCreatedEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockStateWrapperCreatedEvent();
+  public abstract void blockStateWrapperCreated(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockStateWrapperCreatedEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockStateWrapperCreatedEvent$EventParam>);
+}
+Compiled from "DhApiBlockTextureOverrideEvent.java"
+public interface com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent$EventParam$ITextureRegenFunc {
+  public abstract void regenTextureFromBlock(com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent$EventParam, com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper, com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection);
+}
+Compiled from "DhApiBlockTextureOverrideEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent$EventParam();
+  public void update(com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper, com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection, int[], com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent$EventParam$ITextureRegenFunc);
+  public com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper getBlockStateWrapper();
+  public com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection getFaceDirection();
+  public void generateNewTextureFromBlock(com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper, com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection);
+  public int getWidth();
+  public int getHeight();
+  public int getAlpha(int, int) throws java.lang.ArrayIndexOutOfBoundsException;
+  public int getRed(int, int) throws java.lang.ArrayIndexOutOfBoundsException;
+  public int getGreen(int, int) throws java.lang.ArrayIndexOutOfBoundsException;
+  public int getBlue(int, int) throws java.lang.ArrayIndexOutOfBoundsException;
+  public int getColorAsInt(int, int) throws java.lang.ArrayIndexOutOfBoundsException;
+  public void setColor(int, int, int, int, int) throws java.lang.IllegalArgumentException, java.lang.ArrayIndexOutOfBoundsException;
+  public void setColor(int, int, int, int, int, int) throws java.lang.IllegalArgumentException, java.lang.ArrayIndexOutOfBoundsException;
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent$EventParam copy();
+  public boolean getCopyBeforeFire();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiBlockTextureOverrideEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent();
+  public abstract void onBlockTextureOverridden(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockTextureOverrideEvent$EventParam>);
+}
+Compiled from "DhApiChunkModifiedEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkModifiedEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public final com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper levelWrapper;
+  public final int chunkX;
+  public final int chunkZ;
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkModifiedEvent$EventParam(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, int, int);
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkModifiedEvent$EventParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiChunkModifiedEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkModifiedEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkModifiedEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkModifiedEvent();
+  public abstract void onChunkModified(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkModifiedEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkModifiedEvent$EventParam>);
+}
+Compiled from "DhApiChunkProcessingEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkProcessingEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public final com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper levelWrapper;
+  public final int chunkX;
+  public final int chunkZ;
+  public int relativeBlockPosX;
+  public int blockPosY;
+  public int relativeBlockPosZ;
+  public com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper currentBlock;
+  public com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper currentBiome;
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkProcessingEvent$EventParam(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, int, int);
+  public void updateForPosition(int, int, int, com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper, com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper);
+  public void setBlockOverride(com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper);
+  public com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper getBlockOverride();
+  public void setBiomeOverride(com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper);
+  public com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper getBiomeOverride();
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkProcessingEvent$EventParam copy();
+  public boolean getCopyBeforeFire();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiChunkProcessingEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkProcessingEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkProcessingEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkProcessingEvent();
+  public abstract void blockOrBiomeChangedDuringChunkProcessing(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkProcessingEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiChunkProcessingEvent$EventParam>);
+}
+Compiled from "DhApiColorDepthTextureCreatedEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiColorDepthTextureCreatedEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public final int previousWidth;
+  public final int previousHeight;
+  public final int newWidth;
+  public final int newHeight;
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiColorDepthTextureCreatedEvent$EventParam(int, int, int, int);
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiColorDepthTextureCreatedEvent$EventParam(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam);
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiColorDepthTextureCreatedEvent$EventParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiColorDepthTextureCreatedEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiColorDepthTextureCreatedEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiColorDepthTextureCreatedEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiColorDepthTextureCreatedEvent();
+  public abstract void onResize(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiColorDepthTextureCreatedEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiColorDepthTextureCreatedEvent$EventParam>);
+}
+Compiled from "DhApiEBeforeRenderDataCacheClearEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiEBeforeRenderDataCacheClearEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiEBeforeRenderDataCacheClearEvent$EventParam();
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiEBeforeRenderDataCacheClearEvent$EventParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiEBeforeRenderDataCacheClearEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiEBeforeRenderDataCacheClearEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiEBeforeRenderDataCacheClearEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiEBeforeRenderDataCacheClearEvent();
+  public abstract void onRenderCacheCleared(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiEBeforeRenderDataCacheClearEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiEBeforeRenderDataCacheClearEvent$EventParam>);
+}
+Compiled from "DhApiLevelLoadEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelLoadEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public final com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper levelWrapper;
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelLoadEvent$EventParam(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper);
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelLoadEvent$EventParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiLevelLoadEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelLoadEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelLoadEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelLoadEvent();
+  public abstract void onLevelLoad(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelLoadEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelLoadEvent$EventParam>);
+}
+Compiled from "DhApiLevelUnloadEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelUnloadEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public final com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper levelWrapper;
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelUnloadEvent$EventParam(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper);
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelUnloadEvent$EventParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiLevelUnloadEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelUnloadEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelUnloadEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelUnloadEvent();
+  public abstract void onLevelUnload(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelUnloadEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiLevelUnloadEvent$EventParam>);
+}
+Compiled from "DhApiWorldLoadEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldLoadEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldLoadEvent$EventParam();
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldLoadEvent$EventParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiWorldLoadEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldLoadEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldLoadEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldLoadEvent();
+  public abstract void onWorldLoad(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldLoadEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldLoadEvent$EventParam>);
+}
+Compiled from "DhApiWorldUnloadEvent.java"
+public class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldUnloadEvent$EventParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldUnloadEvent$EventParam();
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldLoadEvent$EventParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiWorldUnloadEvent.java"
+public abstract class com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldUnloadEvent implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldUnloadEvent$EventParam> {
+  public com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldUnloadEvent();
+  public abstract void onWorldUnload(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldUnloadEvent$EventParam>);
+  public final void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiWorldUnloadEvent$EventParam>);
+}
+Compiled from "IDhApiCancelableEvent.java"
+public interface com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiCancelableEvent<T> extends com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<T> {
+  public abstract void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<T>);
+  public default void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<T>);
+}
+Compiled from "IDhApiEvent.java"
+public interface com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<T> extends com.seibel.distanthorizons.coreapi.interfaces.dependencyInjection.IBindable {
+  public default boolean removeAfterFiring();
+  public abstract void fireEvent(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<T>);
+}
+Compiled from "IDhApiEventParam.java"
+public interface com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam extends com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable {
+  public default boolean getCopyBeforeFire();
+}
+Compiled from "IDhApiOneTimeEvent.java"
+public interface com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiOneTimeEvent<T> extends com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<T> {
+}
+Compiled from "IDhServerMessageReceived.java"
+public interface com.seibel.distanthorizons.api.methods.events.interfaces.IDhServerMessageReceived<T> extends com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEvent<T> {
+  public abstract void serverMessageReceived(java.lang.String, byte[]);
+}
+Compiled from "DhApiCancelableEventParam.java"
+public class com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam<T> extends com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<T> {
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam(T);
+  public void cancelEvent();
+  public boolean isEventCanceled();
+}
+Compiled from "DhApiEventParam.java"
+public class com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam<T> {
+  public final T value;
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam(T);
+}
+Compiled from "DhApiFogRenderParam.java"
+public class com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public java.awt.Color getFogColor();
+  public com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff getFarFogFalloff();
+  public float getFarFogStartPercent();
+  public float getFarFogEndPercent();
+  public float getFarFogMinThickness();
+  public float getFarFogMaxThickness();
+  public float getFarFogDensity();
+  public com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff getHeightFogFalloff();
+  public com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode getHeightFogMixingMode();
+  public com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection getHeightFogDirection();
+  public float getHeightFogBaseHeight();
+  public float getHeightFogStartPercent();
+  public float getHeightFogEndPercent();
+  public float getHeightFogMinThickness();
+  public float getHeightFogMaxThickness();
+  public float getHeightFogDensity();
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam);
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam(java.awt.Color, com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff, float, float, float, float, float, com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff, com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode, com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection, float, float, float, float, float, float);
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiMutableFogRenderParam.java"
+public class com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiMutableFogRenderParam extends com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam {
+  public void setFogColor(java.awt.Color);
+  public void setFarFogFalloff(com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff);
+  public void setFarFogStartPercent(float);
+  public void setFarFogEndPercent(float);
+  public void setFarFogMinThickness(float);
+  public void setFarFogMaxThickness(float);
+  public void setFarFogDensity(float);
+  public void setHeightFogFalloff(com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff);
+  public void setHeightFogMixingMode(com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode);
+  public void setHeightFogDirection(com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogDirection);
+  public void setHeightFogBaseHeight(float);
+  public void setHeightFogStartPercent(float);
+  public void setHeightFogEndPercent(float);
+  public void setHeightFogMinThickness(float);
+  public void setHeightFogMaxThickness(float);
+  public void setHeightFogDensity(float);
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiMutableFogRenderParam(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam);
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiMutableFogRenderParam copy();
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiRenderParam.java"
+public class com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public com.seibel.distanthorizons.api.enums.rendering.EDhApiRenderPass renderPass;
+  public float partialTicks;
+  public float nearClipPlane;
+  public float farClipPlane;
+  public final com.seibel.distanthorizons.api.objects.math.DhApiMat4f mcProjectionMatrix;
+  public final com.seibel.distanthorizons.api.objects.math.DhApiMat4f mcModelViewMatrix;
+  public final com.seibel.distanthorizons.api.objects.math.DhApiMat4f mcInverseMvmProjectionMatrix;
+  public final com.seibel.distanthorizons.api.objects.math.DhApiMat4f dhProjectionMatrix;
+  public final com.seibel.distanthorizons.api.objects.math.DhApiMat4f dhModelViewMatrix;
+  public final com.seibel.distanthorizons.api.objects.math.DhApiMat4f dhMvmProjMatrix;
+  public final com.seibel.distanthorizons.api.objects.math.DhApiMat4f dhInverseMvmProjectionMatrix;
+  public int worldYOffset;
+  public com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper clientLevelWrapper;
+  public com.seibel.distanthorizons.api.interfaces.render.renderDef.AbstractDhApiRenderDefinition renderDefinition;
+  public boolean vanillaFogEnabled;
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam();
+  public void update(com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam);
+  public void update(com.seibel.distanthorizons.api.enums.rendering.EDhApiRenderPass, com.seibel.distanthorizons.api.interfaces.render.renderDef.AbstractDhApiRenderDefinition, float, float, float, com.seibel.distanthorizons.api.objects.math.DhApiMat4f, com.seibel.distanthorizons.api.objects.math.DhApiMat4f, com.seibel.distanthorizons.api.objects.math.DhApiMat4f, com.seibel.distanthorizons.api.objects.math.DhApiMat4f, int, com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, boolean);
+  public void clearLevelReferences();
+  public boolean getCopyBeforeFire();
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiTextureCreatedParam.java"
+public class com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam implements com.seibel.distanthorizons.api.methods.events.interfaces.IDhApiEventParam {
+  public final int previousWidth;
+  public final int previousHeight;
+  public final int newWidth;
+  public final int newHeight;
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam(int, int, int, int);
+  public com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiWorldGeneratorOverrideRegister.java"
+public class com.seibel.distanthorizons.api.methods.override.DhApiWorldGeneratorOverrideRegister implements com.seibel.distanthorizons.api.interfaces.override.worldGenerator.IDhApiWorldGeneratorOverrideRegister {
+  public static com.seibel.distanthorizons.api.methods.override.DhApiWorldGeneratorOverrideRegister INSTANCE;
+  public com.seibel.distanthorizons.api.objects.DhApiResult<java.lang.Void> registerWorldGeneratorOverride(com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper, com.seibel.distanthorizons.api.interfaces.override.worldGenerator.IDhApiWorldGenerator);
+}
+Compiled from "DhApiResult.java"
+public class com.seibel.distanthorizons.api.objects.DhApiResult<T> {
+  public final boolean success;
+  public final java.lang.String message;
+  public final T payload;
+  public static <Pt> com.seibel.distanthorizons.api.objects.DhApiResult<Pt> createSuccess();
+  public static <Pt> com.seibel.distanthorizons.api.objects.DhApiResult<Pt> createSuccess(Pt);
+  public static <Pt> com.seibel.distanthorizons.api.objects.DhApiResult<Pt> createSuccess(java.lang.String, Pt);
+  public static <Pt> com.seibel.distanthorizons.api.objects.DhApiResult<Pt> createFail(java.lang.String);
+  public static <Pt> com.seibel.distanthorizons.api.objects.DhApiResult<Pt> createFail(java.lang.String, Pt);
+}
+Compiled from "DhApiChunk.java"
+public class com.seibel.distanthorizons.api.objects.data.DhApiChunk {
+  public final int chunkPosX;
+  public final int chunkPosZ;
+  public final int bottomYBlockPos;
+  public final int topYBlockPos;
+  public static com.seibel.distanthorizons.api.objects.data.DhApiChunk create(int, int, int, int);
+  public java.util.List<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint> getDataPoints(int, int) throws java.lang.IndexOutOfBoundsException;
+  public void setDataPoints(int, int, java.util.List<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint>) throws java.lang.IndexOutOfBoundsException, java.lang.IllegalArgumentException;
+}
+Compiled from "DhApiRaycastResult.java"
+public class com.seibel.distanthorizons.api.objects.data.DhApiRaycastResult {
+  public final com.seibel.distanthorizons.api.objects.math.DhApiVec3i pos;
+  public final com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint dataPoint;
+  public com.seibel.distanthorizons.api.objects.data.DhApiRaycastResult(com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint, com.seibel.distanthorizons.api.objects.math.DhApiVec3i);
+}
+Compiled from "DhApiTerrainDataPoint.java"
+public class com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint {
+  public final byte detailLevel;
+  public final int blockLightLevel;
+  public final int skyLightLevel;
+  public final int bottomYBlockPos;
+  public final int topYBlockPos;
+  public final com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper blockStateWrapper;
+  public final com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper biomeWrapper;
+  public static com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint create(byte, int, int, int, int, com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper, com.seibel.distanthorizons.api.interfaces.block.IDhApiBiomeWrapper);
+  public java.lang.String toString();
+}
+Compiled from "IDhApiFullDataSource.java"
+public interface com.seibel.distanthorizons.api.objects.data.IDhApiFullDataSource {
+  public abstract int getWidthInDataColumns();
+  public default java.util.List<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint> setApiDataPointColumn(int, int, java.util.List<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint>) throws java.lang.IndexOutOfBoundsException, java.lang.IllegalArgumentException;
+  public abstract java.util.List<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint> setApiDataPointColumn(int, int, com.seibel.distanthorizons.api.enums.worldGeneration.EDhApiWorldGenerationStep, java.util.List<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint>) throws java.lang.IndexOutOfBoundsException, java.lang.IllegalArgumentException;
+  public abstract java.util.List<com.seibel.distanthorizons.api.objects.data.DhApiTerrainDataPoint> getApiDataPointColumn(int, int) throws java.lang.IndexOutOfBoundsException;
+}
+Compiled from "DhApiMat4f.java"
+public class com.seibel.distanthorizons.api.objects.math.DhApiMat4f implements com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable {
+  public float m00;
+  public float m01;
+  public float m02;
+  public float m03;
+  public float m10;
+  public float m11;
+  public float m12;
+  public float m13;
+  public float m20;
+  public float m21;
+  public float m22;
+  public float m23;
+  public float m30;
+  public float m31;
+  public float m32;
+  public float m33;
+  public com.seibel.distanthorizons.api.objects.math.DhApiMat4f();
+  public com.seibel.distanthorizons.api.objects.math.DhApiMat4f(com.seibel.distanthorizons.api.objects.math.DhApiMat4f);
+  public com.seibel.distanthorizons.api.objects.math.DhApiMat4f(float[]);
+  public float[] getValuesAsArray();
+  public void putValuesInArray(float[]);
+  public void set(com.seibel.distanthorizons.api.objects.math.DhApiMat4f);
+  public void setIdentity();
+  public float adjudicateAndDet();
+  public void transpose();
+  public boolean canInvert();
+  public void invert();
+  public void multiply(com.seibel.distanthorizons.api.objects.math.DhApiMat4f);
+  public void multiply(float);
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String toString();
+  public com.seibel.distanthorizons.api.objects.math.DhApiMat4f copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiVec3d.java"
+public class com.seibel.distanthorizons.api.objects.math.DhApiVec3d {
+  public double x;
+  public double y;
+  public double z;
+  public com.seibel.distanthorizons.api.objects.math.DhApiVec3d();
+  public com.seibel.distanthorizons.api.objects.math.DhApiVec3d(double, double, double);
+  public void set(com.seibel.distanthorizons.api.objects.math.DhApiVec3d);
+  public void set(double, double, double);
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String toString();
+}
+Compiled from "DhApiVec3f.java"
+public class com.seibel.distanthorizons.api.objects.math.DhApiVec3f implements com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable {
+  public float x;
+  public float y;
+  public float z;
+  public com.seibel.distanthorizons.api.objects.math.DhApiVec3f();
+  public com.seibel.distanthorizons.api.objects.math.DhApiVec3f(float, float, float);
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String toString();
+  public com.seibel.distanthorizons.api.objects.math.DhApiVec3f copy();
+  public com.seibel.distanthorizons.api.interfaces.util.IDhApiCopyable copy();
+}
+Compiled from "DhApiVec3i.java"
+public class com.seibel.distanthorizons.api.objects.math.DhApiVec3i {
+  public int x;
+  public int y;
+  public int z;
+  public com.seibel.distanthorizons.api.objects.math.DhApiVec3i();
+  public com.seibel.distanthorizons.api.objects.math.DhApiVec3i(int, int, int);
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String toString();
+}
+Compiled from "DhApiModelQuad.java"
+public class com.seibel.distanthorizons.api.objects.render.DhApiModelQuad {
+  public final float[] xByCorner;
+  public final float[] yByCorner;
+  public final float[] zByCorner;
+  public final float[] uByCorner;
+  public final float[] vByCorner;
+  public final int[] argbPixels;
+  public final com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection cullDirection;
+  public com.seibel.distanthorizons.api.objects.render.DhApiModelQuad(float[], float[], float[], float[], float[], int[], com.seibel.distanthorizons.api.enums.rendering.EDhApiDirection) throws java.lang.IllegalArgumentException;
+}
+Compiled from "DhApiRenderableBox.java"
+public class com.seibel.distanthorizons.api.objects.render.DhApiRenderableBox {
+  public com.seibel.distanthorizons.api.objects.math.DhApiVec3d minPos;
+  public com.seibel.distanthorizons.api.objects.math.DhApiVec3d maxPos;
+  public java.awt.Color color;
+  public byte material;
+  public com.seibel.distanthorizons.api.objects.render.DhApiRenderableBox(com.seibel.distanthorizons.api.objects.math.DhApiVec3d, float, java.awt.Color, com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial);
+  public com.seibel.distanthorizons.api.objects.render.DhApiRenderableBox(com.seibel.distanthorizons.api.objects.math.DhApiVec3d, com.seibel.distanthorizons.api.objects.math.DhApiVec3d, java.awt.Color, com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial);
+}
+Compiled from "DhApiRenderableBoxGroupShading.java"
+public class com.seibel.distanthorizons.api.objects.render.DhApiRenderableBoxGroupShading {
+  public float north;
+  public float south;
+  public float east;
+  public float west;
+  public float top;
+  public float bottom;
+  public com.seibel.distanthorizons.api.objects.render.DhApiRenderableBoxGroupShading();
+  public static com.seibel.distanthorizons.api.objects.render.DhApiRenderableBoxGroupShading getDefaultShaded();
+  public static com.seibel.distanthorizons.api.objects.render.DhApiRenderableBoxGroupShading getUnshaded();
+  public void setDefaultShaded();
+  public void setUnshaded();
+}
+Compiled from "IDebugBox.java"
+public interface com.seibel.distanthorizons.api.objects.render.IDebugBox {
+  public abstract com.seibel.distanthorizons.api.objects.math.DhApiVec3f getMinPos();
+  public abstract com.seibel.distanthorizons.api.objects.math.DhApiVec3f getMaxPos();
+  public abstract java.awt.Color getColor();
+}
+Compiled from "IDhApiReadOnlyList.java"
+public interface com.seibel.distanthorizons.api.objects.util.IDhApiReadOnlyList<T> {
+  public abstract T get(int);
+  public abstract int size();
+}
