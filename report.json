@@ -1,0 +1,271 @@
+{
+ "total_blocks": 54000,
+ "travel_km": 2116,
+ "travel_scale": 96.2,
+ "walk_min": 208,
+ "sprint_min": 160,
+ "legs": [
+  {
+   "from": "山海関・老龍頭",
+   "to": "金山嶺",
+   "km": 220.1,
+   "blocks": 2288
+  },
+  {
+   "from": "金山嶺",
+   "to": "慕田峪・箭扣",
+   "km": 57.6,
+   "blocks": 599
+  },
+  {
+   "from": "慕田峪・箭扣",
+   "to": "八達嶺",
+   "km": 41.7,
+   "blocks": 434
+  },
+  {
+   "from": "八達嶺",
+   "to": "偏関・老牛湾",
+   "km": 429.2,
+   "blocks": 4462
+  },
+  {
+   "from": "偏関・老牛湾",
+   "to": "楡林・鎮北台",
+   "km": 209.3,
+   "blocks": 2176
+  },
+  {
+   "from": "楡林・鎮北台",
+   "to": "水洞溝",
+   "km": 325.7,
+   "blocks": 3386
+  },
+  {
+   "from": "水洞溝",
+   "to": "山丹",
+   "km": 552.4,
+   "blocks": 5743
+  },
+  {
+   "from": "山丹",
+   "to": "嘉峪関・懸壁長城",
+   "km": 280.2,
+   "blocks": 2913
+  }
+ ],
+ "parts": [
+  {
+   "id": "laolongtou",
+   "label": "老龍頭",
+   "target": 1000,
+   "warnings": [],
+   "osm_ways": 16,
+   "length": 1000.0,
+   "available": 6812.2,
+   "gap": 0.0,
+   "snap_start": 86.4,
+   "snap_end": 389.6,
+   "elev_min": 0.0,
+   "elev_max": 22.5,
+   "climb": 37.7,
+   "descent": 18.5,
+   "slope_max_deg": 17.9,
+   "steeper_than_45_pct": 0.0
+  },
+  {
+   "id": "shanhai_gate",
+   "label": "山海関",
+   "target": 1000,
+   "warnings": [],
+   "osm_ways": 17,
+   "length": 1000.0,
+   "available": 4249.6,
+   "gap": 0.0,
+   "snap_start": 251.4,
+   "snap_end": 607.8,
+   "elev_min": 13.8,
+   "elev_max": 35.5,
+   "climb": 41.3,
+   "descent": 27.7,
+   "slope_max_deg": 21.0,
+   "steeper_than_45_pct": 0.0
+  },
+  {
+   "id": "jinshanling",
+   "label": "金山嶺",
+   "target": 10500,
+   "warnings": [],
+   "osm_ways": 28,
+   "length": 10500.0,
+   "available": 12490.4,
+   "gap": 0.0,
+   "snap_start": 3.0,
+   "snap_end": 4.7,
+   "elev_min": 318.5,
+   "elev_max": 598.6,
+   "climb": 954.4,
+   "descent": 937.8,
+   "slope_max_deg": 34.9,
+   "steeper_than_45_pct": 0.0
+  },
+  {
+   "id": "mutianyu",
+   "label": "慕田峪・箭扣",
+   "target": 8000,
+   "warnings": [
+    "出発点が目安から 644m ずれた"
+   ],
+   "osm_ways": 46,
+   "length": 8000.0,
+   "available": 10752.8,
+   "gap": 0.0,
+   "snap_start": 643.8,
+   "snap_end": 132.5,
+   "elev_min": 471.7,
+   "elev_max": 1011.3,
+   "climb": 1104.2,
+   "descent": 757.8,
+   "slope_max_deg": 45.0,
+   "steeper_than_45_pct": 0.0
+  },
+  {
+   "id": "badaling",
+   "label": "八達嶺",
+   "target": 4000,
+   "warnings": [
+    "線の切れ目を 116m 補った"
+   ],
+   "osm_ways": 52,
+   "length": 4000.0,
+   "available": 6518.8,
+   "gap": 115.9,
+   "snap_start": 3.2,
+   "snap_end": 5.9,
+   "elev_min": 574.7,
+   "elev_max": 870.3,
+   "climb": 463.7,
+   "descent": 486.1,
+   "slope_max_deg": 40.7,
+   "steeper_than_45_pct": 0.0
+  },
+  {
+   "id": "laoniuwan",
+   "label": "老牛湾",
+   "target": 1500,
+   "warnings": [
+    "線の切れ目を 115m 補った"
+   ],
+   "osm_ways": 24,
+   "length": 1500.0,
+   "available": 2236.9,
+   "gap": 114.6,
+   "snap_start": 4.2,
+   "snap_end": 3.9,
+   "elev_min": 978.2,
+   "elev_max": 1094.1,
+   "climb": 154.8,
+   "descent": 217.5,
+   "slope_max_deg": 47.4,
+   "steeper_than_45_pct": 0.74
+  },
+  {
+   "id": "zhenbeitai",
+   "label": "鎮北台",
+   "target": 1000,
+   "warnings": [
+    "線の切れ目を 274m 補った"
+   ],
+   "osm_ways": 27,
+   "length": 1000.0,
+   "available": 3150.3,
+   "gap": 273.9,
+   "snap_start": 3.6,
+   "snap_end": 4.7,
+   "elev_min": 1121.3,
+   "elev_max": 1155.3,
+   "climb": 59.3,
+   "descent": 55.8,
+   "slope_max_deg": 15.6,
+   "steeper_than_45_pct": 0.0
+  },
+  {
+   "id": "shuidonggou",
+   "label": "水洞溝",
+   "target": 1500,
+   "warnings": [],
+   "osm_ways": 5,
+   "length": 1500.0,
+   "available": 1967.1,
+   "gap": 0.0,
+   "snap_start": 289.3,
+   "snap_end": 339.7,
+   "elev_min": 1194.9,
+   "elev_max": 1212.7,
+   "climb": 27.5,
+   "descent": 38.7,
+   "slope_max_deg": 10.7,
+   "steeper_than_45_pct": 0.0
+  },
+  {
+   "id": "shandan",
+   "label": "山丹",
+   "target": 1500,
+   "warnings": [
+    "線の切れ目を 189m 補った"
+   ],
+   "osm_ways": 29,
+   "length": 1500.0,
+   "available": 7906.8,
+   "gap": 188.6,
+   "snap_start": 2.1,
+   "snap_end": 5.2,
+   "elev_min": 1832.6,
+   "elev_max": 1843.9,
+   "climb": 7.2,
+   "descent": 18.3,
+   "slope_max_deg": 5.0,
+   "steeper_than_45_pct": 0.0
+  },
+  {
+   "id": "xuanbi",
+   "label": "懸壁長城",
+   "target": 1000,
+   "warnings": [
+    "線の切れ目を 229m 補った"
+   ],
+   "osm_ways": 53,
+   "length": 1000.0,
+   "available": 2590.2,
+   "gap": 228.6,
+   "snap_start": 2.1,
+   "snap_end": 4.3,
+   "elev_min": 1682.0,
+   "elev_max": 1801.8,
+   "climb": 129.2,
+   "descent": 11.0,
+   "slope_max_deg": 35.3,
+   "steeper_than_45_pct": 0.0
+  },
+  {
+   "id": "jiayu_fort",
+   "label": "嘉峪関",
+   "target": 1000,
+   "warnings": [
+    "線の切れ目を 19m 補った"
+   ],
+   "osm_ways": 45,
+   "length": 1000.0,
+   "available": 1904.2,
+   "gap": 19.2,
+   "snap_start": 277.7,
+   "snap_end": 24.6,
+   "elev_min": 1698.9,
+   "elev_max": 1734.1,
+   "climb": 39.6,
+   "descent": 4.6,
+   "slope_max_deg": 14.4,
+   "steeper_than_45_pct": 0.0
+  }
+ ]
+}
