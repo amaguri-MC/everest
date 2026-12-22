@@ -305,6 +305,8 @@ def ease_legs(E, wet, water, segs, xz, x0, z0, cell):
             s = np.arange(a, b + 1)
             m[a:b + 1] = smooth01(np.minimum(s - a, b - s) / 80)
     t = gaussian_filter1d(g, 45)
+    onw = bilinear(wet.astype(np.float32), x0, z0, cell, xz[:, 0], xz[:, 1]) > .01
+    t = np.where(onw, g, t)  # 水面の高さはそのまま基準にする
     t = -limit_slope(-t, .55)  # 断崖は斜面に切り開く
     d = (gaussian_filter1d(t, 12) - g) * m
     dist_, k = cKDTree(xz[::4]).query(np.stack(np.meshgrid(x0 + np.arange(E.shape[1]) * cell, z0 + np.arange(E.shape[0]) * cell), -1).reshape(-1, 2),
