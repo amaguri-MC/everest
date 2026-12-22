@@ -1,0 +1,61 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// 1つのMOD（3c_great_wall）。ソースは役割ごとのフォルダに分ける。中身は CONTRACT.md
+base { archivesName = "3c_great_wall" }
+
+loom {
+	splitEnvironmentSourceSets()
+	mods {
+		"greatwall" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+sourceSets {
+	main {
+		java.srcDirs 'core/src/main/java', 'gen/src/main/java', 'wall/src/main/java', 'plants/src/main/java'
+		resources.srcDirs 'build/gw_res'
+	}
+	client {
+		java.srcDirs 'far/src/client/java', 'hud/src/client/java'
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "greatwall-test"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+sourceSets {
+	gametest {
+		java.srcDirs 'test/src/gametest/java'
+		resources.srcDirs 'test/src/gametest/resources'
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def v = project.version
+	inputs.property "version", v
+	filesMatching("fabric.mod.json") { expand "version": v }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 25; it.options.encoding = 'UTF-8' }
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}

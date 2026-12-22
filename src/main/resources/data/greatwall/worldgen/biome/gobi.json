@@ -1,0 +1,18 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.6,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#4a7f9e",
+    "grass_color": "#b5a56a",
+    "foliage_color": "#a0965a"
+  },
+  "carvers": [],
+  "features": [],
+  "spawners": {},
+  "spawn_costs": {},
+  "creature_spawn_probability": 0.0,
+  "attributes": {
+    "minecraft:visual/sky_color": "#9ab8ee"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "greatwall",
+  "version": "${version}",
+  "name": "3c_Great Wall",
+  "description": "万里の長城を東の海から西の砂漠まで歩く。地形: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA)、長城の線: © OpenStreetMap contributors (ODbL)",
+  "authors": [
+    "amaguri-MC"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "amaguri.greatwall.GreatWall"
+    ],
+    "client": [
+      "amaguri.greatwall.client.GreatWallClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

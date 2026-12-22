@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "greatwall-test",
+  "version": "1.0.0",
+  "name": "3c_Great Wall Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "amaguri.greatwall.test.GenGameTest",
+      "amaguri.greatwall.test.WallGameTest"
+    ],
+    "fabric-client-gametest": [
+      "amaguri.greatwall.test.ShotsClientGameTest"
+    ]
+  },
+  "depends": {
+    "greatwall": "*"
+  }
+}
